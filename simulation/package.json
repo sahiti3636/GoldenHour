@@ -1,0 +1,37 @@
+{
+  "name": "goldenhour-park",
+  "version": "1.0.0",
+  "description": "Swabhiman Park 1 km interactive solar model",
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "test": "node --experimental-strip-types tools/test.ts",
+    "start": "node build.mjs --serve",
+    "test:browser": "node tools/browser-test.mjs",
+    "test:engine": "node tools/check-engine.mjs",
+    "test:street": "node tools/street-test.mjs",
+    "walk": "tsc && node promenade/build.mjs",
+    "test:walk": "node tools/walk-check.mjs",
+    "test:winter": "node tools/winter-check.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "lucide": "^1.94.0",
+    "suncalc": "^1.9.0",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/suncalc": "^1.9.2",
+    "@types/three": "^0.183.1",
+    "esbuild": "^0.27.3",
+    "geotiff": "^2.1.3",
+    "playwright": "^1.60.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}
