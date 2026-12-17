@@ -1,0 +1,269 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "DEMO FIXTURE: synthetic buildings around the campus origin in overpass-turbo export format. NOT real campus data.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1001",
+      "properties": {
+        "@id": "way/1001",
+        "building": "yes",
+        "name": "Demo L Block",
+        "building:levels": "4"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.6632,
+              12.8447
+            ],
+            [
+              77.663569,
+              12.8447
+            ],
+            [
+              77.663569,
+              12.8448349
+            ],
+            [
+              77.6633384,
+              12.8448349
+            ],
+            [
+              77.6633384,
+              12.8450597
+            ],
+            [
+              77.6632,
+              12.8450597
+            ],
+            [
+              77.6632,
+              12.8447
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1002",
+      "properties": {
+        "@id": "way/1002",
+        "building": "yes",
+        "name": "Demo Tall Block",
+        "height": "18 m"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.6637534,
+              12.8446101
+            ],
+            [
+              77.6640302,
+              12.8446101
+            ],
+            [
+              77.6640302,
+              12.8447899
+            ],
+            [
+              77.6637534,
+              12.8447899
+            ],
+            [
+              77.6637534,
+              12.8446101
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "relation/2001",
+      "properties": {
+        "@id": "relation/2001",
+        "building": "yes",
+        "name": "Demo Courtyard Hall"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.6624621,
+              12.8439805
+            ],
+            [
+              77.6630155,
+              12.8439805
+            ],
+            [
+              77.6630155,
+              12.8445201
+            ],
+            [
+              77.6624621,
+              12.8445201
+            ],
+            [
+              77.6624621,
+              12.8439805
+            ]
+          ],
+          [
+            [
+              77.6626004,
+              12.8443852
+            ],
+            [
+              77.6628772,
+              12.8443852
+            ],
+            [
+              77.6628772,
+              12.8441154
+            ],
+            [
+              77.6626004,
+              12.8441154
+            ],
+            [
+              77.6626004,
+              12.8443852
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1003",
+      "properties": {
+        "@id": "way/1003",
+        "building": "yes",
+        "name": "Demo Clockwise Block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.6637534,
+              12.8453295
+            ],
+            [
+              77.6638918,
+              12.8453295
+            ],
+            [
+              77.6638918,
+              12.8450597
+            ],
+            [
+              77.6637534,
+              12.8450597
+            ],
+            [
+              77.6637534,
+              12.8453295
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1004",
+      "properties": {
+        "@id": "way/1004",
+        "building": "yes",
+        "name": "Demo No-Height Shed"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.6626466,
+              12.8449698
+            ],
+            [
+              77.662831,
+              12.8449698
+            ],
+            [
+              77.662831,
+              12.8451497
+            ],
+            [
+              77.6626466,
+              12.8451497
+            ],
+            [
+              77.6626466,
+              12.8449698
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tank/1",
+      "properties": {
+        "buildingId": "tank/1",
+        "name": "Demo water tank on L Block",
+        "minHeightM": 13.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.6632461,
+              12.8449248
+            ],
+            [
+              77.663283,
+              12.8449248
+            ],
+            [
+              77.663283,
+              12.8449608
+            ],
+            [
+              77.6632461,
+              12.8449608
+            ],
+            [
+              77.6632461,
+              12.8449248
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3001",
+      "properties": {
+        "@id": "node/3001",
+        "building": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6643069,
+          12.8457792
+        ]
+      }
+    }
+  ]
+}

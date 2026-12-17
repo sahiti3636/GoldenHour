@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "DEMO FIXTURE: synthetic spots. NOT real campus data.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "spotId": "demo-courtyard",
+        "name": "Demo courtyard bench",
+        "kind": "bench",
+        "seats": 3,
+        "nearTrees": false,
+        "confidence": "checked"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6627388,
+          12.8442503
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "spotId": "demo-inner-corner",
+        "name": "Demo L inner corner",
+        "kind": "steps",
+        "seats": 3,
+        "nearTrees": false,
+        "confidence": "checked"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6634306,
+          12.8449248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "spotId": "demo-east-lawn",
+        "name": "Demo lawn west of tall block",
+        "kind": "lawn",
+        "seats": 3,
+        "nearTrees": false,
+        "confidence": "checked"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6636612,
+          12.8448349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "spotId": "demo-open-field",
+        "name": "Demo open field",
+        "kind": "lawn",
+        "seats": 3,
+        "nearTrees": false,
+        "confidence": "checked"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6632,
+          12.843351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "spotId": "demo-inside-L",
+        "name": "Demo spot INSIDE the L block (should get no sun)",
+        "kind": "bench",
+        "seats": 3,
+        "nearTrees": false,
+        "confidence": "checked"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6632461,
+          12.844745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "spotId": "demo-trees",
+        "name": "Demo bench under trees",
+        "kind": "bench",
+        "seats": 3,
+        "nearTrees": true,
+        "confidence": "checked"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6634767,
+          12.8444302
+        ]
+      }
+    }
+  ]
+}

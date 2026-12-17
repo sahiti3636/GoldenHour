@@ -1,0 +1,4 @@
+buildingId,floors,heightM,heightSource
+relation/2001,3,,
+way/1003,4,12.4,measured
+tank/1,,16.5,measured

@@ -8,7 +8,10 @@
   "scripts": {
     "engine:test": "vitest run",
     "engine:test:tz": "TZ=UTC vitest run && TZ=America/Los_Angeles vitest run",
-    "engine:typecheck": "tsc --noEmit"
+    "engine:typecheck": "tsc --noEmit",
+    "engine:build-buildings": "tsx scripts/buildBuildings.ts",
+    "engine:intervals": "tsx scripts/computeIntervals.ts",
+    "engine:export": "tsx scripts/exportShadows.ts"
   },
   "dependencies": {
     "polygon-clipping": "^0.15.7",
