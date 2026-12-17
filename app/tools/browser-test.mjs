@@ -1,6 +1,5 @@
 // Walks the six screens in Chromium. Run after npm run build.
 import { chromium } from 'playwright';
-import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({
@@ -12,7 +11,7 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-12-17T07:40:00+05:30'));
-  const url = pathToFileURL(new URL('../dist/index.html', import.meta.url).pathname).href;
+  const url = new URL('../dist/index.html', import.meta.url).href;
   await page.goto(url);
   const act = (a, v) => page.locator(`[data-act="${a}"]${v ? `[data-v="${v}"]` : ''}:visible`).last().click();
   const at = (name) => page.waitForSelector(`#phone[data-screen=${name}]`);
@@ -47,7 +46,7 @@ try {
   await page.locator('#slider').fill('496');
   await page.locator('.pin.chosen .disc').click();
   await at('spot');
-  await has('shade at 8:30 am');
+  await has('shade at 8:31 am');
   await act('meet');
   await at('plan');
   await has('Meet at Courtyard');
@@ -72,13 +71,13 @@ try {
   await act('late-check');
   await act('keep');
   await at('short');
-  await has('Only 8 sunny minutes');
+  await has('Only 9 sunny minutes');
   await act('times');
   assert.ok((await page.locator('[data-act=shift]').count()) > 0);
   await page.keyboard.press('Escape');
   await act('shorten');
   await at('plan');
-  await has('8 min break');
+  await has('9 min break');
 
   // Reporting shade never moves the group by itself.
   await act('report');

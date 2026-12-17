@@ -24,12 +24,58 @@ test('a feasible plan keeps the whole break in sun and every deadline', () => {
 test('the default morning story holds on 17 December 2026', () => {
   const best = M.rank(ask())[0];
   assert.equal(best.spot.id, 'courtyard');
-  assert.equal(M.clock(best.shade), '8:30 am');
+  assert.equal(M.clock(best.shade), '8:31 am');
   const delay = { id: 'kabir', min: 6 };
   const late = M.evaluate(spot('courtyard'), ask({ delay }));
-  assert.equal(late.sunny, 8);
+  assert.equal(late.sunny, 9);
   assert.equal(late.limit, 'shade');
   assert.ok(M.rank(ask({ delay }))[0].feasible);
+});
+
+/* Integration with the team's shared data and planner. */
+test("bench sun times come from Person 1's engine file where it covers the date", () => {
+  assert.equal(M.sunSource(date), 'engine');
+  assert.equal(M.sunSource('2027-03-01'), 'simulation');
+  for (const s of M.spots) assert.match(s.spotId, /^osm:\d+$/);
+  assert.ok(M.modelWindows(spot('courtyard'), '2027-03-01').length > 0);
+});
+test("the app's best bench and times are the planner's own plan", () => {
+  for (const over of [{}, { breakMin: 20 }, { delay: { id: 'kabir', min: 6 } }, { delay: { id: 'riya', min: 10 } }]) {
+    const p = M.rank(ask(over))[0];
+    const g = M.groupPlan(ask(over));
+    assert.equal(g.status, 'ok');
+    assert.equal(p.spot.spotId, g.spotId);
+    assert.equal(p.start, g.meetMin);
+    assert.equal(p.latestStay, g.leaveByMin);
+    assert.equal(p.spare, g.spareMin);
+    // Each friend's arrival matches the planner's, minute for minute.
+    p.arrivals.forEach((a, i) => assert.equal(a.arrive, g.friends[i].arriveMin));
+  }
+});
+test('a late friend is replanned by applyDelay, keeping the bench while it fits', () => {
+  const courtyard = spot('courtyard');
+  const kept = M.lateExplanation(ask(), { id: 'kabir', min: 3 }, courtyard);
+  assert.match(kept, /^The courtyard still works with Kabir arriving at 8:19 am/);
+  const moved = M.lateExplanation(ask(), { id: 'kabir', min: 6 }, courtyard);
+  assert.match(moved, /^Kabir now arrives at 8:22 am, leaving 9 sunny minutes at the courtyard\./);
+  // The app's switch target is the planner's.
+  const next = M.rank(ask({ delay: { id: 'kabir', min: 6 } })).find((p) => p.feasible && p.spot.id !== 'courtyard');
+  assert.ok(moved.includes(next.spot.the.replace(/^the /, 'The ')));
+});
+test('a step-free need is not met until a route has been checked', () => {
+  const friends = M.defaultFriends().map((f, i) => ({ ...f, stepFree: i === 0 }));
+  const p = M.evaluate(spot('courtyard'), ask({ friends }));
+  assert.equal(p.feasible, false);
+  assert.equal(p.limit, 'route');
+  assert.match(p.explanation, /^Asha needs a step-free route/);
+  assert.ok(M.defaultFriends().every((f) => !f.stepFree));
+});
+test("the park's opening hours end a break", () => {
+  // Swabhiman Park is mapped as open 5:00-10:00 and 16:00-20:00.
+  const friends = M.defaultFriends().map((f) => ({ ...f, from: 570, until: 680 }));
+  const p = M.evaluate(spot('garden'), ask({ friends }));
+  assert.equal(p.limit, 'closing');
+  assert.equal(M.clock(p.latestStay), '10:00 am');
 });
 test('infeasible spots rank after feasible ones', () => {
   const flags = M.rank(ask({ delay: { id: 'kabir', min: 6 } })).map((p) => p.feasible);

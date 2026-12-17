@@ -18,9 +18,29 @@ Demo site: HSR Layout Sector 3, Bengaluru 560102, around Swabhiman Park and the 
 | `/contract` | shared | Data contract types ([contract/types.ts](contract/types.ts)) and mock inputs. |
 | `/data` | Person 2 | OpenStreetMap extract, data build script and generated spots and walking graph. |
 | `/planner` | Person 2 | Walking routes, the group planner, delay handling and the scenario finder. |
-| `/src`, `/amplify` | Person 3 | Web app and AWS wiring. |
+| `/app` | Person 3 | The web app: group plans, going alone, 3D park, street view. See [app/README.md](app/README.md). |
+| `/simulation` | Person 3 | The 3D district model and its solar code, used by the app. See [simulation/README.md](simulation/README.md). |
 
-The rest of this README covers `/contract`, `/data` and `/planner`.
+The brief also gave Person 3 the AWS wiring (`/amplify`, Lambda, DynamoDB). It is not built yet: the app runs entirely in the browser.
+
+## How the parts fit together
+
+```
+data/raw/hsr_sector3.osm ──► data/build.ts ──► data/spots.geojson, data/graph.json
+                                                     │
+engine (Person 1) ─────────► data/sunIntervals.json  │
+                                     │               │
+                                     ▼               ▼
+                          planner/plan.ts, planner/delay.ts
+                                     │
+                                     ▼
+            app/src/shared.ts ──► app/src/model.ts ──► app screens
+```
+
+- **Benches.** One id everywhere: `osm:<nodeId>`. All 97 benches in `data/spots.geojson` have a record in `data/sunIntervals.json` for each date it covers (17 to 20 December 2026). The simulation's 67 Swabhiman Park benches are the same OSM nodes, at the same positions, with the same seats. It writes the id as `osm-<nodeId>`, and the app converts it.
+- **Sun times.** The app takes each bench's sunny minutes from Person 1's `data/sunIntervals.json`. For a date the file does not cover, it falls back to the simulation's own calculation. On 19 December the two agree to the minute for 40 of the 67 Swabhiman benches and within 5 minutes for 66. The largest difference is 14 minutes, at sunrise at the lakeside bench.
+- **Group plans.** The app's group plans come from `planDetailed()` and `applyDelay()`, routed on `data/graph.json`. This covers the chosen bench, meeting time, latest stay, spare minutes, a late friend's replan and the explanation when a step-free route is missing. The app's sample start points are added to a copy of the graph in [app/src/shared.ts](app/src/shared.ts), each joined to its nearest street node, the same way as homes A, B and C. A run before the break counts as time before the break can start.
+- **What stays in the app.** Going alone, sun along a route, the 3D views and street view still use the simulation's map and solar code.
 
 ## Commands
 
@@ -35,6 +55,16 @@ npm run scenarios -- --date 2026-12-19     # search for demo cases (see below)
 ```
 
 Nothing here calls the network. The OSM extract was fetched once and is stored in `data/raw/`.
+
+Each other part has its own `package.json`. To check everything:
+
+```
+cd engine && npm ci && npm run engine:test && npm run engine:typecheck
+cd ../simulation && npm ci && npm test
+cd ../app && npm ci && npm test && npm run build    # npm start serves it on http://127.0.0.1:5180
+```
+
+The app bundles `data/` and `planner/` when it is built. Re-run `npm run build` in `app/` after changing either.
 
 ## Inputs and outputs
 
@@ -165,7 +195,9 @@ The finder uses homes A, B and C with a 10-minute break. Departures run every 5 
 
 Sun data comes from `data/sunIntervals.json` when that file has records for these benches on the date. Otherwise the finder uses the mock generator in `planner/mockSun.ts`, prints a banner, and starts every output file name with `MOCK_`. Real and mock data are never mixed. Mock records have confidence `"low"`, and their sunny times are a rough sketch based on each bench's position in its park, not computed shadows.
 
-With a 35-minute deadline, Twin Park rarely fits, because home A is 14 to 15 minutes' walk from it. Delays then change the bench within Swabhiman Park or cause a shortfall. With `--deadline-after 45`, the mock data gives park-to-park switches.
+With a 35-minute deadline, Twin Park rarely fits, because home A is 14 to 15 minutes' walk from it. With `--deadline-after 45`, the mock data gives park-to-park switches.
+
+On Person 1's real data for 19 December, homes A, B and C never switch bench or park. Most benches are sunny from about 7:00 am until about 5:00 pm, so a delay either keeps the bench or, near sunset or a deadline, causes a shortfall. That gives 83 shortfall cases with a 35-minute deadline and 19 with 45 or 60. The switch the demo needs happens in the app's own sample story instead: the courtyard is shaded from 8:31 am on 17 December, so when Kabir is 6 minutes late, `applyDelay()` moves the group to the central walk. That story is covered by `app/tools/test.mjs`.
 
 ## Tests
 
@@ -178,7 +210,8 @@ With a 35-minute deadline, Twin Park rarely fits, because home A is 14 to 15 min
 - **Benches are unchecked.** Their positions and seat counts come from OpenStreetMap and have not been checked on site.
 - **Tree shade is not modelled.** `nearTrees` stays `null` until someone looks.
 - **One gate may be locked.** OSM tags it `access=no`: node 11300039894, on the Twin park 2 boundary. The planner treats it as open; check it on site.
-- **The scenario CSVs use mock sun data** until the engine's `data/sunIntervals.json` covers these benches.
+- **Sun times cover 17 to 20 December 2026 only.** For other dates the app falls back to the simulation's own estimate. To add dates, re-run Person 1's `engine:intervals` script.
+- **No AWS yet.** Plans, delays and shade reports stay in one browser. Friends do not receive updates.
 
 ## Credits and licences
 

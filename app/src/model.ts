@@ -1,7 +1,24 @@
-// Planning engine. No DOM here: everything is derived from the simulation's map and solar code.
+// Planning engine. No DOM here.
+// Group plans come from the team planner (planner/plan.ts and planner/delay.ts) on the shared walking
+// graph, with bench sun times from Person 1's engine (data/sunIntervals.json). For a date that file does
+// not cover, bench sun times fall back to the simulation's own solar code. Solo rounds, the run loop and
+// sun along a route still use the simulation's map and solar code.
 import { benches, buildings, land, roads, segDist, width } from '../../simulation/district.ts';
 import { route } from '../../simulation/promenade/path.ts';
 import { daylight, intervalsForSpot, shadowTest, sunAt, type Point } from '../../simulation/solar.ts';
+import type { PlanRequest } from '../../contract/types.ts';
+import { compareOptions, type Option } from '../../planner/plan.ts';
+import {
+  applyDelay,
+  engineSun,
+  graphWithStarts,
+  planDetailed,
+  router,
+  sharedSpot,
+  startNodeId,
+  type SharedSpot,
+  type SunInterval,
+} from './shared.ts';
 
 export { daylight, sunAt };
 /** Tells whether building shade leaves a point in direct sun. */
@@ -25,6 +42,8 @@ export type Report = { spotId: string; date: string; minute: number };
 
 export type Spot = {
   id: string;
+  /** The shared bench id, "osm:<nodeId>", as in data/spots.geojson and data/sunIntervals.json. */
+  spotId: string;
   name: string;
   /** How the name reads mid-sentence: "the courtyard". */
   the: string;
@@ -67,6 +86,7 @@ export const spots: Spot[] = featured.map(([n, id, name, the, note]) => {
   const b = benches[n - 1];
   return {
     id,
+    spotId: sharedSpot(b.spotId).spotId,
     name,
     the,
     note,
@@ -281,10 +301,17 @@ export function sunShare(walk: Walk, pace: Pace, date: string, leave: number) {
 /* --------------------------------------------------------------------- sun */
 
 const windows = new Map<string, Interval[]>();
+/** Where a date's bench sun times come from: Person 1's engine file, or the simulation's estimate. */
+export const sunSource = (date: string): 'engine' | 'simulation' =>
+  engineSun(spots[0].spotId, date) ? 'engine' : 'simulation';
 export function modelWindows(spot: Spot, date: string) {
   const key = spot.id + date;
   let found = windows.get(key);
-  if (!found) windows.set(key, (found = intervalsForSpot(spot.p, buildings, date)));
+  if (!found)
+    windows.set(
+      key,
+      (found = engineSun(spot.spotId, date)?.intervals.map((w) => ({ ...w })) ?? intervalsForSpot(spot.p, buildings, date)),
+    );
   return found;
 }
 /** A shade report hides the sun at that spot for this long. */
@@ -315,7 +342,13 @@ export type Arrival = {
   arrive: number;
   home: number;
 };
-export type Limit = 'shade' | 'deadline' | 'sun';
+/**
+ * What ends the break, or stops it.
+ * shade, deadline, closing: as the planner names them. sun: no direct sun once everyone is there.
+ * route: someone has no allowed route (a step-free need with no checked step-free path).
+ * seats: the bench has fewer mapped seats than the group.
+ */
+export type Limit = 'shade' | 'deadline' | 'sun' | 'closing' | 'route' | 'seats';
 export type Plan = {
   spot: Spot;
   arrivals: Arrival[];
@@ -335,6 +368,10 @@ export type Plan = {
   /** The friend whose deadline binds first. */
   first: Arrival;
   shortOn: 'seats' | null;
+  /** The bench or its sun record is not checked on site. */
+  lowConfidence: boolean;
+  /** The planner's own sentence for this bench. */
+  explanation: string;
 };
 export type Request = {
   date: string;
@@ -349,39 +386,96 @@ export type Request = {
 export const activityMinutes = ({ mode, runKm, friends }: Request) =>
   mode === 'run' ? Math.ceil(runKm * Math.max(...friends.map((f) => runPace[f.pace]))) : 0;
 
-export function evaluate(spot: Spot, request: Request): Plan {
-  const { friends, date, breakMin, delay, reports } = request;
-  const arrivals = friends.map((friend): Arrival => {
-    const walk = walkTo(friend.place, spot, friend.stepFree);
-    const minutes = walkMinutes(friend, spot);
-    const leave = friend.from + (delay?.id === friend.id ? delay.min : 0);
+// The shared graph, with the app's start points joined to it.
+export const graph = graphWithStarts(places);
+const routes = router(graph);
+export const paceMPerMin = (pace: Pace) => speed[pace] * 60;
+/** The shared bench record, named the way the app says it mid-sentence ("the courtyard"). */
+const sharedOf = (s: Spot): SharedSpot => ({ ...sharedSpot(s.spotId), name: s.the });
+const sunOf = (s: Spot, date: string, reports?: Report[]): SunInterval => ({
+  spotId: s.spotId,
+  date,
+  intervals: sunWindows(s, date, reports),
+  confidence: engineSun(s.spotId, date)?.confidence ?? 'low',
+});
+
+/**
+ * The app's request in the planner's terms. Friend names are made unique because the planner keys on
+ * them. A run happens at the bench before the sunny break, so it counts as time before the break can
+ * start: it is added to every friend's delay.
+ */
+export function plannerRequest(request: Request, currentSpotId: string | null = null): PlanRequest {
+  const run = activityMinutes(request);
+  const used = new Set<string>();
+  return {
+    groupId: 'app',
+    date: request.date,
+    breakMin: Math.max(1, request.breakMin),
+    currentSpotId,
+    friends: request.friends.map((f, i) => {
+      const base = f.name.trim() || `Friend ${i + 1}`;
+      let name = base;
+      for (let k = 2; used.has(name); k++) name = `${base} (${k})`;
+      used.add(name);
+      return {
+        name,
+        startNodeId: startNodeId(f.place),
+        departMin: f.from,
+        delayMin: (request.delay?.id === f.id ? request.delay.min : 0) + run,
+        deadlineMin: Math.max(f.until, f.from),
+        paceMPerMin: paceMPerMin(f.pace),
+        stepFree: f.stepFree,
+      };
+    }),
+  };
+}
+
+/** The planner's best window at one bench: the first that fits the break, else the longest. */
+function bestOption(options: Option[]): Option | undefined {
+  return (
+    options.filter((o) => o.feasible).sort(compareOptions)[0] ??
+    [...options].sort((a, b) => b.available - a.available || compareOptions(a, b))[0]
+  );
+}
+
+/** One bench, in the app's terms, from the planner's numbers. */
+function toPlan(spot: Spot, request: Request, req: PlanRequest, o: Option | undefined, explanation: string): Plan {
+  const run = activityMinutes(request);
+  const target = sharedSpot(spot.spotId).nodeId;
+  let noRoute = false;
+  const arrivals = request.friends.map((friend, i): Arrival => {
+    const f = req.friends[i];
+    const w = routes.walk(f.startNodeId, target, f.paceMPerMin, f.stepFree);
+    if (!w) noRoute = true;
+    const leave = f.departMin + f.delayMin - run;
+    const minutes = w?.minutes ?? 0;
+    const walk = w ? { metres: w.metres, path: w.path } : { metres: 0, path: [placeByName(friend.place).p] };
     return { friend, walk, minutes, leave, arrive: leave + minutes, home: 0 };
   });
   const last = arrivals.reduce((a, b) => (b.arrive > a.arrive ? b : a));
-  const first = arrivals.reduce((a, b) => (b.friend.until - b.minutes < a.friend.until - a.minutes ? b : a));
+  const byName = o?.limit.kind === 'deadline' ? req.friends.findIndex((f) => f.name === o.limit.friend) : -1;
+  const first =
+    byName >= 0 ? arrivals[byName] : arrivals.reduce((a, b) => (b.friend.until - b.minutes < a.friend.until - a.minutes ? b : a));
   const meet = last.arrive;
-  const ready = meet + activityMinutes(request);
-  const list = sunWindows(spot, date, reports);
+  const ready = meet + run;
   const leaveBy = first.friend.until - first.minutes;
-
-  // Usually the sun is already there. Otherwise wait for the next window only if it gives a full break,
-  // or if there is no sun on arrival at all.
-  const options = list
-    .filter((w) => w.endMin > ready)
-    .map((w) => {
-      const start = Math.max(ready, w.startMin);
-      return { start, shade: w.endMin, sunny: Math.max(0, Math.min(w.endMin, leaveBy) - start) };
-    });
-  const choice =
-    options.find((o) => o.sunny >= breakMin) ??
-    options.reduce<(typeof options)[number] | undefined>((a, b) => (!a || b.sunny > a.sunny ? b : a), undefined);
-  const start = choice?.sunny ? choice.start : ready;
-  const shade = choice?.sunny ? choice.shade : null;
-  const sunny = choice?.sunny ?? 0;
-  const end = start + breakMin;
-  const latestStay = shade === null ? Math.max(ready, leaveBy) : Math.min(shade, leaveBy);
+  const seatsShort = spot.seats !== null && spot.seats < request.friends.length;
+  const lit = o !== undefined && o.available > 0;
+  const start = lit ? o.startMin : ready;
+  const end = start + request.breakMin;
+  const latestStay = lit ? o.endMin : Math.max(ready, leaveBy);
   for (const a of arrivals) a.home = end + a.minutes;
-  const shortOn = spot.seats !== null && spot.seats < friends.length ? 'seats' : null;
+  const limit: Limit = lit
+    ? o.limit.kind
+    : noRoute
+      ? 'route'
+      : seatsShort
+        ? 'seats'
+        : !o
+          ? 'sun'
+          : o.limit.kind === 'shade'
+            ? 'sun'
+            : o.limit.kind;
   return {
     spot,
     arrivals,
@@ -390,30 +484,64 @@ export function evaluate(spot: Spot, request: Request): Plan {
     meet,
     start,
     end,
-    shade,
+    shade: lit ? o.sunEndMin : null,
     latestStay,
-    sunny,
+    sunny: lit ? o.available : 0,
     spare: latestStay - end,
-    feasible: sunny >= breakMin,
-    limit: shade === null ? (leaveBy <= ready ? 'deadline' : 'sun') : leaveBy < shade ? 'deadline' : 'shade',
-    shortOn,
+    feasible: o?.feasible ?? false,
+    limit,
+    shortOn: seatsShort ? 'seats' : null,
+    lowConfidence: o ? !o.checked : true,
+    explanation,
   };
 }
 
-const cost = (p: Plan) =>
-  p.start +
-  (0.5 * p.arrivals.reduce((s, a) => s + a.minutes, 0)) / p.arrivals.length -
-  0.15 * Math.min(p.spare, 8) +
-  (p.spot.treesNearby ? 0.5 : 0) +
-  (p.shortOn ? 6 : 0);
+/** The plan at one bench, worked out by the team planner. */
+export function evaluate(spot: Spot, request: Request): Plan {
+  const req = plannerRequest(request);
+  const { plan, options } = planDetailed(req, [sunOf(spot, request.date, request.reports)], graph, [sharedOf(spot)]);
+  return toPlan(spot, request, req, bestOption(options), plan.explanation);
+}
 
-/** Every spot, best first. Spots that cannot hold the full break come last, longest sun first. */
-export const rank = (request: Request) =>
-  spots
+/** The planner's own choice across every spot, as its Plan. */
+export function groupPlan(request: Request, current: Spot | null = null) {
+  const req = plannerRequest(request, current?.spotId ?? null);
+  return planDetailed(req, spots.map((s) => sunOf(s, request.date, request.reports)), graph, spots.map(sharedOf)).plan;
+}
+
+/**
+ * Every spot, best first. The planner's choice leads, then the other benches that fit in the planner's
+ * order (checked before low confidence, earliest start, most spare minutes, spotId). Spots that cannot
+ * hold the full break come last, longest sun first.
+ */
+export function rank(request: Request): Plan[] {
+  const chosen = groupPlan(request);
+  const lead = chosen.status === 'ok' ? chosen.spotId : null;
+  const byId = (a: Plan, b: Plan) => (a.spot.spotId < b.spot.spotId ? -1 : a.spot.spotId > b.spot.spotId ? 1 : 0);
+  return spots
     .map((s) => evaluate(s, request))
-    .sort((a, b) =>
-      a.feasible !== b.feasible ? +b.feasible - +a.feasible : a.feasible ? cost(a) - cost(b) : b.sunny - a.sunny,
-    );
+    .sort((a, b) => {
+      const la = a.spot.spotId === lead,
+        lb = b.spot.spotId === lead;
+      if (la !== lb) return +lb - +la;
+      if (a.feasible !== b.feasible) return +b.feasible - +a.feasible;
+      if (!a.feasible) return b.sunny - a.sunny || byId(a, b);
+      return +a.lowConfidence - +b.lowConfidence || a.start - b.start || b.spare - a.spare || byId(a, b);
+    });
+}
+
+/**
+ * The planner's words for a friend running late, from applyDelay(). Null when its wording would not fit:
+ * on your own ("You now arrives"), or with a run first, whose minutes the planner counts as a delay.
+ */
+export function lateExplanation(request: Request, delay: Delay, current: Spot): string | null {
+  if (activityMinutes(request) || request.friends.some((f) => f.id === 'me')) return null;
+  const base = plannerRequest({ ...request, delay: null }, current.spotId);
+  const i = request.friends.findIndex((f) => f.id === delay.id);
+  if (i < 0) return null;
+  const sun = spots.map((s) => sunOf(s, request.date, request.reports));
+  return applyDelay(base, base.friends[i].name, delay.min, sun, graph, spots.map(sharedOf)).plan.explanation;
+}
 
 /** Other times today when the same group gets the full break at this spot. */
 export function otherTimes(
@@ -437,9 +565,12 @@ export function otherTimes(
   return found.sort((a, b) => a.shift - b.shift);
 }
 
-/** The route reaches this spot without using mapped steps. */
+/**
+ * Some start point reaches this spot on a route checked as step-free in the shared graph.
+ * The planner counts a path as step-free only once someone has walked it (data/stepfree_overrides.csv).
+ */
 export const stepFreeReach = (spot: Spot) =>
-  Number.isFinite(walkTo(places[0].name, spot, true).metres) && snap(spot.p, true).off < 15;
+  places.some((pl) => routes.walk(startNodeId(pl.name), sharedSpot(spot.spotId).nodeId, paceMPerMin('Normal'), true) !== null);
 
 /* ------------------------------------------------------------------ motion */
 
@@ -794,7 +925,10 @@ export function roundAt(id: string, r: RoundRequest, leave: number): Round | und
   let shape: Shape | undefined;
   if (id.startsWith('to-')) {
     const spot = spotById(id.slice(3));
-    const walk = walkTo(r.place, spot, r.stepFree);
+    // The same route the plan shows, from the shared graph. The simulation's map stands in only when
+    // the shared graph has no allowed route.
+    const shared = routes.walk(startNodeId(r.place), sharedSpot(spot.spotId).nodeId, paceMPerMin(r.pace), r.stepFree);
+    const walk = shared ? { metres: shared.metres, path: shared.path } : walkTo(r.place, spot, r.stepFree);
     shape = {
       id,
       name: spot.name,
@@ -834,8 +968,10 @@ export const duration = (m: number) => {
   return [h ? h + ' h' : '', m % 60 || !h ? (m % 60) + ' min' : ''].filter(Boolean).join(' ');
 };
 
+// Nobody in the sample group needs a step-free route: the planner counts a path as step-free only once
+// it has been walked and checked, and no route to a bench has been checked yet.
 export const defaultFriends = (): Friend[] => [
-  { id: 'asha', name: 'Asha', place: 'Maple Hostel', from: 485, until: 540, pace: 'Leisure', stepFree: true },
+  { id: 'asha', name: 'Asha', place: 'Maple Hostel', from: 485, until: 540, pace: 'Leisure', stepFree: false },
   { id: 'kabir', name: 'Kabir', place: 'Cedar Hostel', from: 491, until: 540, pace: 'Normal', stepFree: false },
-  { id: 'riya', name: 'Riya', place: 'Pine Hostel', from: 490, until: 535, pace: 'Brisk', stepFree: true },
+  { id: 'riya', name: 'Riya', place: 'Pine Hostel', from: 490, until: 535, pace: 'Brisk', stepFree: false },
 ];

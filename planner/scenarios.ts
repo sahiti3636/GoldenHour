@@ -204,7 +204,8 @@ function main() {
   }
   if (count("park switch") === 0) {
     console.log(`\nNo park-to-park switches with a ${opts.deadlineAfter}-minute deadline. Home A is about 14 minutes' walk from` +
-      ` Twin Park, so Twin Park rarely fits a 35-minute outing. Try --deadline-after 45 to look for one.`);
+      ` Twin Park, so Twin Park only fits longer outings` +
+      (opts.deadlineAfter < 45 ? `. Try --deadline-after 45 to look for one.` : `, and only when its benches have sun that Swabhiman Park's lack.`));
   }
   console.log(`\nWrote ${relative(ROOT, csvPath)}${sun.mock ? ` and ${relative(ROOT, join(OUT_DIR, `${MOCK_LABEL}_sunIntervals_${opts.date}.json`))}` : ""}`);
 }

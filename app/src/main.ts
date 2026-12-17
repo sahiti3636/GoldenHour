@@ -416,15 +416,21 @@ function lateScreen() {
   const arrive = shown.arrivals.find((a) => a.friend.id === who.id)!.arrive;
   const tile = (p: M.Plan, on: boolean) =>
     `<div class="tile${on ? ' on' : ''}">${photo(p.spot)}<b>${p.spot.name}</b><span>${Math.min(p.sunny, length)} min of sun</span></div>`;
-  const reason = next
-    ? `Switching to ${next.spot.the} gives ${state.alone ? 'you' : 'everyone'} ${minutes(length - old.sunny)} more of sun. At ${old.spot.the}, ${
-        old.limit === 'shade'
-          ? `shade arrives at ${clock(old.shade!)}, too soon after ${does(old.last.friend, 'gets there', 'get there').replace(/^You/, 'you')}`
-          : old.limit === 'deadline'
-            ? `${does(old.first.friend, 'has', 'have').replace(/^You/, 'you')} to leave before the break is over`
-            : 'there is no direct sun by then'
-      }.`
-    : `${old.spot.name} still has the full ${length} minutes of sun, so nothing needs to move. The break now starts at ${clock(old.start)}.`;
+  // The team planner's own words (applyDelay), where they fit; the app's wording otherwise.
+  const planned = M.lateExplanation(request({ delay: null }), delay, spotById(state.spotId));
+  const reason = planned
+    ? esc(planned)
+    : next
+      ? `Switching to ${next.spot.the} gives ${state.alone ? 'you' : 'everyone'} ${minutes(length - old.sunny)} more of sun. At ${old.spot.the}, ${
+          old.limit === 'shade'
+            ? `shade arrives at ${clock(old.shade!)}, too soon after ${does(old.last.friend, 'gets there', 'get there').replace(/^You/, 'you')}`
+            : old.limit === 'deadline'
+              ? `${does(old.first.friend, 'has', 'have').replace(/^You/, 'you')} to leave before the break is over`
+              : old.limit === 'closing'
+                ? 'the park closes before the break is over'
+                : 'there is no direct sun by then'
+        }.`
+      : `${old.spot.name} still has the full ${length} minutes of sun, so nothing needs to move. The break now starts at ${clock(old.start)}.`;
   return `
   <div class="late">${bar('plan')}
     <span class="tag">Simulated delay</span>
@@ -453,15 +459,27 @@ function shortScreen() {
     first = esc(p.first.friend.name);
   const leaveBy = p.first.friend.until - p.first.minutes;
   const why =
-    p.limit === 'sun'
+    p.limit === 'route' || p.limit === 'seats'
+      ? esc(p.explanation)
+      : p.limit === 'closing'
+        ? p.sunny
+          ? `The park closes at ${clock(p.latestStay)}. With ${last} arriving at ${clock(p.last.arrive)}${run ? ` and a ${run} min run` : ''}, only ${minutes(p.sunny)} of sun remain.`
+          : `The park is closed by the time ${state.alone ? 'you are' : 'everyone is'} there at ${clock(p.meet + run)}.`
+        : p.limit === 'sun'
       ? `Nearby buildings block the sun at ${p.spot.the} once ${state.alone ? 'you are' : 'everyone is'} there at ${clock(p.meet + run)}.`
       : p.limit === 'deadline'
         ? `${does(p.first.friend, 'has', 'have')} to leave by ${clock(leaveBy)} to be back at ${clock(p.first.friend.until)}. With ${last} arriving at ${clock(p.last.arrive)}${run ? ` and a ${run} min run` : ''}, ${p.sunny ? `only ${minutes(p.sunny)} of sun remain.` : 'there is no time left for the break.'}`
         : `Shade reaches ${p.spot.the} at ${clock(p.shade!)}. With ${last} arriving at ${clock(p.last.arrive)}${run ? ` and a ${run} min run` : ''}, only ${minutes(p.sunny)} of full sun remain.`;
   const third =
-    p.limit === 'deadline'
-      ? [icon('hourglass'), `${first} must leave by`, clock(leaveBy)]
-      : [icon('sun'), 'Shade comes at', p.shade === null ? 'Already shaded' : clock(p.shade)];
+    p.limit === 'route'
+      ? [icon('walk'), 'Checked step-free route', 'None yet']
+      : p.limit === 'seats'
+        ? [icon('bench'), 'Mapped seats', `${p.spot.seats} for ${crew().length}`]
+        : p.limit === 'closing'
+          ? [icon('clock'), 'Park closes at', clock(p.latestStay)]
+          : p.limit === 'deadline'
+            ? [icon('hourglass'), `${first} must leave by`, clock(leaveBy)]
+            : [icon('sun'), 'Shade comes at', p.shade === null ? 'Already shaded' : clock(p.shade)];
   return `
   <div class="short" style="--sky:url(${IMAGES.sunset})">${bar('setup')}
     <div class="banner"><h1>${p.sunny ? `Only ${p.sunny} sunny ${p.sunny === 1 ? 'minute' : 'minutes'}` : 'No sunny break'}<br />at ${p.spot.the}.</h1></div>
@@ -1041,8 +1059,12 @@ function layersSheet() {
 const creditsSheet = () =>
   sheet(
     'Data and credits',
-    `<div class="prose"><p>Sun times are clear-sky estimates from building footprints and heights at Swabhiman Park, HSR Layout, Bengaluru. They leave out tree shade, clouds, terrain and sun lower than 5 degrees. They have not been checked on site. A walk in progress is placed by your pace, not by GPS.</p>
-    <p>Starting points such as Maple Hostel are sample locations. Spot names describe real mapped benches. Pictures are renders of the 3D model. Step-free means the route avoids mapped steps. It is not an accessibility survey.</p>
+    `<div class="prose"><p>Sun times are clear-sky estimates from building footprints and heights at Swabhiman Park, HSR Layout, Bengaluru. They leave out tree shade, clouds, terrain and sun lower than 5 degrees. They have not been checked on site. ${
+      M.sunSource(state.date) === 'engine'
+        ? "Bench sun times for this date come from the team's shadow engine."
+        : "The team's shadow engine has not covered this date yet, so bench sun times are the 3D model's own estimate."
+    } A walk in progress is placed by your pace, not by GPS.</p>
+    <p>Group plans follow the park's mapped opening hours and walking routes on the mapped streets and paths. Starting points such as Maple Hostel are sample locations. Spot names describe real mapped benches. Pictures are renders of the 3D model. A route counts as step-free only once every path on it has been walked and checked, and none has been checked yet. It is not an accessibility survey.</p>
     <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Building heights from <a href="https://sites.research.google/gr/open-buildings/temporal/" target="_blank" rel="noopener">Google Research Open Buildings 2.5D Temporal</a>, CC BY 4.0. Land cover © <a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noopener">ESA WorldCover project 2021</a>, CC BY 4.0. Both contain modified Copernicus Sentinel data.</p>
     <p>Pictures use sky panoramas from Poly Haven, CC0. 3D by Three.js, solar position by SunCalc.</p>
     <details><summary>Software licences</summary><pre>${$('#licences').innerHTML}</pre></details></div>`,

@@ -12,7 +12,8 @@ export const shared = {
   bundle: true,
   write: false,
   // The sky photographs belong to the separate walk. This app draws its own sky.
-  loader: { '.jpg': 'empty' },
+  // The shared bench file is GeoJSON, which is JSON under another extension.
+  loader: { '.jpg': 'empty', '.geojson': 'json' },
   // One copy of each library, whichever folder the import comes from.
   plugins: [
     {

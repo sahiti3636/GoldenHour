@@ -23,10 +23,15 @@ The browser test and stills need Chromium: `npx playwright install chromium`.
 
 ## How a plan is made
 
-1. Each friend walks the shortest mapped route at their pace. Step-free routes avoid ways tagged as steps.
+Group plans come from the team planner, `plan()` and `applyDelay()` in `../planner`, through [src/shared.ts](src/shared.ts). It uses the shared walking graph and benches in `../data` and Person 1's bench sun times in `../data/sunIntervals.json`.
+
+1. Each friend walks the shortest route on the shared walking graph at their pace. A friend who needs step-free access may only use paths that someone has walked and checked as step-free (`../data/stepfree_overrides.csv`). None has been checked yet, so for now that friend gets no route, and the plan says so.
 2. The group meets when the last friend arrives. Run Club adds the run before the break.
-3. A spot fits when the full break is in direct sun and everyone can be home by their deadline.
-4. Spots that fit are ranked by start time, walking time and minutes to spare.
+3. A spot fits when the full break is in direct sun, within the park's opening hours, and everyone can be home by their deadline.
+4. The planner keeps the current spot while it still fits. Otherwise it picks the earliest start, then the most minutes to spare.
+5. When a friend runs late, `applyDelay()` replans and explains why the spot changed or stayed.
+
+Bench sun times come from Person 1's engine for the dates it covers, 17 to 20 December 2026. For any other date they fall back to the simulation's own calculation.
 
 ## Going alone
 
@@ -46,6 +51,7 @@ The palette button switches between Light, Dark and Festive, with Fog as a separ
 
 ## Code
 
+- `src/shared.ts`: the team's shared graph, benches, sun times and planner
 - `src/model.ts`: plans, rounds and timing
 - `src/main.ts`: screens
 - `src/park.ts`: the 3D park, its light, sky and shadows
@@ -60,6 +66,6 @@ The palette button switches between Light, Dark and Festive, with Fog as a separ
 - The hostels and other starting points are sample locations in `src/model.ts`. Bench positions and seats come from OpenStreetMap. Spot names are descriptive.
 - Plans, delays and shade reports stay in one browser. Friends do not receive updates.
 - Tree shadows in the 3D view are for looks. They do not change sun times.
-- Step-free is not an accessibility survey.
+- Step-free is not an accessibility survey. Rounds you take alone still use the simulation's map and only avoid ways mapped as steps.
 
 Data credits and licences are in the app under Map layers.
