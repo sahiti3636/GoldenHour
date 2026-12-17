@@ -1,0 +1,4386 @@
+[
+  {
+    "spotId": "osm:11299967815",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 433,
+        "endMin": 975
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968791",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 455,
+        "endMin": 950
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968792",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 467,
+        "endMin": 1036
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299970410",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 451,
+        "endMin": 1036
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299973843",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 449,
+        "endMin": 909
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299974161",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 494,
+        "endMin": 891
+      },
+      {
+        "startMin": 901,
+        "endMin": 902
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975555",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 457,
+        "endMin": 958
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975702",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 528,
+        "endMin": 994
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299986288",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 440,
+        "endMin": 1007
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991394",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 528,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991395",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 486,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299995627",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 456,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299996913",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 448,
+        "endMin": 1020
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299997902",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 525,
+        "endMin": 1022
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998075",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 451,
+        "endMin": 1025
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998271",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 444,
+        "endMin": 1016
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998979",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 487,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999643",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 535,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999644",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 443,
+        "endMin": 1015
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300000103",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 433,
+        "endMin": 985
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300001298",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 1031
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003506",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 429,
+        "endMin": 912
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003507",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 462,
+        "endMin": 977
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005253",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 513,
+        "endMin": 1042
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005254",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 440,
+        "endMin": 1007
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006181",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 469,
+        "endMin": 1034
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006183",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 432,
+        "endMin": 978
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007408",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 514,
+        "endMin": 856
+      },
+      {
+        "startMin": 956,
+        "endMin": 988
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007725",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 486,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007787",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 436,
+        "endMin": 995
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192361",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192362",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192363",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192368",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 439,
+        "endMin": 1017
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192369",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 978
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192373",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 505,
+        "endMin": 1023
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192374",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1024
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368676",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368679",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 468,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368680",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368681",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368682",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 442,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368683",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 458,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368684",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368685",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368686",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1042
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368687",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368688",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1047
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368689",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368690",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 424,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368691",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 435,
+        "endMin": 983
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368692",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 989
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368693",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 990
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368694",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 984
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368695",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1030
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368696",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1042
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368697",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368698",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368699",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 459,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368700",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442901",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 436,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442902",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442903",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442904",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 432,
+        "endMin": 458
+      },
+      {
+        "startMin": 485,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442905",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 516,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442906",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 499,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442907",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 467,
+        "endMin": 1038
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442908",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 1018
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442909",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 465,
+        "endMin": 999
+      },
+      {
+        "startMin": 1005,
+        "endMin": 1006
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442910",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442911",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 429,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442912",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 428,
+        "endMin": 1042
+      },
+      {
+        "startMin": 1045,
+        "endMin": 1048
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442913",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 430,
+        "endMin": 1041
+      },
+      {
+        "startMin": 1044,
+        "endMin": 1047
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442914",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 1037
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442915",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 448,
+        "endMin": 1015
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442916",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 885
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442917",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 468,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442918",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 904
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442919",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 448,
+        "endMin": 902
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442920",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 458,
+        "endMin": 468
+      },
+      {
+        "startMin": 472,
+        "endMin": 999
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442921",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 451,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442922",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 1027
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442923",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 443,
+        "endMin": 1034
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442925",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 498,
+        "endMin": 774
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442926",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 464,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442927",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 451,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442928",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442929",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442930",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442931",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442932",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442933",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 422
+      },
+      {
+        "startMin": 423,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442934",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442935",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442936",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 484,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442937",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 421,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442938",
+    "date": "2026-12-17",
+    "intervals": [
+      {
+        "startMin": 503,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299967815",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 433,
+        "endMin": 975
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968791",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 456,
+        "endMin": 951
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968792",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 468,
+        "endMin": 1037
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299970410",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 452,
+        "endMin": 1036
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299973843",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 450,
+        "endMin": 909
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299974161",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 495,
+        "endMin": 891
+      },
+      {
+        "startMin": 901,
+        "endMin": 902
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975555",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 458,
+        "endMin": 959
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975702",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 528,
+        "endMin": 994
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299986288",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 441,
+        "endMin": 1007
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991394",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 529,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991395",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 487,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299995627",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 457,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299996913",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 448,
+        "endMin": 1021
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299997902",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 526,
+        "endMin": 1023
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998075",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 451,
+        "endMin": 1025
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998271",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 444,
+        "endMin": 1017
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998979",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 487,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999643",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 536,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999644",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 444,
+        "endMin": 1016
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300000103",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 985
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300001298",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 1031
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003506",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 430,
+        "endMin": 912
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003507",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 463,
+        "endMin": 978
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005253",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 514,
+        "endMin": 1042
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005254",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 441,
+        "endMin": 1008
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006181",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 470,
+        "endMin": 1035
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006183",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 432,
+        "endMin": 979
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007408",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 514,
+        "endMin": 856
+      },
+      {
+        "startMin": 957,
+        "endMin": 989
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007725",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 487,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007787",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 436,
+        "endMin": 995
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192361",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192362",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192363",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192368",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 440,
+        "endMin": 1018
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192369",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 979
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192373",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 505,
+        "endMin": 1024
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192374",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1025
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368676",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368679",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 469,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368680",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368681",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368682",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 442,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368683",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 459,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368684",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368685",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368686",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368687",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368688",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1047
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368689",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368690",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368691",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 436,
+        "endMin": 983
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368692",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 990
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368693",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 990
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368694",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 985
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368695",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1030
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368696",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1042
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368697",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368698",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368699",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368700",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442901",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442902",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 438,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442903",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 438,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442904",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 432,
+        "endMin": 458
+      },
+      {
+        "startMin": 486,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442905",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 517,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442906",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 500,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442907",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 467,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442908",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 461,
+        "endMin": 1018
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442909",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 465,
+        "endMin": 999
+      },
+      {
+        "startMin": 1005,
+        "endMin": 1006
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442910",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442911",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 430,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442912",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 428,
+        "endMin": 1043
+      },
+      {
+        "startMin": 1046,
+        "endMin": 1049
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442913",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 430,
+        "endMin": 1041
+      },
+      {
+        "startMin": 1045,
+        "endMin": 1047
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442914",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 1038
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442915",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 449,
+        "endMin": 1016
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442916",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 424,
+        "endMin": 886
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442917",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 468,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442918",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 905
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442919",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 448,
+        "endMin": 903
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442920",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 459,
+        "endMin": 468
+      },
+      {
+        "startMin": 473,
+        "endMin": 1000
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442921",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 451,
+        "endMin": 1046
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442922",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 1027
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442923",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 444,
+        "endMin": 1035
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442925",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 499,
+        "endMin": 775
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442926",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 465,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442927",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 452,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442928",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442929",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442930",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442931",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442932",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442933",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442934",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442935",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442936",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 485,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442937",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442938",
+    "date": "2026-12-18",
+    "intervals": [
+      {
+        "startMin": 503,
+        "endMin": 1051
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299967815",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 976
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968791",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 456,
+        "endMin": 951
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968792",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 468,
+        "endMin": 1037
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299970410",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 452,
+        "endMin": 1036
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299973843",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 450,
+        "endMin": 909
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299974161",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 496,
+        "endMin": 891
+      },
+      {
+        "startMin": 902,
+        "endMin": 903
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975555",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 458,
+        "endMin": 959
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975702",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 529,
+        "endMin": 994
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299986288",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 441,
+        "endMin": 1008
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991394",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 529,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991395",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 488,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299995627",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 457,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299996913",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 449,
+        "endMin": 1021
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299997902",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 526,
+        "endMin": 1023
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998075",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 452,
+        "endMin": 1026
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998271",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 445,
+        "endMin": 1017
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998979",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 488,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999643",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 537,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999644",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 444,
+        "endMin": 1016
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300000103",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 986
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300001298",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 461,
+        "endMin": 1032
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003506",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 430,
+        "endMin": 913
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003507",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 463,
+        "endMin": 978
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005253",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 514,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005254",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 441,
+        "endMin": 1008
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006181",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 470,
+        "endMin": 1035
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006183",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 433,
+        "endMin": 979
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007408",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 515,
+        "endMin": 856
+      },
+      {
+        "startMin": 957,
+        "endMin": 989
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007725",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 487,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007787",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 996
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192361",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192362",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192363",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192368",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 441,
+        "endMin": 1018
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192369",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 979
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192373",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 505,
+        "endMin": 1024
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192374",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1025
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368676",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368679",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 469,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368680",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368681",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368682",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 443,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368683",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 459,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368684",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368685",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 428,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368686",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368687",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368688",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1047
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368689",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 428,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368690",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368691",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 436,
+        "endMin": 984
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368692",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 990
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368693",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 438,
+        "endMin": 991
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368694",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 985
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368695",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1031
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368696",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368697",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368698",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368699",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368700",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442901",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442902",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 438,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442903",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 438,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442904",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 433,
+        "endMin": 458
+      },
+      {
+        "startMin": 487,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442905",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 517,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442906",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 500,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442907",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 468,
+        "endMin": 1039
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442908",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 461,
+        "endMin": 1019
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442909",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 466,
+        "endMin": 999
+      },
+      {
+        "startMin": 1006,
+        "endMin": 1007
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442910",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 435,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442911",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 430,
+        "endMin": 1042
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442912",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 429,
+        "endMin": 1043
+      },
+      {
+        "startMin": 1047,
+        "endMin": 1050
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442913",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 431,
+        "endMin": 1042
+      },
+      {
+        "startMin": 1046,
+        "endMin": 1048
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442914",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 435,
+        "endMin": 1038
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442915",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 450,
+        "endMin": 1016
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442916",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 424,
+        "endMin": 887
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442917",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 469,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442918",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 905
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442919",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 449,
+        "endMin": 904
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442920",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 469
+      },
+      {
+        "startMin": 473,
+        "endMin": 1000
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442921",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 452,
+        "endMin": 1047
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442922",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 438,
+        "endMin": 1027
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442923",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 444,
+        "endMin": 1035
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442925",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 499,
+        "endMin": 775
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442926",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 465,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442927",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 453,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442928",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442929",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442930",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442931",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442932",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442933",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 424,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442934",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442935",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442936",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 486,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442937",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 422,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442938",
+    "date": "2026-12-19",
+    "intervals": [
+      {
+        "startMin": 504,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299967815",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 976
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968791",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 457,
+        "endMin": 952
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299968792",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 469,
+        "endMin": 1038
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299970410",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 453,
+        "endMin": 1037
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299973843",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 451,
+        "endMin": 910
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299974161",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 497,
+        "endMin": 892
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975555",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 459,
+        "endMin": 960
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299975702",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 529,
+        "endMin": 995
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299986288",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 442,
+        "endMin": 1008
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991394",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 530,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299991395",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 488,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299995627",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 458,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299996913",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 449,
+        "endMin": 1022
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299997902",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 527,
+        "endMin": 1023
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998075",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 452,
+        "endMin": 1026
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998271",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 445,
+        "endMin": 1018
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299998979",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 488,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999643",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 538,
+        "endMin": 1045
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11299999644",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 445,
+        "endMin": 1017
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300000103",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 435,
+        "endMin": 986
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300001298",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 461,
+        "endMin": 1032
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003506",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 431,
+        "endMin": 913
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300003507",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 464,
+        "endMin": 979
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005253",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 515,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300005254",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 442,
+        "endMin": 1009
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006181",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 471,
+        "endMin": 1036
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300006183",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 433,
+        "endMin": 979
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007408",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 516,
+        "endMin": 856
+      },
+      {
+        "startMin": 958,
+        "endMin": 990
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007725",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 488,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:11300007787",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 996
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192361",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192362",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192363",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192368",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 441,
+        "endMin": 1019
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192369",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 428,
+        "endMin": 980
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192373",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 506,
+        "endMin": 1024
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:12093192374",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1025
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368676",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368679",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 470,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368680",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368681",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368682",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 443,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368683",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368684",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368685",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 428,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368686",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1044
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368687",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368688",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1048
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368689",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 428,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368690",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 426,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368691",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 437,
+        "endMin": 984
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368692",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 991
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368693",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 439,
+        "endMin": 991
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368694",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 986
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368695",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1031
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368696",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1043
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368697",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368698",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368699",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 461,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075368700",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442901",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 438,
+        "endMin": 1046
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442902",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 439,
+        "endMin": 1046
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442903",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 439,
+        "endMin": 1046
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442904",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 434,
+        "endMin": 459
+      },
+      {
+        "startMin": 487,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442905",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 518,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442906",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 501,
+        "endMin": 1041
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442907",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 469,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442908",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 462,
+        "endMin": 1019
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442909",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 467,
+        "endMin": 1000
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442910",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 435,
+        "endMin": 1040
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442911",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 431,
+        "endMin": 1042
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442912",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 429,
+        "endMin": 1044
+      },
+      {
+        "startMin": 1047,
+        "endMin": 1050
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442913",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 432,
+        "endMin": 1042
+      },
+      {
+        "startMin": 1047,
+        "endMin": 1049
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442914",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 435,
+        "endMin": 1038
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442915",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 450,
+        "endMin": 1017
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442916",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 887
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442917",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 469,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442918",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 906
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442919",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 449,
+        "endMin": 904
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442920",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 460,
+        "endMin": 469
+      },
+      {
+        "startMin": 474,
+        "endMin": 1001
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442921",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 453,
+        "endMin": 1047
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442922",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 439,
+        "endMin": 1028
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442923",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 445,
+        "endMin": 1036
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442925",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 500,
+        "endMin": 776
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442926",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 466,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442927",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 453,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442928",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 427,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442929",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442930",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442931",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 432
+      },
+      {
+        "startMin": 433,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442932",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 432
+      },
+      {
+        "startMin": 433,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442933",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 425,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442934",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442935",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442936",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 486,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442937",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 423,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  },
+  {
+    "spotId": "osm:13075442938",
+    "date": "2026-12-20",
+    "intervals": [
+      {
+        "startMin": 504,
+        "endMin": 1052
+      }
+    ],
+    "confidence": "low"
+  }
+]
