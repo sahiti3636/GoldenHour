@@ -1,0 +1,24 @@
+{
+  "name": "@dhoop/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dhoop shadow engine (Person 1). Runs unchanged in the browser, AWS Lambda and Vitest.",
+  "main": "index.ts",
+  "scripts": {
+    "engine:test": "vitest run",
+    "engine:test:tz": "TZ=UTC vitest run && TZ=America/Los_Angeles vitest run",
+    "engine:typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "polygon-clipping": "^0.15.7",
+    "suncalc": "~1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/suncalc": "^1.9.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
