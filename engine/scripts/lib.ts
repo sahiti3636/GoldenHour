@@ -210,6 +210,32 @@ export function resolveHeight(csv: HeightCsvRow | undefined, osmProps: Record<st
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/** Open-sided roofs (gazebos, park shelters): the roof casts the shadow, the space below is open. */
+export const OPEN_SHELTER_ROOF = { minHeightM: 2.4, heightM: 3.5 };
+const ONE_STOREY = new Set(["toilets", "shed", "kiosk", "garage", "garages", "hut", "cabin", "service", "transformer_tower"]);
+
+export function isOpenShelter(p: Record<string, unknown>): boolean {
+  return p.amenity === "shelter" || p.building === "roof" || p.building === "gazebo" || p.building === "pavilion" || p.building === "carport";
+}
+
+/**
+ * Height for a building with NO data, by what OSM says it is (only with --assume-floors):
+ *   open shelter / gazebo / roof -> a roof from 2.4 to 3.5 m (raised structure),
+ *   toilets, shed, kiosk, garage, hut... -> 1 floor,
+ *   anything else -> defaultFloors.
+ * Always heightSource "assumed".
+ */
+export function assumeHeight(p: Record<string, unknown>, defaultFloors: number): ResolvedHeight & { minHeightM?: number } {
+  if (isOpenShelter(p)) {
+    return { heightM: OPEN_SHELTER_ROOF.heightM, minHeightM: OPEN_SHELTER_ROOF.minHeightM, floors: null, heightSource: "assumed", via: "ASSUMED open shelter roof 2.4-3.5 m" };
+  }
+  const kind = String(p.amenity === "toilets" ? "toilets" : p.building ?? "");
+  if (ONE_STOREY.has(kind)) {
+    return { heightM: round2(FLOOR_HEIGHT_M), floors: 1, heightSource: "assumed", via: `ASSUMED 1 floor (${kind})` };
+  }
+  return { heightM: round2(defaultFloors * FLOOR_HEIGHT_M), floors: defaultFloors, heightSource: "assumed", via: `ASSUMED ${defaultFloors} floors` };
+}
+
 // ---------------------------------------------------------------- geometry validation
 
 /** Signed area in lon/lat degrees^2 (sign gives the winding). */

@@ -19,9 +19,12 @@ import {
   banner,
   DEMO_OUT_DIR,
   demoBanner,
+  assumeHeight,
   existsSync,
   FLOOR_HEIGHT_M,
+  isOpenShelter,
   join,
+  OPEN_SHELTER_ROOF,
   normalisePolygon,
   parseArgs,
   parseCsv,
@@ -103,15 +106,15 @@ function main() {
     }
 
     const name = String(props.name ?? "");
-    let h = resolveHeight(csvById.get(id), props);
-    if (!h && assumeFloors !== null) {
-      h = { heightM: Math.round(assumeFloors * FLOOR_HEIGHT_M * 100) / 100, floors: assumeFloors, heightSource: "assumed", via: `ASSUMED ${assumeFloors} floors` };
-    }
+    let h: (ReturnType<typeof resolveHeight> & { minHeightM?: number }) | null = resolveHeight(csvById.get(id), props);
+    if (!h && assumeFloors !== null) h = assumeHeight(props, assumeFloors);
     if (!h) {
       noHeight.push({ id, name });
       continue;
     }
-    const minHeightM = Number(props.minHeightM ?? parseOsmLength(props.min_height) ?? 0) || 0;
+    // Raised structures: explicit minHeightM / OSM min_height, else an open shelter's roof starts at 2.4 m.
+    const minHeightM =
+      Number(props.minHeightM ?? parseOsmLength(props.min_height) ?? (isOpenShelter(props) ? OPEN_SHELTER_ROOF.minHeightM : 0)) || 0;
     if (minHeightM >= h.heightM) throw new Error(`${id}: minHeightM ${minHeightM} >= heightM ${h.heightM}`);
     const properties: BuildingProperties = {
       buildingId: id,
@@ -157,7 +160,8 @@ function main() {
   const assumedN = bySource.get("assumed") ?? 0;
   if (assumedN) {
     banner([
-      `${assumedN} of ${built.length} BUILDINGS USE AN ASSUMED HEIGHT: ${assumeFloors} floors (${(assumeFloors! * FLOOR_HEIGHT_M).toFixed(1)} m).`,
+      `${assumedN} of ${built.length} BUILDINGS USE AN ASSUMED HEIGHT: ${assumeFloors} floors (${(assumeFloors! * FLOOR_HEIGHT_M).toFixed(1)} m),`,
+      "except open shelters/gazebos (roof 2.4-3.5 m) and toilets/sheds/kiosks (1 floor).",
       "Their shadows are a guess. They are not in the table above.",
       `Replace them with real floor counts in ${rel(heightsOut)}; see engine:walk-list for which matter most.`,
     ]);

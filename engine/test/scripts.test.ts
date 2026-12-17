@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  assumeHeight,
   hhmm,
   normalisePolygon,
   parseCsv,
@@ -91,5 +92,20 @@ describe("CSV, times and spots", () => {
     expect(parseSpots([{ spotId: "s2", name: "B", lon: 1, lat: 2, kind: "bench", seats: 3, nearTrees: false, confidence: "low" }])[0]).toMatchObject({ spotId: "s2", nearTrees: false, confidence: "low" });
     expect(parseSpots([{ spotId: "s4", lon: 1, lat: 2, nearTrees: null, confidence: "low", park: "P" }])[0]).toEqual({ spotId: "s4", name: "s4", park: "P", lon: 1, lat: 2, nearTrees: null, confidence: "low" });
     expect(() => parseSpots([{ spotId: "s3", lon: 1, lat: 2, confidence: "maybe" }])).toThrow(/confidence/);
+  });
+});
+
+describe("assumeHeight (only used with --assume-floors)", () => {
+  it("open shelters and gazebos are a raised roof, not a solid block", () => {
+    expect(assumeHeight({ building: "yes", amenity: "shelter", shelter_type: "gazebo" }, 3)).toMatchObject({ heightM: 3.5, minHeightM: 2.4, heightSource: "assumed", floors: null });
+    expect(assumeHeight({ building: "roof" }, 3)).toMatchObject({ minHeightM: 2.4 });
+  });
+  it("toilets and sheds are one floor", () => {
+    expect(assumeHeight({ building: "yes", amenity: "toilets" }, 3)).toMatchObject({ heightM: 3.3, floors: 1, heightSource: "assumed" });
+    expect(assumeHeight({ building: "shed" }, 3)).toMatchObject({ floors: 1 });
+  });
+  it("everything else gets the stated default", () => {
+    expect(assumeHeight({ building: "yes", "addr:housenumber": "1137" }, 3)).toMatchObject({ heightM: 9.9, floors: 3, heightSource: "assumed" });
+    expect(assumeHeight({ building: "house" }, 4)).toMatchObject({ heightM: 13.2, floors: 4 });
   });
 });
