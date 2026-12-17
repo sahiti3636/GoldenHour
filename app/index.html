@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#4a3540" />
+    <meta name="description" content="Plan an outdoor break around real sunlight." />
+    <title>GoldenHour</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2335242f'/%3E%3Cpath d='M7 20a9 9 0 0 1 18 0Z' fill='%23f0b04a'/%3E%3Cpath d='M5 23h22' stroke='%23f0b04a' stroke-width='1.6'/%3E%3C/svg%3E" />
+    <style>/*styles*/</style>
+  </head>
+  <body>
+    <div id="backdrop" aria-hidden="true"></div>
+    <div id="phone">
+      <div id="status" aria-hidden="true">
+        <span id="statusTime"></span>
+        <svg viewBox="0 0 66 14"><path d="M1 10h2.6v3H1zM5.4 7.6H8V13H5.400zM9.800 5h2.600v8H9.800zM14.200 2h2.600v11h-2.600z"/><path d="M30 12.800l-2.300-2.700a3.500 3.500 0 0 1 4.600 0zM25.900 8l-1.500-1.700a8.600 8.600 0 0 1 11.200 0L34.100 8a6.300 6.300 0 0 0-8.200 0zM22.800 4.500 21.400 2.900a13.200 13.200 0 0 1 17.200 0l-1.400 1.600a11 11 0 0 0-14.400 0z"/><rect x="44.500" y="2" width="18" height="10.500" rx="3" fill="none" stroke="currentColor"/><rect x="46.300" y="3.800" width="14.400" height="6.900" rx="1.500"/><path d="M63.800 5.500c1.400.5 1.400 3 0 3.500z"/></svg>
+      </div>
+      <main id="screen"></main>
+      <main id="mapScreen" hidden>
+        <div id="map3d"><div id="mapLoad"></div>
+          <div id="hint" hidden><p id="hintText"></p><div><button data-act="street-here" id="streetHere"></button><button data-act="photos" id="photoMode"></button></div></div>
+          <div id="steps" hidden><button class="round" data-act="step" data-v="-1" id="stepBack" aria-label="Walk back"></button><span>Drag to look around</span><button class="round" data-act="step" data-v="1" id="stepOn" aria-label="Walk ahead"></button></div>
+          <div id="looks" role="group" aria-label="Look of the scene" hidden></div>
+          <div class="mapTools">
+            <button class="round" id="mapLook" data-act="looks" aria-label="Light, dark, festive and fog" aria-controls="looks"></button>
+            <button class="pill" id="mapStreet" data-act="street"></button>
+            <button class="round" id="mapPlay" data-act="play"></button>
+            <button class="round" id="mapView" data-act="view"></button>
+            <button class="round" id="mapLocate" data-act="locate" aria-label="Centre the map"></button>
+          </div></div>
+        <div class="mapTop">
+          <header><button class="round" id="mapBack" data-act="go" data-v="setup" aria-label="Back"></button><div id="mapLogo"></div><button class="round" id="mapLayers" data-act="layers" aria-label="Map layers"></button></header>
+          <div id="mapModes" role="group" aria-label="Plan type"></div>
+        </div>
+        <section class="dock" id="dock">
+          <div id="streetInfo" hidden><div><h2 id="streetRoad"></h2><p id="streetNote"></p></div><span id="streetSun"></span></div>
+          <div class="when"><output id="time" for="slider"></output><span id="range"></span></div>
+          <label class="scrub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><input id="slider" type="range" step="1" aria-label="Time of day" /></label>
+          <div class="legend"><span><i class="sunny"></i>Sunny</span><span><i class="shaded"></i>Shaded</span><span><i class="low"></i>Low confidence</span></div>
+          <p id="mapStatus" class="sr" aria-live="polite"></p>
+          <div class="actions" id="streetActions" hidden><a class="line" id="streetPhoto" target="_blank" rel="noopener"></a><button class="main" data-act="street-exit">Back to map</button></div>
+          <button class="main" id="mapPlan" data-act="plan"></button>
+          <button class="credit" data-act="credits">Map: OpenStreetMap <i></i> Model: Three.js</button>
+        </section>
+        <section class="dock" id="liveDock" aria-label="Walk in progress" hidden>
+          <div class="when"><output id="liveTime"></output><span id="liveLeg"></span></div>
+          <div id="liveStrip"></div>
+          <p class="cue" id="liveCueBox"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><span id="liveCue" aria-live="polite"></span></p>
+          <dl class="facts"><div><dt>Walked</dt><dd id="liveMetres"></dd></div><div><dt>In the sun</dt><dd id="liveSun"></dd></div><div><dt>Back by</dt><dd id="liveBack"></dd></div></dl>
+          <div class="actions"><button class="line" id="livePause" data-act="live-pause"></button><button class="main" data-act="live-end">Finish</button></div>
+          <p class="muted tiny">Position is estimated from your pace</p>
+        </section>
+      </main>
+      <div id="sheet" hidden></div>
+      <div id="toast" role="status"></div>
+    </div>
+    <noscript>GoldenHour needs JavaScript.</noscript>
+    <template id="licences"><!--licences--></template>
+    <script>/*script*/</script>
+  </body>
+</html>

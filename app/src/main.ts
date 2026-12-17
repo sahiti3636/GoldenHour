@@ -1,0 +1,1479 @@
+import * as M from './model.ts';
+import { icon, logo } from './icons.ts';
+import { drawMap } from './minimap.ts';
+import type { Actor, createMap, Layers, Look, PinState } from './map3d.ts';
+import type { StreetInfo } from './street.ts';
+
+declare const IMAGES: Record<string, string>;
+declare const WALK: boolean;
+const { clock, spotById } = M;
+
+type Screen = 'setup' | 'map' | 'spot' | 'plan' | 'late' | 'short' | 'round';
+type SoloMode = 'round' | 'destination' | 'run';
+type Solo = {
+  mode: SoloMode;
+  place: string;
+  from: number;
+  until: number;
+  pace: M.Pace;
+  stepFree: boolean;
+  minutes: number;
+  sit: number;
+  runKm: number;
+  pick: string;
+  leave: number | null;
+};
+/** A walk in progress. Times are epoch milliseconds. */
+type Live = { id: string; req: M.RoundRequest; started: number; paused: number | null; idle: number; leave: number };
+type Saved = {
+  alone: boolean;
+  solo: Solo;
+  live: Live | null;
+  mode: M.Mode;
+  group: string;
+  breakMin: number;
+  runKm: number;
+  dest: string;
+  date: string;
+  you: string;
+  friends: M.Friend[];
+  spotId: string;
+  delay: M.Delay | null;
+  shorten: number | null;
+  reports: M.Report[];
+  saved: string[];
+  layers: Layers;
+  look: Look;
+  fog: boolean;
+};
+
+/* ------------------------------------------------------------------- state */
+
+const KEY = 'goldenhour.v1';
+const now = M.bengaluruNow();
+const fresh = (): Saved => ({
+  alone: false,
+  solo: {
+    mode: 'round',
+    place: 'Maple Hostel',
+    from: 480,
+    until: 570,
+    pace: 'Normal',
+    stepFree: false,
+    minutes: 30,
+    sit: 0,
+    runKm: 2,
+    pick: '',
+    leave: null,
+  },
+  live: null,
+  mode: 'break',
+  group: 'Chai before class',
+  breakMin: 10,
+  runKm: 2,
+  dest: 'lakeside',
+  date: '',
+  you: 'asha',
+  friends: M.defaultFriends(),
+  spotId: '',
+  delay: null,
+  shorten: null,
+  reports: [],
+  saved: [],
+  layers: { trees: true, edge: true, benches: false, sunPath: false },
+  look: 'light',
+  fog: false,
+});
+const state = fresh();
+try {
+  Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}'));
+} catch {
+  /* Private browsing or an unreadable save. Start fresh. */
+}
+if (!state.date || state.date < now.date) {
+  // Once the group's window has passed, plan for tomorrow.
+  const past = now.minute > (state.alone ? state.solo.until - 20 : Math.min(...state.friends.map((f) => f.from)));
+  Object.assign(state, { date: M.addDays(now.date, past ? 1 : 0), spotId: '', delay: null, shorten: null });
+  state.reports = state.reports.filter((r) => r.date >= now.date);
+  state.live = null;
+  state.solo.leave = null;
+}
+const save = () => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    /* The plan still works for this visit. */
+  }
+};
+
+/** The map is showing the walk in progress instead of a plan. */
+let onWalk = false;
+let screen: Screen = 'setup',
+  viewing = state.spotId || 'lakeside',
+  cameFrom: Screen = 'map',
+  minute = 500,
+  pending: M.Delay | null = null;
+
+/** Everyone in the plan. On your own, that is just you. */
+const ME = 'me';
+const crew = (): M.Friend[] => {
+  const { place, from, until, pace, stepFree } = state.solo;
+  return state.alone ? [{ id: ME, name: 'You', place, from, until, pace, stepFree }] : state.friends;
+};
+const mode = (): M.Mode => (state.alone ? (state.dest === 'any' ? 'break' : 'destination') : state.mode);
+const rounding = () => state.alone && state.solo.mode !== 'destination';
+
+const request = (over: Partial<M.Request> = {}): M.Request => ({
+  date: state.date,
+  friends: crew(),
+  breakMin: state.shorten ?? state.breakMin,
+  mode: mode(),
+  runKm: state.runKm,
+  delay: state.delay,
+  reports: state.reports,
+  ...over,
+});
+const current = (over?: Partial<M.Request>) => M.evaluate(spotById(state.spotId), request(over));
+const alternative = (over?: Partial<M.Request>) =>
+  M.rank(request(over)).find((p) => p.feasible && p.spot.id !== state.spotId);
+
+const roundRequest = (): M.RoundRequest => {
+  const s = state.solo;
+  return {
+    ...s,
+    date: state.date,
+    reports: state.reports,
+    minutes: s.mode === 'run' ? undefined : s.minutes,
+    metres: s.mode === 'run' ? s.runKm * 1000 : undefined,
+    sit: s.mode === 'run' ? 0 : s.sit,
+  };
+};
+let memo = { key: '', rounds: null as M.Rounds | null };
+function rounds(): M.Rounds {
+  const r = roundRequest();
+  const key = JSON.stringify(r);
+  if (memo.key !== key) memo = { key, rounds: M.planRounds(r) };
+  return memo.rounds!;
+}
+function round(): M.Round | undefined {
+  const all = rounds().rounds;
+  const r = all.find((x) => x.id === state.solo.pick) ?? all[0];
+  const { leave } = state.solo;
+  if (!r || leave === null || leave === r.leave) return r;
+  const moved = M.roundAt(r.id, roundRequest(), leave);
+  return moved ? { ...moved, departures: r.departures } : r;
+}
+let liveMemo: { key: number; round: M.Round | undefined } = { key: 0, round: undefined };
+function liveRound() {
+  const { live } = state;
+  if (live && liveMemo.key !== live.started)
+    liveMemo = { key: live.started, round: M.roundAt(live.id, live.req, live.leave) };
+  return live ? liveMemo.round : undefined;
+}
+
+/* ----------------------------------------------------------------- helpers */
+
+const $ = <E extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<E>(sel)!;
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const minutes = (n: number) => n + (n === 1 ? ' minute' : ' minutes');
+const colors = ['#c98a1e', '#8a4fb0', '#4c7a4a', '#3d78a8', '#b4523f', '#6d6a2e', '#7b5a48', '#48657a'];
+const colorOf = (f: M.Friend) => colors[Math.max(0, state.friends.findIndex((x) => x.id === f.id)) % colors.length];
+const nameOf = (f: M.Friend) => esc(f.name) + (f.id === state.you ? ' (You)' : '');
+/** "Riya has", but "You have". */
+const does = (f: M.Friend, one: string, you: string) => (f.id === ME ? 'You ' + you : esc(f.name) + ' ' + one);
+const monogram = (f: M.Friend) =>
+  `<span class="face" style="--c:${colorOf(f)}" aria-hidden="true">${esc(f.name.trim().slice(0, 1).toUpperCase() || '?')}</span>`;
+const photo = (s: M.Spot, cls = '') =>
+  `<img class="${cls}" src="${IMAGES[s.image]}" alt="Rendered view of ${esc(s.name)} in the park model" />`;
+const dayName = (date: string) =>
+  date === M.bengaluruNow().date
+    ? 'Today'
+    : date === M.addDays(M.bengaluruNow().date, 1)
+      ? 'Tomorrow'
+      : new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          timeZone: 'UTC',
+        });
+const segments = (name: string, options: [string | number, string][], value: string | number) =>
+  `<div class="segments" role="group" aria-label="${name}">${options
+    .map(
+      ([v, label]) =>
+        `<button data-act="${name}" data-v="${v}" aria-pressed="${v === value}">${label}</button>`,
+    )
+    .join('')}</div>`;
+const bar = (back: Screen | 'return', light = false) =>
+  `<header class="bar${light ? ' light' : ''}"><button class="round" data-act="go" data-v="${back}" aria-label="Back">${icon('left')}</button>${logo}</header>`;
+const credit = `<button class="credit" data-act="credits">Map: OpenStreetMap <i></i> Model: Three.js</button>`;
+
+let toastTimer = 0;
+function toast(text: string) {
+  $('#toast').textContent = text;
+  $('#toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => $('#toast').classList.remove('on'), 3200);
+}
+
+/* ----------------------------------------------------------------- screens */
+
+const modes: [M.Mode, string, string, string][] = [
+  ['break', 'Plan a Break', 'Round / Meet', 'people'],
+  ['destination', 'Go to a Destination', 'To a Destination', 'pin'],
+  ['run', 'Run Club', 'Run Club', 'run'],
+];
+
+const soloModes: [SoloMode, string, string, string][] = [
+  ['round', 'Take a Round', 'Take a Round', 'walk'],
+  ['destination', 'Walk to a Spot', 'Walk to a Spot', 'pin'],
+  ['run', 'Run', 'Run', 'run'],
+];
+const tabs = () => (state.alone ? soloModes : modes);
+const tabOn = () => (state.alone ? state.solo.mode : state.mode);
+
+const lengthRow = (label: string) =>
+  `<div class="row"><span>${label}</span>${segments('length', [[5, '5 min'], [10, '10 min'], [15, '15 min']], state.breakMin)}</div>`;
+const kmRow = (km: number) =>
+  `<div class="row"><span>Distance</span>${segments('km', [[2, '2 km'], [3, '3 km'], [5, '5 km']], km)}</div>`;
+const destRow = () =>
+  `<div class="row"><label for="dest">Destination</label><div class="field"><select id="dest">${
+    state.alone ? `<option value="any"${state.dest === 'any' ? ' selected' : ''}>Sunniest spot for me</option>` : ''
+  }${M.spots
+    .map((s) => `<option value="${s.id}"${s.id === state.dest ? ' selected' : ''}>${s.name}</option>`)
+    .join('')}</select></div></div>`;
+const dateChip = () => `<label class="date">${icon('calendar')}<span>${dayName(state.date)}</span>
+  <input id="date" type="date" aria-label="Day" min="${M.bengaluruNow().date}" value="${state.date}" /></label>`;
+
+function soloForm() {
+  const s = state.solo;
+  const cta = { round: 'Find my sunny round', destination: 'Plan my walk', run: 'Plan my run' }[s.mode];
+  return `
+      ${s.mode === 'round' ? `<div class="row"><span>How long</span>${segments('solo-min', [[15, '15 min'], [30, '30 min'], [45, '45 min'], [60, '1 h']], s.minutes)}</div>
+      <div class="row"><span>Sit in the sun</span>${segments('solo-sit', [[0, 'No'], [5, '5 min'], [10, '10 min']], s.sit)}</div>` : ''}
+      ${s.mode === 'run' ? kmRow(s.runKm) : ''}
+      ${s.mode === 'destination' ? destRow() + lengthRow('Stay for') : ''}
+      <div class="heading"><h2>Your walk</h2>${dateChip()}</div>
+      <div class="row"><label for="soloPlace">Starting from</label><div class="field"><select id="soloPlace">${M.places
+        .map((p) => `<option${p.name === s.place ? ' selected' : ''}>${p.name}</option>`)
+        .join('')}</select></div></div>
+      <div class="row"><span>Free between</span><div class="times-pair"><input id="soloFrom" type="time" aria-label="Free from" value="${toTime(s.from)}" /><i>to</i><input id="soloUntil" type="time" aria-label="Back by" value="${toTime(s.until)}" /></div></div>
+      <div class="row"><span>Pace</span>${segments('solo-pace', [['Leisure', 'Leisure'], ['Normal', 'Normal'], ['Brisk', 'Brisk']], s.pace)}</div>
+      <label class="toggle"><span>Step-free route</span><input id="soloStep" type="checkbox"${s.stepFree ? ' checked' : ''} /></label>
+      <p class="error" id="soloError" role="alert"></p>
+      <button type="submit" class="main">${icon('sunrise', 'gold')}${cta}${icon('next')}</button>`;
+}
+function groupForm() {
+  const cta = { break: 'Find our sunny spot', destination: 'Check the sun there', run: 'Plan our run' }[state.mode];
+  return `
+      <div class="row"><label for="group">Group</label>
+        <div class="field"><input id="group" maxlength="32" autocomplete="off" value="${esc(state.group)}" />
+        <button type="button" data-act="you" aria-label="Choose who you are">${icon('person')}</button></div></div>
+      ${state.mode === 'destination' ? destRow() : ''}
+      ${state.mode === 'run' ? kmRow(state.runKm) : ''}
+      ${lengthRow(state.mode === 'run' ? 'Cool-down' : 'Break length')}
+      <div class="heading"><h2>Friends</h2>${dateChip()}</div>
+      <ul class="friends">${state.friends
+        .map(
+          (f) => `<li><button type="button" data-act="friend" data-v="${f.id}">${monogram(f)}
+          <span><b>${nameOf(f)}</b><small>${esc(f.place)}</small></span>
+          <span><b>${clock(f.from)} – ${clock(f.until)}</b><small>${f.pace} · ${f.stepFree ? 'Step-free' : 'Step-free off'}</small></span>
+          ${icon('right')}</button></li>`,
+        )
+        .join('')}</ul>
+      <button type="button" class="soft" data-act="add"${state.friends.length >= 8 ? ' disabled' : ''}>${icon('plus')}Add friend</button>
+      <button type="submit" class="main">${icon('sunrise', 'gold')}${cta}${icon('next')}</button>`;
+}
+function setupScreen() {
+  return `
+  <div class="setup">
+    <div class="hero" style="background-image:url(${IMAGES.dusk})">
+      ${logo}<p>${state.alone ? 'Find the sun. Step outside.' : 'Find the sun. Meet outdoors.'}</p>
+      <div class="who" role="group" aria-label="Who is going">
+        <button data-act="who" data-v="solo" aria-pressed="${state.alone}">${icon('person')}Just me</button>
+        <button data-act="who" data-v="group" aria-pressed="${!state.alone}">${icon('people')}With friends</button></div>
+      <div class="modes" role="group" aria-label="Plan type">${tabs()
+        .map(([v, label]) => `<button data-act="mode" data-v="${v}" aria-pressed="${v === tabOn()}">${label}</button>`)
+        .join('')}</div>
+    </div>
+    <form class="card form">
+      ${state.live ? `<button type="button" class="soft resume" data-act="live-open">${icon('walk')}Your walk is in progress${icon('right')}</button>` : ''}
+      ${state.alone ? soloForm() : groupForm()}
+    </form>
+  </div>`;
+}
+
+const pinState = (s: M.Spot, at: number, date = state.date): PinState =>
+  !M.windowAt(M.sunWindows(s, date, state.reports), at) ? 'shaded' : s.treesNearby ? 'low' : 'sunny';
+
+function spotScreen() {
+  const s = spotById(viewing);
+  const list = M.sunWindows(s, state.date, state.reports);
+  const here = M.windowAt(list, minute);
+  const next = list.find((w) => w.startMin > minute);
+  const live = state.date === M.bengaluruNow().date && Math.abs(M.bengaluruNow().minute - minute) < 2;
+  const when = live ? 'now' : 'at ' + clock(minute);
+  const badge = here
+    ? `Sunny ${when} · shade at ${clock(here.endMin)}`
+    : next
+      ? `Shaded ${when} · sun at ${clock(next.startMin)}`
+      : `Shaded ${when} · no more sun ${live ? 'today' : 'that day'}`;
+  const [rise, set] = M.daylight(state.date);
+  const pos = (m: number) => (100 * (m - rise)) / (set - rise);
+  // Label the window edges that have room. The full list follows below the bar.
+  const labels: number[] = [];
+  for (const m of [rise, set, ...list.flatMap((w) => [w.endMin, w.startMin])])
+    if (labels.every((l) => Math.abs(pos(l) - pos(m)) > 18)) labels.push(m);
+  const report = state.reports.find((r) => r.spotId === s.id && r.date === state.date);
+  const marked = state.saved.includes(s.id);
+  return `
+  <div class="spot">
+    <div class="cover">${photo(s)}
+      <header class="over"><button class="round" data-act="go" data-v="return" aria-label="Back">${icon('back')}</button>
+      <span><button class="round" data-act="share" aria-label="Share this spot">${icon('share')}</button>
+      <button class="round${marked ? ' on' : ''}" data-act="bookmark" aria-pressed="${marked}" aria-label="Save this spot">${icon('bookmark')}</button></span></header>
+      <span class="badge${here ? '' : ' dim'}">${badge}</span></div>
+    <div class="body">
+      <div class="title"><h1>${s.name}</h1><span>${s.seats === null ? 'Seats not mapped' : s.seats + ' seats'}</span></div>
+      <p class="muted">${s.note} · ${s.bench}</p>
+      <div class="chips">${M.stepFreeReach(s) ? `<span>${icon('check', 'gold')}Step-free path</span>` : ''}<span>${icon('walk')}${s.lowTraffic ? 'Low traffic' : 'Close to a road'}</span></div>
+      <h2>Sun timeline <small>(${dayName(state.date).toLowerCase().replace(/^\w{3} /, (d) => d[0].toUpperCase() + d.slice(1))})</small></h2>
+      <div class="timeline" role="img" aria-label="Sunny ${list.map((w) => clock(w.startMin) + ' to ' + clock(w.endMin)).join(', ') || 'at no time'}">
+        ${list.map((w) => `<i style="left:${pos(w.startMin)}%;width:${pos(w.endMin) - pos(w.startMin)}%"></i>`).join('')}
+        <b style="left:${Math.min(100, Math.max(0, pos(minute)))}%"></b></div>
+      <div class="marks">${labels.map((m) => `<span style="left:${pos(m)}%" class="${m === rise ? 'start' : m === set ? 'end' : ''}">${clock(m)}</span>`).join('')}</div>
+      <h3>Sunny periods</h3>
+      <ul class="periods">${
+        list
+          .map(
+            (w) =>
+              `<li>${icon('sun', 'gold')}<b>${clock(w.startMin)} – ${clock(w.endMin)}</b><span>(${M.duration(w.endMin - w.startMin)})</span></li>`,
+          )
+          .join('') || '<li>No direct sun reaches this spot.</li>'
+      }</ul>
+      ${
+        report
+          ? `<div class="note">${icon('flag')}<span><b>You reported shade at ${clock(report.minute)}</b>Its sun is hidden for ${M.REPORT_MIN} minutes.</span><button data-act="undo-report">Undo</button></div>`
+          : `<div class="note">${icon('unsure')}<span><b>${s.treesNearby ? 'Low confidence' : 'Estimate'}</b>${
+              s.treesNearby
+                ? 'Trees nearby may create earlier shade.'
+                : 'Clear sky and building shade only. Trees and clouds are not counted.'
+            }</span></div>`
+      }
+      <div class="actions"><button class="line" data-act="report">${icon('flag')}Report shade</button>
+      <button class="main" data-act="meet">${state.spotId === s.id && !rounding() ? `See ${state.alone ? 'my' : 'our'} plan` : state.alone ? 'Walk here' : 'Meet here'}${icon('next')}</button></div>
+    </div>
+  </div>`;
+}
+
+const arrivalRows = (p: M.Plan) =>
+  `<ul class="arrivals">${p.arrivals
+    .map(
+      (a) => `<li><i style="background:${colorOf(a.friend)}"></i><b>${nameOf(a.friend)}</b>
+      <span>${clock(a.arrive)}</span>${icon('next')}<span>home by ${clock(a.home)}</span></li>`,
+    )
+    .join('')}</ul>`;
+
+function planScreen() {
+  const p = current();
+  const you = crew().find((f) => f.id === (state.alone ? ME : state.you)) ?? crew()[0];
+  const length = state.shorten ?? state.breakMin;
+  const extra: string[] = [];
+  const run = M.activityMinutes(request());
+  if (run) extra.push(`Run ${state.runKm} km first, about ${run} min. Cool-down starts at ${clock(p.start)}.`);
+  if (p.start > p.meet + run) extra.push(`The sun arrives at ${clock(p.start)}, so the break starts then.`);
+  if (mode() === 'destination' || state.alone) {
+    const mine = p.arrivals.find((a) => a.friend.id === you.id)!;
+    extra.push(`Your ${mine.minutes} min walk is about ${Math.round(100 * M.sunShare(mine.walk, you.pace, state.date, mine.leave))}% in the sun.`);
+  }
+  if (p.shortOn) extra.push(`The map lists ${p.spot.seats} seats for ${crew().length} people.`);
+  return `
+  <div class="plan">${bar('map')}
+    <div class="lead"><h1>${state.alone ? 'Your walk' : 'You are ' + esc(you.name)}</h1><p>${state.alone ? `Leave at ${clock(p.arrivals[0].leave)} from ${you.place}` : `${esc(state.group || 'Your group')} · ${length} min ${run ? 'cool-down' : 'break'}`}</p></div>
+    <div class="route"><canvas id="route" role="img" aria-label="Walking routes to ${p.spot.name}"></canvas><span class="pin sunny chosen" id="routePin"><span class="disc">${icon('bench')}</span><i></i></span></div>
+    <div class="card">
+      <button class="meet" data-act="open" data-v="${p.spot.id}">${photo(p.spot)}<span><b>${state.alone ? '' : 'Meet at '}${p.spot.name}</b><small>${state.alone ? 'You arrive' : 'Meeting'} at ${clock(p.meet)} · ${dayName(state.date)}</small></span><em>${length} min</em></button>
+      <dl class="facts">
+        <div>${icon('calendar')}<dt>Break ends</dt><dd>${clock(p.end)}</dd></div>
+        <div>${icon('clock')}<dt>Latest stay</dt><dd>${clock(p.latestStay)}</dd></div>
+        <div>${icon('hourglass')}<dt>Min to spare</dt><dd>${p.spare} min</dd></div></dl>
+      <p class="strip">${icon('clock')}${p.shade === null ? 'No direct sun at that time' : 'Shade reaches at ' + clock(p.shade)}</p>
+      ${extra.map((t) => `<p class="strip plain">${icon('info')}${t}</p>`).join('')}
+      <h2>${state.alone ? 'Your times' : 'Friend arrivals'}</h2>${arrivalRows(p)}
+      <div class="actions"><button class="line" data-act="late">${icon('clock')}Running late</button>
+      ${state.alone ? `<button class="main" data-act="start" data-v="to-${p.spot.id}">${icon('walk')}Start walk</button>` : `<button class="main" data-act="report">${icon('flag')}Report shade</button>`}</div>
+      ${credit}
+    </div>
+  </div>`;
+}
+
+function lateScreen() {
+  const delay = pending!;
+  const who = crew().find((f) => f.id === delay.id)!;
+  const old = current({ delay });
+  const next = old.feasible ? null : alternative({ delay })!;
+  const shown = next ?? old;
+  const length = state.shorten ?? state.breakMin;
+  const arrive = shown.arrivals.find((a) => a.friend.id === who.id)!.arrive;
+  const tile = (p: M.Plan, on: boolean) =>
+    `<div class="tile${on ? ' on' : ''}">${photo(p.spot)}<b>${p.spot.name}</b><span>${Math.min(p.sunny, length)} min of sun</span></div>`;
+  const reason = next
+    ? `Switching to ${next.spot.the} gives ${state.alone ? 'you' : 'everyone'} ${minutes(length - old.sunny)} more of sun. At ${old.spot.the}, ${
+        old.limit === 'shade'
+          ? `shade arrives at ${clock(old.shade!)}, too soon after ${does(old.last.friend, 'gets there', 'get there').replace(/^You/, 'you')}`
+          : old.limit === 'deadline'
+            ? `${does(old.first.friend, 'has', 'have').replace(/^You/, 'you')} to leave before the break is over`
+            : 'there is no direct sun by then'
+      }.`
+    : `${old.spot.name} still has the full ${length} minutes of sun, so nothing needs to move. The break now starts at ${clock(old.start)}.`;
+  return `
+  <div class="late">${bar('plan')}
+    <span class="tag">Simulated delay</span>
+    <p class="alert">${icon('clock')}<span>${does(who, 'is', 'are')} <b>${delay.min} min</b> late, now arriving <b>${clock(arrive)}</b>.</span></p>
+    <div class="swap${next ? '' : ' single'}">${tile(old, !next)}${next ? icon('next') + tile(next, true) : ''}</div>
+    <p class="why">${icon('info')}<span>${reason}</span></p>
+    <h2>New plan</h2>
+    <ul class="lines"><li>${icon('bench')}<span>${state.alone ? 'Arrive at' : 'Meet at'} ${shown.spot.name}</span><b>${clock(shown.meet)}</b></li>
+    <li>${icon('hourglass')}<span>Latest stay</span><b>${clock(shown.latestStay)}</b></li></ul>
+    ${arrivalRows(shown)}
+    <div class="actions">${
+      next
+        ? `<button class="line" data-act="keep">Keep ${old.spot.the}</button><button class="main" data-act="accept" data-v="${next.spot.id}">${state.alone ? 'Switch to' : 'Accept'} ${next.spot.the.replace(/^the /, state.alone ? 'the ' : '')}${state.alone ? '' : ' for everyone'}</button>`
+        : `<button class="line" data-act="go" data-v="plan">Discard</button><button class="main" data-act="keep">${state.alone ? 'Update my times' : "Update everyone's times"}</button>`
+    }</div>
+  </div>`;
+}
+
+function shortScreen() {
+  const p = current();
+  const asked = state.shorten ?? state.breakMin;
+  const other = alternative();
+  const run = M.activityMinutes(request());
+  const you = (name: string) => (state.alone ? name.replace(/^You/, 'you') : name);
+  const last = you(esc(p.last.friend.name)),
+    first = esc(p.first.friend.name);
+  const leaveBy = p.first.friend.until - p.first.minutes;
+  const why =
+    p.limit === 'sun'
+      ? `Nearby buildings block the sun at ${p.spot.the} once ${state.alone ? 'you are' : 'everyone is'} there at ${clock(p.meet + run)}.`
+      : p.limit === 'deadline'
+        ? `${does(p.first.friend, 'has', 'have')} to leave by ${clock(leaveBy)} to be back at ${clock(p.first.friend.until)}. With ${last} arriving at ${clock(p.last.arrive)}${run ? ` and a ${run} min run` : ''}, ${p.sunny ? `only ${minutes(p.sunny)} of sun remain.` : 'there is no time left for the break.'}`
+        : `Shade reaches ${p.spot.the} at ${clock(p.shade!)}. With ${last} arriving at ${clock(p.last.arrive)}${run ? ` and a ${run} min run` : ''}, only ${minutes(p.sunny)} of full sun remain.`;
+  const third =
+    p.limit === 'deadline'
+      ? [icon('hourglass'), `${first} must leave by`, clock(leaveBy)]
+      : [icon('sun'), 'Shade comes at', p.shade === null ? 'Already shaded' : clock(p.shade)];
+  return `
+  <div class="short" style="--sky:url(${IMAGES.sunset})">${bar('setup')}
+    <div class="banner"><h1>${p.sunny ? `Only ${p.sunny} sunny ${p.sunny === 1 ? 'minute' : 'minutes'}` : 'No sunny break'}<br />at ${p.spot.the}.</h1></div>
+    <div class="card">
+      <ul class="lines"><li>${icon('bench')}<span>Break asked for</span><b>${asked} min</b></li>
+      <li>${icon('person')}<span>${state.alone ? 'You arrive' : 'Last to arrive'}</span><b>${state.alone ? '' : last + ' at '}${clock(p.last.arrive)}</b></li>
+      <li>${third[0]}<span>${third[1]}</span><b>${third[2]}</b></li></ul>
+      <div class="limit"><h2>What's limiting it?</h2><p>${why} Deadlines and step-free routes are unchanged.</p></div>
+      <p class="promise">${icon('shield')}We never shorten your break without asking.</p>
+    </div>
+    <div class="choices">
+      <button data-act="shorten"${p.sunny ? '' : ' disabled'}>${icon('clock')}<span>Shorten<br />(${p.sunny} min)</span></button>
+      <button data-act="switch"${other ? ' class="pick"' : ' disabled'}>${icon('bench')}<span>Switch<br />spots</span></button>
+      <button data-act="times"${other ? '' : ' class="pick"'}>${icon('later')}<span>Pick<br />another time</span></button></div>
+    ${other ? `<p class="hint">${other.spot.name} has the full ${asked} min from ${clock(other.start)}.</p>` : `<p class="hint">No spot in the park fits the full ${asked} min in this window.</p>`}
+  </div>`;
+}
+
+const km = (m: number) => (m < 950 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1) + ' km');
+const pct = (x: number) => Math.round(x * 100) + '%';
+const stripBar = (r: M.Round, at?: number) => {
+  const pos = (m: number) => (100 * (m - r.leave)) / (r.back - r.leave);
+  return `<div class="timeline walkline" role="img" aria-label="${Math.round(r.sunny)} of ${Math.round(r.minutes)} minutes in the sun">${r.strip
+    .filter((s) => s.lit)
+    .map((s) => `<i style="left:${pos(s.start)}%;width:${pos(s.end) - pos(s.start)}%"></i>`)
+    .join('')}${at === undefined ? '' : `<b style="left:${Math.min(100, pos(at))}%"></b>`}</div>`;
+};
+function roundScreen() {
+  const r = round();
+  const s = state.solo;
+  const running = s.mode === 'run';
+  if (!r) {
+    const need = Math.ceil(rounds().shortest);
+    return `
+  <div class="short" style="--sky:url(${IMAGES.sunset})">${bar('setup')}
+    <div class="banner"><h1>That ${running ? 'run' : 'round'} needs<br />a little more time.</h1></div>
+    <div class="card"><ul class="lines"><li>${icon('clock')}<span>You are free for</span><b>${M.duration(s.until - s.from)}</b></li>
+      <li>${icon('walk')}<span>The shortest that fits takes</span><b>${M.duration(need)}</b></li></ul>
+      <p class="promise">${icon('info')}Widen your free time, pick a shorter ${running ? 'run' : 'round'}, or start closer to the park.</p></div>
+    <div class="actions"><button class="main" data-act="go" data-v="setup">Change my plan</button></div>
+  </div>`;
+  }
+  const best = Math.max(...r.departures.map((d) => d.share));
+  const others = rounds().rounds.filter((x) => x.id !== r.id);
+  const dark = r.sunny < 0.5;
+  return `
+  <div class="plan">${bar('map')}
+    <div class="lead"><h1>${running ? 'Your run' : 'Your round'}</h1><p>From ${s.place} · ${dayName(state.date)}</p></div>
+    <div class="route"><canvas id="route" role="img" aria-label="Route map. Gold stretches are in the sun, grey stretches are in shade."></canvas>
+      <span class="key"><i class="sunny"></i>Sun<i class="shaded"></i>Shade</span></div>
+    <div class="card">
+      <h2 class="name">${r.name}</h2>
+      <dl class="facts">
+        <div>${icon('clock')}<dt>Leave</dt><dd>${clock(r.leave)}</dd></div>
+        <div>${icon('flag')}<dt>Back by</dt><dd>${clock(Math.ceil(r.back))}</dd></div>
+        <div>${icon(running ? 'run' : 'walk')}<dt>${Math.round(r.minutes)} min</dt><dd>${km(r.metres)}</dd></div></dl>
+      <div class="sunline"><b>${Math.round(r.sunny)} min in the sun</b><span>${pct(r.share)}</span></div>
+      ${stripBar(r)}
+      ${dark ? `<p class="strip plain">${icon('info')}No direct sun reaches this route at that time.</p>` : ''}
+      ${r.departures.length > 1 ? `<h2>When to leave</h2>
+      <div class="departures" role="group" aria-label="Departure time">${r.departures
+        .map(
+          (d) => `<button data-act="leave" data-v="${d.leave}" aria-pressed="${d.leave === r.leave}" aria-label="${clock(d.leave)}, ${pct(d.share)} in the sun"><i class="${d.share > best - 0.02 ? 'best' : ''}" style="height:${Math.max(5, 100 * d.share)}%"></i></button>`,
+        )
+        .join('')}</div>
+      <div class="ends"><span>${clock(r.departures[0].leave)}</span><span>Taller means more sun</span><span>${clock(r.departures[r.departures.length - 1].leave)}</span></div>` : ''}
+      <h2>On the way</h2>
+      <ul class="legs">${r.legs
+        .map(
+          (l) => `<li>${icon(l.metres ? (running ? 'run' : 'walk') : 'bench')}<span><b>${l.name}</b><small>${l.metres ? km(l.metres) + ' · ' : ''}${Math.max(1, Math.round(l.minutes))} min</small></span><em>${pct(l.sunny / l.minutes)} sun</em></li>`,
+        )
+        .join('')}</ul>
+      ${others.length ? `<h2>Other ${running ? 'runs' : 'rounds'}</h2><ul class="others">${others
+        .map((o) => `<li><button data-act="pick" data-v="${o.id}"><span><b>${o.name}</b><small>${km(o.metres)} · ${Math.round(o.minutes)} min · ${pct(o.share)} in the sun</small></span>${icon('right')}</button></li>`)
+        .join('')}</ul>` : ''}
+      <div class="actions"><button class="line" data-act="preview">${icon('play')}Preview in 3D</button>
+      <button class="main" data-act="start" data-v="${r.id}">${icon(running ? 'run' : 'walk')}Start ${running ? 'run' : 'walk'}</button></div>
+      ${credit}
+    </div>
+  </div>`;
+}
+
+/* --------------------------------------------------------------------- map */
+
+let map: ReturnType<typeof createMap> | undefined;
+let mapFailed = false;
+/** Whoever is on the map, with where they are at every minute. */
+let cast: Actor[] = [];
+let playing = false,
+  walkView = false;
+const mapDate = () => (onWalk ? state.live!.req.date : state.date);
+const shownRound = () => (onWalk ? liveRound() : rounding() ? round() : undefined);
+
+function mapChrome() {
+  $('#mapModes').innerHTML = onWalk
+    ? ''
+    : tabs()
+        .map(
+          ([v, , label, glyph]) =>
+            `<button data-act="mode" data-v="${v}" aria-pressed="${v === tabOn()}">${icon(glyph)}${label}</button>`,
+        )
+        .join('');
+  const [rise, set] = M.daylight(mapDate());
+  const slider = $<HTMLInputElement>('#slider');
+  slider.min = String(rise);
+  slider.max = String(set);
+  if (!onWalk) minute = Math.min(set, Math.max(rise, minute));
+  slider.value = String(minute);
+  $('#range').textContent = clock(rise) + ' — ' + clock(set);
+  $('#dock').hidden = onWalk;
+  $('#liveDock').hidden = !onWalk;
+  if (!onWalk)
+    $('#mapPlan').innerHTML =
+      (rounding()
+        ? state.solo.mode === 'run' ? 'See my run' : 'See my round'
+        : current().feasible ? (state.alone ? 'See my plan' : 'See our plan') : 'See what is limiting it') + icon('next');
+  mapTools();
+}
+function mapTools() {
+  const set = (id: string, glyph: string, label: string, on: boolean) => {
+    const el = $(id);
+    el.innerHTML = icon(glyph);
+    el.setAttribute('aria-label', label);
+    el.classList.toggle('on', on);
+  };
+  $('#mapLook').innerHTML = icon('look');
+  $('#mapLook').classList.toggle('on', !$('#looks').hidden);
+  $('#mapLook').setAttribute('aria-expanded', String(!$('#looks').hidden));
+  const busy = street !== 'off';
+  $('#mapStreet').innerHTML = icon(busy ? 'close' : 'street') + (busy ? 'Cancel' : 'Street view');
+  $('#mapStreet').classList.toggle('on', busy);
+  $('#mapStreet').hidden = onWalk || street === 'in';
+  $('#mapPlay').hidden = onWalk || busy;
+  $('#mapView').hidden = $('#mapLocate').hidden = busy;
+  $('#hint').hidden = street !== 'pick' && street !== 'photos';
+  $('#hintText').textContent = street === 'photos' ? 'Tap a place to open it in Google Street View' : 'Tap a road, path or building to stand there';
+  $('#photoMode').textContent = street === 'photos' ? 'Use the 3D view' : 'Open photos instead';
+  $('#streetHere').textContent = shownRound() || !state.spotId ? 'My start' : 'My spot';
+  $('#streetHere').hidden = street === 'photos';
+  const inside = street === 'in';
+  $('#steps').hidden = $('#streetInfo').hidden = $('#streetActions').hidden = !inside;
+  $('#mapPlan').hidden = inside;
+  $('#mapBack').dataset.act = inside ? 'street-exit' : 'go';
+  $('#phone').classList.toggle('looking', inside);
+  $('#phone').classList.toggle('picking', busy && !inside);
+  map?.street.allow(!onWalk);
+  map?.street.photos(street === 'photos');
+  set('#mapPlay', playing ? 'pause' : 'play', playing ? 'Pause' : 'Play the plan', playing);
+  set('#mapView', walkView ? 'map' : 'walk', walkView ? 'Back to the map view' : 'Walk along at street level', walkView);
+  $('#phone').classList.toggle('street', walkView);
+}
+
+/* Street view: choosing a place, then standing in it. */
+let street: 'off' | 'pick' | 'photos' | 'in' = 'off';
+let standing: StreetInfo | undefined;
+let shade: { key: string; test: ReturnType<typeof M.sunTest> } | undefined;
+function streetPanel() {
+  if (street !== 'in' || !standing) return;
+  const { p, road, note, facing, photo } = standing;
+  const key = p.map((n) => n.toFixed(1)).join();
+  if (shade?.key !== key) shade = { key, test: M.sunTest(p) };
+  const sunny = shade.test(M.sunAt(mapDate(), minute));
+  const put = (id: string, text: string) => {
+    if ($(id).textContent !== text) $(id).textContent = text;
+  };
+  put('#streetRoad', road);
+  put('#streetNote', note ? `${note}` : facing);
+  put('#streetSun', sunny ? 'In the sun' : 'In shade');
+  $('#streetSun').classList.toggle('sunny', sunny);
+  $<HTMLAnchorElement>('#streetPhoto').href = photo;
+}
+const streetHooks = {
+  enter() {
+    walkView = false;
+    setPlaying(false);
+    street = 'in';
+    $('#looks').hidden = true;
+    mapTools();
+  },
+  change(info: StreetInfo) {
+    standing = info;
+    streetPanel();
+  },
+  miss: () => toast('No mapped road or path there'),
+  photo() {
+    street = 'off';
+    mapTools();
+  },
+};
+function leaveStreet() {
+  if (street === 'off') return;
+  street = 'off';
+  map?.street.leave();
+  mapTools();
+}
+
+const looks: [Look, string, string][] = [
+  ['light', 'Light', 'sun'],
+  ['dark', 'Dark', 'moon'],
+  ['festive', 'Festive', 'pine'],
+];
+function applyLook() {
+  $('#looks').innerHTML =
+    `<div class="looks">${looks
+      .map(([v, label, glyph]) => `<button data-act="look" data-v="${v}" aria-pressed="${v === state.look}">${icon(glyph)}${label}</button>`)
+      .join('')}</div>
+    <button class="fogRow" data-act="fog" role="switch" aria-checked="${state.fog}">${icon('fog')}<span>Fog</span><i></i></button>
+    <p>Changes the scene only. Sun times stay the same.</p>`;
+  $('#mapScreen').classList.toggle('dusk', state.look !== 'light');
+  map?.setLook(state.look, state.fog);
+}
+function mapTime() {
+  const slider = $<HTMLInputElement>('#slider');
+  $('#time').textContent = clock(Math.floor(minute));
+  slider.style.setProperty('--at', (100 * (minute - +slider.min)) / (+slider.max - +slider.min) + '%');
+  slider.setAttribute('aria-valuetext', clock(minute));
+  const r = shownRound();
+  const chosen = r ? (r.sit?.spot.id ?? '') : state.spotId;
+  const states = new Map(M.spots.map((s) => [s.id, pinState(s, Math.floor(minute), mapDate())]));
+  map?.setTime(mapDate(), minute);
+  map?.setPins(states, chosen);
+  streetPanel();
+  if (chosen && !playing && !onWalk)
+    $('#mapStatus').textContent =
+      spotById(chosen).name + { sunny: ' is sunny', shaded: ' is shaded', low: ' is sunny, low confidence' }[states.get(chosen)!];
+}
+async function openMap() {
+  mapChrome();
+  if (onWalk) liveTick();
+  if (!map && !mapFailed) {
+    // Let the loading state paint before the scene is built.
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
+    try {
+      const { createMap } = await import('./map3d.ts');
+      map ??= createMap($('#map3d'), (id) => openSpot(id), streetHooks);
+      $('#mapLoad').hidden = true;
+    } catch (e) {
+      console.error(e);
+      mapFailed = true;
+      $('#mapLoad').innerHTML = '<span>The 3D map needs WebGL 2. Your plan still works without it.</span>';
+    }
+  }
+  if (screen !== 'map') return;
+  const r = shownRound();
+  map?.setLayers(state.layers);
+  applyLook();
+  mapTools();
+  if (r) {
+    cast = [{ id: ME, label: 'You', color: '#35242f', track: r.track }];
+    map?.setLines([{ path: r.path, color: '#e59a1f', lit: r.lit }]);
+  } else {
+    const p = current();
+    const lines = p.arrivals.map((a) => ({ path: a.walk.path, color: colorOf(a.friend) }));
+    cast = p.arrivals.map((a) => ({
+      id: a.friend.id,
+      label: state.alone ? 'You' : a.friend.name.trim().slice(0, 1).toUpperCase(),
+      color: state.alone ? '#35242f' : colorOf(a.friend),
+      track: M.trackFor(a, p, request()),
+    }));
+    // The figure you follow is the first one.
+    const mine = cast.findIndex((a) => a.id === (state.alone ? ME : state.you));
+    if (mine > 0) cast.unshift(...cast.splice(mine, 1));
+    map?.setLines(state.mode === 'run' && !state.alone ? [...lines, { path: M.parkLoop, color: '#ffc14d' }] : lines);
+  }
+  map?.setActors(cast);
+  mapTime();
+  map?.show(true);
+  map?.setFollow(walkView);
+  map?.focus(r ? r.path : []);
+  if (playing || onWalk) startClock();
+}
+
+/* One clock drives both the preview and a walk in progress. */
+let clockOn = false,
+  clockLast = 0,
+  liveLast = 0;
+function startClock() {
+  if (clockOn) return;
+  clockOn = true;
+  clockLast = performance.now();
+  requestAnimationFrame(beat);
+}
+function beat(now: number) {
+  const run = screen === 'map' && (playing || onWalk);
+  if (!run) {
+    clockOn = false;
+    return;
+  }
+  requestAnimationFrame(beat);
+  const dt = Math.min(0.25, (now - clockLast) / 1000);
+  clockLast = now;
+  if (onWalk) {
+    if (now - liveLast < 200) return;
+    liveLast = now;
+    return liveTick();
+  }
+  const starts = Math.min(...cast.map((a) => a.track.t[0])),
+    ends = Math.max(...cast.map((a) => a.track.t[a.track.t.length - 1]));
+  if (minute < starts || minute >= ends) minute = starts;
+  let rate = (ends - starts) / 18;
+  if (walkView) {
+    // At street level, move at a steady 8 metres a second and hurry through the sitting.
+    const a = M.trackAt(cast[0].track, minute);
+    const b = M.trackAt(cast[0].track, minute + 0.2);
+    rate = a.moving && b.metres > a.metres ? 8 / ((b.metres - a.metres) / 0.2) : 2.5;
+  }
+  minute += rate * dt;
+  if (minute >= ends) {
+    minute = ends;
+    playing = false;
+    mapTools();
+  }
+  $<HTMLInputElement>('#slider').value = String(minute);
+  mapTime();
+}
+function setPlaying(on: boolean) {
+  playing = on;
+  mapTools();
+  if (on) startClock();
+}
+
+/* A walk in progress. Position is worked out from the pace, not from GPS. */
+const walked = () => {
+  const l = state.live!;
+  return ((l.paused ?? Date.now()) - l.started - l.idle) / 60000;
+};
+let liveDone = false;
+function liveTick() {
+  const r = liveRound();
+  if (!state.live || !r) return endWalk();
+  const l = state.live;
+  minute = Math.min(r.back, l.leave + walked());
+  const at = M.trackAt(r.track, minute);
+  const part = r.strip.find((s) => s.end > minute);
+  let t = l.leave;
+  const leg = r.legs.find((x) => (t += x.minutes) > minute) ?? r.legs[r.legs.length - 1];
+  // Cue the next real change, not a lamp post's worth of shade.
+  const turn = r.strip.find((s) => s.start > minute && s.lit !== part?.lit && s.end - s.start >= 0.75);
+  const left = turn ? Math.ceil(turn.start - minute) : 0;
+  const sunLeft = r.strip.some((s) => s.end > minute && s.lit);
+  const cue = minute >= r.back
+    ? 'You are back'
+    : !sunLeft
+      ? 'No more direct sun on this route'
+      : !turn
+        ? part!.lit ? 'Mostly sunny all the way back' : 'Mostly shade from here'
+        : `${part!.lit ? 'Shade' : 'Sun'} in about ${left} min`;
+  const put = (id: string, text: string) => {
+    if ($(id).textContent !== text) $(id).textContent = text;
+  };
+  const secs = Math.floor((minute - l.leave) * 60);
+  put('#liveTime', Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'));
+  put('#liveLeg', leg.name);
+  put('#liveCue', cue);
+  put('#liveMetres', km(at.metres));
+  put('#liveSun', Math.round(M.sunSoFar(r, minute)) + ' min');
+  put('#liveBack', clock(Math.ceil(r.back + (Date.now() - l.started) / 60000 - walked())));
+  $('#liveCueBox').classList.toggle('sunny', !!part?.lit);
+  $('#liveStrip').innerHTML = stripBar(r, minute);
+  const pause = $('#livePause');
+  const word = l.paused ? 'Resume' : 'Pause';
+  if (pause.dataset.word !== word) {
+    pause.dataset.word = word;
+    pause.innerHTML = icon(l.paused ? 'play' : 'pause') + word;
+  }
+  mapTime();
+  if (minute >= r.back && !liveDone) {
+    liveDone = true;
+    finishSheet();
+  }
+}
+function finishSheet() {
+  const r = liveRound()!;
+  const at = M.trackAt(r.track, minute);
+  const time = Math.round(minute - state.live!.leave);
+  sheet(
+    minute >= r.back ? 'Back home' : 'Finish here?',
+    `<dl class="facts done"><div><dt>Distance</dt><dd>${km(at.metres)}</dd></div><div><dt>Time</dt><dd>${M.duration(time)}</dd></div><div><dt>In the sun</dt><dd>${Math.round(M.sunSoFar(r, minute))} min</dd></div></dl>
+    <p class="muted">Estimated from your pace and a clear sky.</p>
+    <div class="actions">${minute >= r.back ? '' : '<button class="line" data-act="close">Keep going</button>'}<button class="main" data-act="end">Finish</button></div>`,
+  );
+}
+function endWalk() {
+  state.live = null;
+  onWalk = false;
+  walkView = false;
+  go('setup');
+}
+
+/* -------------------------------------------------------------- navigation */
+
+const views: Record<Exclude<Screen, 'map'>, () => string> = {
+  setup: setupScreen,
+  spot: spotScreen,
+  plan: planScreen,
+  late: lateScreen,
+  short: shortScreen,
+  round: roundScreen,
+};
+function render(keepScroll = false) {
+  save();
+  $('#mapScreen').hidden = screen !== 'map';
+  $('#screen').hidden = screen === 'map';
+  $('#phone').dataset.screen = screen;
+  if (screen === 'map') return void openMap();
+  map?.show(false);
+  const top = $('#screen').scrollTop;
+  $('#screen').innerHTML = views[screen]();
+  $('#screen').scrollTop = keepScroll ? top : 0;
+  if (screen === 'plan' || screen === 'round') drawRoute();
+}
+function drawRoute() {
+  const canvas = document.querySelector<HTMLCanvasElement>('#route');
+  if (!canvas) return;
+  if (screen === 'round') {
+    const r = round()!;
+    drawMap(canvas, [{ path: r.path, color: '#35242f', lit: r.lit }], null);
+    return;
+  }
+  const p = current();
+  const at = drawMap(
+    canvas,
+    p.arrivals.map((a) => ({ path: a.walk.path, color: colorOf(a.friend) })),
+    p.spot.p,
+    state.mode === 'run' && !state.alone ? M.parkLoop : undefined,
+  )!;
+  $('#routePin').style.transform = `translate(${at[0]}px,${at[1]}px)`;
+}
+function go(to: Screen) {
+  leaveStreet();
+  $('#looks').hidden = true;
+  if (to !== 'map') onWalk = playing = walkView = false;
+  if (!onWalk) {
+    if (rounding()) {
+      if (['plan', 'late', 'short'].includes(to)) to = 'round';
+      if (to === 'map' && !round()) to = 'round';
+    } else {
+      if (to === 'round') to = 'plan';
+      if (to !== 'setup' && !state.spotId) to = 'setup';
+      if (to === 'late' && !pending) to = 'plan';
+      if (to === 'plan' && !current().feasible) to = 'short';
+      else if (to === 'short' && current().feasible) to = 'plan';
+    }
+  }
+  screen = to;
+  if (location.hash !== '#' + to) history.pushState(null, '', '#' + to);
+  render();
+}
+window.addEventListener('popstate', () => {
+  closeSheet();
+  const to = location.hash.slice(1) as Screen;
+  go(['setup', 'map', 'spot', 'plan', 'late', 'short', 'round'].includes(to) ? to : 'setup');
+});
+function openSpot(id: string) {
+  if (onWalk) return;
+  viewing = id;
+  cameFrom = screen;
+  go('spot');
+}
+/** Choose the best spot for the current request, then show it on the map. */
+function find() {
+  onWalk = playing = walkView = false;
+  Object.assign(state, { delay: null, shorten: null });
+  if (rounding()) {
+    Object.assign(state.solo, { pick: '', leave: null });
+    const r = round();
+    if (r) minute = r.leave;
+    return go(r ? 'map' : 'round');
+  }
+  const p = mode() === 'destination' ? M.evaluate(spotById(state.dest), request()) : M.rank(request())[0];
+  state.spotId = p.spot.id;
+  minute = p.start;
+  go('map');
+}
+
+/* ------------------------------------------------------------------ sheets */
+
+let opener: HTMLElement | null = null;
+function sheet(title: string, body: string) {
+  if ($('#sheet').hidden) opener = document.activeElement as HTMLElement;
+  $('#sheet').innerHTML =
+    `<div class="scrim" data-act="close"></div><div class="panel" role="dialog" aria-modal="true" aria-label="${title}" tabindex="-1">
+    <header><h2>${title}</h2><button class="round" data-act="close" aria-label="Close">${icon('close')}</button></header>${body}</div>`;
+  $('#sheet').hidden = false;
+  $('#sheet .panel').focus();
+}
+function closeSheet() {
+  if ($('#sheet').hidden) return;
+  $('#sheet').hidden = true;
+  $('#sheet').innerHTML = '';
+  if (opener?.isConnected) opener.focus();
+}
+
+let draft: M.Friend | null = null;
+const toTime = (m: number) => [Math.floor(m / 60), m % 60].map((n) => String(n).padStart(2, '0')).join(':');
+function friendSheet() {
+  const f = draft!;
+  const exists = state.friends.some((x) => x.id === f.id);
+  sheet(
+    exists ? 'Edit friend' : 'Add friend',
+    `<form id="friendForm">
+      <label>Name<input name="name" required maxlength="20" autocomplete="off" value="${esc(f.name)}" /></label>
+      <label>Starting from<select name="place">${M.places
+        .map((p) => `<option${p.name === f.place ? ' selected' : ''}>${p.name}</option>`)
+        .join('')}</select></label>
+      <div class="pair"><label>Free from<input name="from" type="time" required value="${toTime(f.from)}" /></label>
+      <label>Back by<input name="until" type="time" required value="${toTime(f.until)}" /></label></div>
+      <fieldset><legend>Walking pace</legend>${(['Leisure', 'Normal', 'Brisk'] as M.Pace[])
+        .map((p) => `<label><input type="radio" name="pace" value="${p}"${p === f.pace ? ' checked' : ''} /><span>${p}</span></label>`)
+        .join('')}</fieldset>
+      <label class="toggle"><span>Step-free route<small>Avoid mapped steps</small></span><input type="checkbox" name="stepFree"${f.stepFree ? ' checked' : ''} /></label>
+      <p class="error" role="alert"></p>
+      <div class="actions">${exists && state.friends.length > 1 ? '<button type="button" class="line" data-act="remove">Remove</button>' : ''}<button class="main">Save</button></div></form>`,
+  );
+}
+let late: M.Delay = { id: '', min: 6 };
+function lateSheet() {
+  sheet(
+    state.alone ? 'Running late?' : "Who's running late?",
+    `<div class="people"${state.alone ? ' hidden' : ''}>${crew()
+      .map((f) => `<button data-act="late-who" data-v="${f.id}" aria-pressed="${f.id === late.id}">${monogram(f)}${nameOf(f)}</button>`)
+      .join('')}</div>
+    <div class="stepper"><button class="round" data-act="late-min" data-v="-1" aria-label="One minute less">${icon('minus')}</button>
+    <output><b>${late.min}</b> min late</output>
+    <button class="round" data-act="late-min" data-v="1" aria-label="One minute more">${icon('plus')}</button></div>
+    <p class="muted">This is a simulation. GoldenHour does not track anyone's location.</p>
+    <div class="actions"><button class="main" data-act="late-check">Check the plan</button></div>`,
+  );
+}
+const reportSpot = () => (screen === 'spot' ? spotById(viewing) : spotById(state.spotId));
+const reportMinute = () => (screen === 'spot' ? minute : current().start);
+function reportSheet() {
+  const s = reportSpot();
+  sheet(
+    'Report shade',
+    `<p>Mark ${s.the} as shaded at <b>${clock(reportMinute())}</b>? Its sun is hidden for ${M.REPORT_MIN} minutes and your plan is checked again.</p>
+    <p class="muted">Reports stay on this device.</p>
+    <div class="actions"><button class="line" data-act="close">Cancel</button><button class="main" data-act="report-yes">${icon('flag')}Report shade</button></div>`,
+  );
+}
+function timesSheet() {
+  // Someone already late cannot make an earlier time, and nobody can meet in the past.
+  const today = M.bengaluruNow();
+  const list = M.otherTimes(
+    spotById(state.spotId),
+    request({ delay: null, breakMin: state.breakMin }),
+    (shift, leave) => (!state.delay || shift > 0) && (state.date !== today.date || leave >= today.minute),
+  );
+  sheet(
+    'Pick another time',
+    list.length
+      ? `<p>Times ${dayName(state.date).toLowerCase() === 'today' ? 'today' : 'that day'} with the full ${state.breakMin} min at ${spotById(state.spotId).the}. ${state.alone ? 'Your free time moves with it.' : "Everyone's window moves by the same amount."}</p>
+      <ul class="times">${list
+        .map(
+          ({ shift, plan }) =>
+            `<li><button data-act="shift" data-v="${shift}"><b>${clock(plan.start)} – ${clock(plan.end)}</b><small>${M.duration(Math.abs(shift))} ${shift > 0 ? 'later' : 'earlier'}</small>${icon('right')}</button></li>`,
+        )
+        .join('')}</ul>`
+      : `<p>No other time that day gives ${state.alone ? 'you' : 'this group'} the full break. Try a shorter break or wider time windows.</p><div class="actions"><button class="main" data-act="go" data-v="setup">${state.alone ? 'Change my plan' : 'Edit the group'}</button></div>`,
+  );
+}
+function layersSheet() {
+  const row = (k: keyof Layers, name: string, note: string) =>
+    `<label class="toggle"><span>${name}<small>${note}</small></span><input type="checkbox" data-layer="${k}"${state.layers[k] ? ' checked' : ''} /></label>`;
+  sheet(
+    'Map layers',
+    row('sunPath', 'Sun path', 'The arc of the sun for this day') +
+      row('benches', 'All 67 benches', 'Every bench mapped in the park') +
+      row('trees', 'Trees', 'Illustrative. Hide them to see building shade') +
+      row('edge', 'Park boundary', 'Outline of Swabhiman Park') +
+      (WALK
+        ? `<a class="link" href="GoldenHour-Walk.html" target="_blank" rel="noopener">${icon('walk')}<span>Walk the park<small>Open the immersive 3D walk</small></span>${icon('right')}</a>`
+        : '') +
+      `<button class="link" data-act="credits">${icon('info')}<span>Data and credits<small>Sources and what the model leaves out</small></span>${icon('right')}</button>`,
+  );
+}
+const creditsSheet = () =>
+  sheet(
+    'Data and credits',
+    `<div class="prose"><p>Sun times are clear-sky estimates from building footprints and heights at Swabhiman Park, HSR Layout, Bengaluru. They leave out tree shade, clouds, terrain and sun lower than 5 degrees. They have not been checked on site. A walk in progress is placed by your pace, not by GPS.</p>
+    <p>Starting points such as Maple Hostel are sample locations. Spot names describe real mapped benches. Pictures are renders of the 3D model. Step-free means the route avoids mapped steps. It is not an accessibility survey.</p>
+    <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Building heights from <a href="https://sites.research.google/gr/open-buildings/temporal/" target="_blank" rel="noopener">Google Research Open Buildings 2.5D Temporal</a>, CC BY 4.0. Land cover © <a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noopener">ESA WorldCover project 2021</a>, CC BY 4.0. Both contain modified Copernicus Sentinel data.</p>
+    <p>Pictures use sky panoramas from Poly Haven, CC0. 3D by Three.js, solar position by SunCalc.</p>
+    <details><summary>Software licences</summary><pre>${$('#licences').innerHTML}</pre></details></div>`,
+  );
+
+/* ----------------------------------------------------------------- actions */
+
+const changed = () => {
+  Object.assign(state, { spotId: '', delay: null, shorten: null });
+  Object.assign(state.solo, { pick: '', leave: null });
+};
+const tune = (over: Partial<Solo>) => {
+  Object.assign(state.solo, over);
+  changed();
+  render(true);
+};
+const actions: Record<string, (v: string) => void> = {
+  go(v) {
+    closeSheet();
+    go(v === 'return' ? (cameFrom === 'spot' ? 'map' : cameFrom) : (v as Screen));
+  },
+  mode(v) {
+    if (state.alone) state.solo.mode = v as SoloMode;
+    else state.mode = v as M.Mode;
+    if (screen === 'map') return find();
+    changed();
+    render(true);
+  },
+  length(v) {
+    state.breakMin = +v;
+    changed();
+    render(true);
+  },
+  km(v) {
+    if (state.alone) state.solo.runKm = +v;
+    else state.runKm = +v;
+    changed();
+    render(true);
+  },
+  who(v) {
+    state.alone = v === 'solo';
+    if (!state.alone && state.dest === 'any') state.dest = 'lakeside';
+    changed();
+    render(true);
+  },
+  'solo-min': (v) => tune({ minutes: +v }),
+  'solo-sit': (v) => tune({ sit: +v }),
+  'solo-pace': (v) => tune({ pace: v as M.Pace }),
+  leave(v) {
+    state.solo.leave = +v;
+    minute = +v;
+    render(true);
+  },
+  pick(v) {
+    Object.assign(state.solo, { pick: v, leave: null });
+    minute = round()!.leave;
+    render();
+  },
+  street() {
+    if (street !== 'off') return leaveStreet();
+    // Already walking along: look around from here.
+    if (walkView) return map?.street.enter(map.street.here());
+    setPlaying(false);
+    $('#looks').hidden = true;
+    street = 'pick';
+    mapTools();
+  },
+  photos() {
+    street = street === 'photos' ? 'pick' : 'photos';
+    mapTools();
+  },
+  'street-here'() {
+    map?.street.enter(shownRound() || !state.spotId ? map.street.here() : spotById(state.spotId).p);
+  },
+  'street-exit': leaveStreet,
+  step(v) {
+    if (map && !map.street.step(+v)) toast('The mapped path ends here');
+  },
+  looks() {
+    $('#looks').hidden = !$('#looks').hidden;
+    mapTools();
+  },
+  look(v) {
+    state.look = v as Look;
+    applyLook();
+    save();
+  },
+  fog() {
+    state.fog = !state.fog;
+    applyLook();
+    save();
+  },
+  play: () => setPlaying(!playing),
+  view() {
+    walkView = !walkView;
+    if (walkView && !onWalk) {
+      const { t } = cast[0].track;
+      if (minute < t[0] || minute >= t[t.length - 1]) minute = t[0] + 0.01;
+      mapTime();
+    }
+    mapTools();
+    map?.setFollow(walkView);
+    if (walkView && !onWalk) setPlaying(true);
+  },
+  preview() {
+    minute = round()!.leave;
+    go('map');
+    walkView = playing = true;
+    mapTools();
+    if (map) {
+      map.setFollow(true);
+      startClock();
+    }
+  },
+  start(v) {
+    const t = new Date(Date.now() + 19800000);
+    const req = roundRequest();
+    const toSpot = v.startsWith('to-');
+    state.live = {
+      id: v,
+      req: {
+        ...req,
+        date: M.bengaluruNow().date,
+        sit: toSpot ? (state.shorten ?? state.breakMin) : req.sit,
+        metres: toSpot ? undefined : req.metres,
+      },
+      started: Date.now(),
+      paused: null,
+      idle: 0,
+      leave: t.getUTCHours() * 60 + t.getUTCMinutes() + t.getUTCSeconds() / 60,
+    };
+    liveDone = false;
+    playing = walkView = false;
+    onWalk = true;
+    go('map');
+  },
+  'live-open'() {
+    onWalk = true;
+    go('map');
+  },
+  'live-pause'() {
+    const l = state.live!;
+    if (l.paused) Object.assign(l, { idle: l.idle + Date.now() - l.paused, paused: null });
+    else l.paused = Date.now();
+    save();
+    liveTick();
+  },
+  'live-end': finishSheet,
+  end() {
+    closeSheet();
+    endWalk();
+  },
+  you() {
+    sheet(
+      'Who are you?',
+      `<div class="people">${state.friends
+        .map((f) => `<button data-act="you-set" data-v="${f.id}" aria-pressed="${f.id === state.you}">${monogram(f)}${esc(f.name)}</button>`)
+        .join('')}</div>`,
+    );
+  },
+  'you-set'(v) {
+    state.you = v;
+    closeSheet();
+    render(true);
+  },
+  friend(v) {
+    draft = { ...state.friends.find((f) => f.id === v)! };
+    friendSheet();
+  },
+  add() {
+    const like = state.friends[0];
+    const place = M.places.find((p) => !state.friends.some((f) => f.place === p.name)) ?? M.places[0];
+    draft = { ...like, id: 'f' + Date.now(), name: '', place: place.name, pace: 'Normal', stepFree: false };
+    friendSheet();
+  },
+  remove() {
+    state.friends = state.friends.filter((f) => f.id !== draft!.id);
+    if (!state.friends.some((f) => f.id === state.you)) state.you = state.friends[0].id;
+    changed();
+    closeSheet();
+    render(true);
+  },
+  plan: () => go('plan'),
+  open: openSpot,
+  meet() {
+    if (rounding()) {
+      state.solo.mode = 'destination';
+      state.dest = viewing;
+      state.spotId = '';
+    }
+    if (state.spotId !== viewing) Object.assign(state, { spotId: viewing, shorten: null });
+    go('plan');
+  },
+  locate: () => map?.resetView(),
+  layers: layersSheet,
+  credits: creditsSheet,
+  close: closeSheet,
+  late() {
+    const other = state.alone ? crew()[0] : (state.friends.find((f) => f.id === 'kabir') ?? state.friends[0]);
+    late = { id: state.delay?.id ?? other.id, min: state.delay?.min ?? 6 };
+    lateSheet();
+  },
+  'late-who'(v) {
+    late.id = v;
+    lateSheet();
+  },
+  'late-min'(v) {
+    late.min = Math.min(60, Math.max(1, late.min + +v));
+    lateSheet();
+    $(`[data-act="late-min"][data-v="${v}"]`).focus();
+  },
+  'late-check'() {
+    pending = { ...late };
+    closeSheet();
+    if (!current({ delay: pending }).feasible && !alternative({ delay: pending })) {
+      state.delay = pending;
+      return go('short');
+    }
+    go('late');
+  },
+  keep() {
+    state.delay = pending;
+    const ok = current().feasible;
+    go('plan');
+    if (ok) toast(state.alone ? 'Your times are updated' : "Everyone's times are updated");
+  },
+  accept(v) {
+    Object.assign(state, { delay: pending, spotId: v });
+    go('plan');
+    toast('Moved to ' + spotById(v).the);
+  },
+  shorten() {
+    state.shorten = current().sunny;
+    go('plan');
+    toast('Break shortened to ' + state.shorten + ' min');
+  },
+  switch() {
+    state.spotId = alternative()!.spot.id;
+    go('plan');
+    toast('Moved to ' + spotById(state.spotId).the);
+  },
+  times: timesSheet,
+  shift(v) {
+    if (state.alone) Object.assign(state.solo, { from: state.solo.from + +v, until: state.solo.until + +v });
+    else state.friends = state.friends.map((f) => ({ ...f, from: f.from + +v, until: f.until + +v }));
+    Object.assign(state, { delay: null, shorten: null });
+    closeSheet();
+    go('plan');
+    toast((state.alone ? 'You now arrive at ' : 'Meeting moved to ') + clock(current().meet));
+  },
+  report: reportSheet,
+  'report-yes'() {
+    const s = reportSpot();
+    const entry = { spotId: s.id, date: state.date, minute: reportMinute() };
+    state.reports = [...state.reports.filter((r) => r.spotId !== s.id || r.date !== state.date), entry];
+    closeSheet();
+    if (screen === 'spot') render(true);
+    else go('plan');
+    toast('Thanks. ' + s.name + ' is marked as shaded');
+  },
+  'undo-report'() {
+    state.reports = state.reports.filter((r) => r.spotId !== viewing || r.date !== state.date);
+    render(true);
+  },
+  bookmark() {
+    const on = state.saved.includes(viewing);
+    state.saved = on ? state.saved.filter((s) => s !== viewing) : [...state.saved, viewing];
+    render(true);
+    toast(on ? 'Removed from saved spots' : 'Spot saved on this device');
+  },
+  async share() {
+    const s = spotById(viewing);
+    const list = M.sunWindows(s, state.date, state.reports).map((w) => clock(w.startMin) + ' to ' + clock(w.endMin));
+    const text = `${s.name}, Swabhiman Park. ${dayName(state.date)}: ${list.length ? 'sunny ' + list.join(' and ') : 'no direct sun'}.`;
+    try {
+      if (navigator.share) return await navigator.share({ title: 'GoldenHour', text });
+      await navigator.clipboard.writeText(text);
+      toast('Sun times copied');
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') toast('Sharing is not available here');
+    }
+  },
+};
+
+document.addEventListener('click', (e) => {
+  const el = (e.target as Element).closest<HTMLElement>('[data-act]');
+  if (!el) return;
+  const { act, v } = el.dataset;
+  const before = `[data-act="${act}"]` + (v === undefined ? '' : `[data-v="${v}"]`);
+  actions[act!](v ?? '');
+  // Segmented controls re-render. Put focus back where it was.
+  if (['mode', 'length', 'km', 'late-who', 'who', 'solo-min', 'solo-sit', 'solo-pace', 'leave', 'look', 'fog'].includes(act!)) document.querySelector<HTMLElement>(before)?.focus();
+});
+document.addEventListener('input', (e) => {
+  const el = e.target as HTMLInputElement;
+  if (el.id === 'slider') {
+    if (playing) setPlaying(false);
+    minute = +el.value;
+    mapTime();
+  } else if (el.id === 'group') {
+    state.group = el.value;
+    save();
+  }
+});
+document.addEventListener('change', (e) => {
+  const el = e.target as HTMLInputElement;
+  if (el.id === 'date') {
+    if (el.value && el.validity.valid) state.date = el.value;
+    changed();
+    render(true);
+  } else if (el.id === 'soloPlace') {
+    tune({ place: el.value });
+  } else if (el.id === 'soloStep') {
+    tune({ stepFree: el.checked });
+  } else if (el.id === 'soloFrom' || el.id === 'soloUntil') {
+    const [h, m] = el.value.split(':').map(Number);
+    const next = { ...state.solo, [el.id === 'soloFrom' ? 'from' : 'until']: h * 60 + m };
+    const bad = !el.value || next.until <= next.from;
+    $('#soloError').textContent = bad ? 'The end must be later than the start.' : '';
+    if (!bad) {
+      Object.assign(state.solo, { from: next.from, until: next.until });
+      changed();
+      save();
+    }
+  } else if (el.id === 'dest') {
+    state.dest = el.value;
+    changed();
+    save();
+  } else if (el.dataset.layer) {
+    state.layers[el.dataset.layer as keyof Layers] = el.checked;
+    map?.setLayers(state.layers);
+    save();
+  }
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.target as HTMLFormElement;
+  if (form.id !== 'friendForm') {
+    if ($('#screen .error')?.textContent) return;
+    return find();
+  }
+  const data = new FormData(form);
+  const time = (k: string) => {
+    const [h, m] = String(data.get(k)).split(':').map(Number);
+    return h * 60 + m;
+  };
+  const f: M.Friend = {
+    ...draft!,
+    name: String(data.get('name')).trim(),
+    place: String(data.get('place')),
+    from: time('from'),
+    until: time('until'),
+    pace: data.get('pace') as M.Pace,
+    stepFree: data.has('stepFree'),
+  };
+  const problem = !f.name ? 'Add a name.' : !(f.until > f.from) ? 'Back by must be later than Free from.' : '';
+  if (problem) {
+    form.querySelector('.error')!.textContent = problem;
+    return;
+  }
+  const i = state.friends.findIndex((x) => x.id === f.id);
+  if (i < 0) state.friends.push(f);
+  else state.friends[i] = f;
+  changed();
+  closeSheet();
+  render(true);
+});
+// Hold a step button to keep walking.
+let holding = 0;
+$('#steps').addEventListener('pointerdown', (e) => {
+  const by = (e.target as Element).closest<HTMLElement>('[data-v]')?.dataset.v;
+  if (!by) return;
+  clearInterval(holding);
+  holding = window.setInterval(() => map?.street.step(+by), 440);
+});
+for (const end of ['pointerup', 'pointercancel', 'blur'])
+  window.addEventListener(end, () => clearInterval(holding));
+document.addEventListener('keydown', (e) => {
+  if (!$('#sheet').hidden || screen !== 'map' || street === 'off') return;
+  if (e.key === 'Escape') return leaveStreet();
+  if (street !== 'in' || (e.target as Element).matches('input')) return;
+  const k = e.key.toLowerCase();
+  const walk = { w: 1, arrowup: 1, s: -1, arrowdown: -1 }[k];
+  const turn = { a: -0.2, arrowleft: -0.2, d: 0.2, arrowright: 0.2 }[k];
+  if (!walk && !turn) return;
+  e.preventDefault();
+  if (walk) map?.street.step(walk);
+  else map?.street.turn(turn!);
+});
+document.addEventListener('keydown', (e) => {
+  if ($('#sheet').hidden) return;
+  if (e.key === 'Escape') closeSheet();
+  if (e.key !== 'Tab') return;
+  // Keep keyboard focus inside the open sheet.
+  const all = [...document.querySelectorAll<HTMLElement>('#sheet .panel :is(button,input,select,a,summary):not([disabled])')];
+  const [first, last] = [all[0], all[all.length - 1]];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === $('#sheet .panel'))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+});
+
+/* -------------------------------------------------------------------- boot */
+
+$('#mapLogo').innerHTML = logo;
+$('#mapBack').innerHTML = icon('back');
+$('#mapLayers').innerHTML = icon('layers');
+$('#mapLocate').innerHTML = icon('locate');
+$('#stepBack').innerHTML = icon('down');
+$('#stepOn').innerHTML = icon('up');
+$('#streetPhoto').innerHTML = icon('out') + 'Google Street View';
+$('#mapLoad').innerHTML = logo + '<span>Preparing the park</span>';
+$('#backdrop').style.backgroundImage = `url(${IMAGES.dusk})`;
+const tick = () => {
+  const d = new Date();
+  $('#statusTime').textContent = ((d.getHours() + 11) % 12) + 1 + ':' + String(d.getMinutes()).padStart(2, '0');
+};
+tick();
+setInterval(tick, 10000);
+let resizing = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizing);
+  resizing = window.setTimeout(() => (screen === 'plan' || screen === 'round') && drawRoute(), 120);
+});
+if (rounding()) minute = round()?.leave ?? minute;
+else if (state.spotId) minute = current().start;
+const wanted = location.hash.slice(1) as Screen;
+history.replaceState(null, '', location.hash || '#setup');
+// A reload in the middle of a walk goes straight back to it.
+onWalk = !!state.live && wanted === 'map';
+go(['map', 'plan', 'short', 'spot', 'round'].includes(wanted) ? wanted : 'setup');
