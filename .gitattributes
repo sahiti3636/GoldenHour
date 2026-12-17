@@ -1,0 +1,5 @@
+# Generated data is written with LF line endings. Keep it LF in every checkout,
+# so a rebuild on Windows does not show unchanged files as modified.
+data/graph.json text eol=lf
+data/spots.geojson text eol=lf
+data/segments_to_check.csv text eol=lf
