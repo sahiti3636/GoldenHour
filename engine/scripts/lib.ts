@@ -339,17 +339,33 @@ export function loadSpots(): { spots: Spot[]; source: string; demo: boolean } {
   return { spots: parseSpots(readJson(PATHS.demoSpots)), source: rel(PATHS.demoSpots), demo: true };
 }
 
-/** Real /data/buildings.geojson if present, else the demo build output. */
-export function loadBuildings(): { buildings: Building[]; source: string; demo: boolean } {
-  if (existsSync(PATHS.buildings)) {
+/**
+ * Real /data/buildings.geojson if present, else the demo build output.
+ * Pass forceDemo when the spots are demo fixtures: demo spots only make sense
+ * next to demo buildings, never mixed with the real campus.
+ */
+export function loadBuildings(forceDemo = false): { buildings: Building[]; source: string; demo: boolean } {
+  if (!forceDemo && existsSync(PATHS.buildings)) {
     return { buildings: readJson<BuildingCollection>(PATHS.buildings).features, source: rel(PATHS.buildings), demo: false };
   }
   const demo = join(DEMO_OUT_DIR, "buildings.geojson");
   if (existsSync(demo)) {
-    demoBanner(`${rel(PATHS.buildings)} not found`);
+    if (!forceDemo) demoBanner(`${rel(PATHS.buildings)} not found`);
+    else console.log(`Spots are demo fixtures, so the DEMO buildings are used too (${rel(demo)}).\n`);
     return { buildings: readJson<BuildingCollection>(demo).features, source: rel(demo), demo: true };
   }
-  throw new Error(`${rel(PATHS.buildings)} not found. Run: npm run engine:build-buildings`);
+  throw new Error(
+    forceDemo
+      ? `demo buildings not built yet. Run: npm run engine:build-buildings -- --demo`
+      : `${rel(PATHS.buildings)} not found. Run: npm run engine:build-buildings`,
+  );
+}
+
+/** Spots, plus buildings that belong with them (demo spots -> demo buildings). */
+export function loadScene() {
+  const s = loadSpots();
+  const b = loadBuildings(s.demo);
+  return { spots: s.spots, spotSource: s.source, buildings: b.buildings, buildingSource: b.source, demo: s.demo || b.demo };
 }
 
 export { existsSync, readFileSync, writeFileSync, mkdirSync, join };

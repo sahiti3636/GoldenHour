@@ -11,7 +11,12 @@
     "engine:typecheck": "tsc --noEmit",
     "engine:build-buildings": "tsx scripts/buildBuildings.ts",
     "engine:intervals": "tsx scripts/computeIntervals.ts",
-    "engine:export": "tsx scripts/exportShadows.ts"
+    "engine:export": "tsx scripts/exportShadows.ts",
+    "engine:transitions": "tsx scripts/transitions.ts",
+    "engine:sensitivity": "tsx scripts/sensitivity.ts",
+    "engine:fit": "tsx scripts/fitHeight.ts",
+    "engine:evidence": "tsx scripts/evidence.ts",
+    "engine:osm": "tsx scripts/osmToGeojson.ts"
   },
   "dependencies": {
     "polygon-clipping": "^0.15.7",

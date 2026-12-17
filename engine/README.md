@@ -1,0 +1,79 @@
+# /engine: shadow engine (Person 1)
+
+Works out where building shadows fall on campus at any minute, and when each spot is in sun.
+The same TypeScript runs in the browser (Vite), in AWS Lambda (Node 20, Amplify Gen 2 esbuild)
+and in Vitest. The core files (`index.ts`, `geo.ts`, `sun.ts`, `shadow.ts`, `types.ts`) use no
+Node APIs, no path aliases and no top-level await. Dependencies are `suncalc` and `polygon-clipping`.
+
+## Public API (`import … from "../engine"` → `index.ts`)
+
+| Export | What it does |
+|---|---|
+| `shadowPolygons(buildings, date, minute, {merge?})` | Shadows as a GeoJSON FeatureCollection in [lon, lat]. `merge: true` (default) gives ONE MultiPolygon feature (all shadows and footprints) for one fill layer; `merge: false` gives one feature per building (`buildingId`, `heightM`). Empty when the sun is under 5°. |
+| `isSunlit(spot, buildings, date, minute)` | `true` only if the sun is at least 5° up, the spot isn't inside or on the edge of a footprint, and no shadow covers it. |
+| `intervalsForSpot(spot, buildings, date)` | A `SunInterval`: sunny runs `{startMin, endMin}` for the day. Spots near trees get `confidence: "low"`. |
+| `transitionsForSpot(spot, buildings, date)` | Every sun/shade change: `{minute, kind, buildingIds}`. Empty `buildingIds` means the sun crossed 5°. |
+| `shadingBuildings(spot, buildings, date, minute)` | buildingIds whose shadow covers the spot. |
+| `sunAt(date, minute)` | `{altitudeDeg, bearingDeg, shadowBearingDeg, shadowRatio}`; bearings are compass degrees. |
+| `toLocal(lon, lat)` / `fromLocal(x, y)` | Metres east/north of the campus origin, and back. |
+| `MIN_SUN_ALT_DEG` | `5` |
+| types | `Building`, `Spot`, `SunInterval`, `MinuteRange`, `Transition`, `ShadeReport`, … |
+
+### Time slider (Person 3)
+
+```ts
+import { shadowPolygons } from "../engine";
+import buildings from "../data/buildings.geojson?raw"; // or fetch it
+const fc = shadowPolygons(JSON.parse(buildings).features, "2026-12-19", minute); // minute = 497 for 8:17
+(map.getSource("shadows") as maplibregl.GeoJSONSource).setData(fc);
+// once: map.addSource("shadows", {type: "geojson", data: fc}); map.addLayer({id: "shadows", type: "fill", source: "shadows", paint: {"fill-color": "#000", "fill-opacity": 0.35}});
+```
+
+Speed with 100 buildings: about 9–13 ms per call (median, Node), so calling it on every slider move is fine.
+
+## Conventions
+
+- **Times** are whole minutes after IST midnight: 8:17 am = `497`. **Dates** are `"YYYY-MM-DD"`.
+  Every real instant is built as `new Date("YYYY-MM-DDTHH:MM:00+05:30")`, so results are the same
+  on a laptop and in UTC Lambda (tests run under `TZ=UTC` and `TZ=America/Los_Angeles`).
+- **Intervals are half-open:** `startMin` is the first sunny minute and `endMin` the **first shaded
+  minute**, so available minutes = `endMin - startMin`. Courtyard sunny 8:17–8:33 → `{497, 513}`.
+- **Coordinates** in files are `[lon, lat]`. Geometry is computed in local metres around the
+  campus origin **12.8447 N, 77.6632 E**.
+- **The 5° rule:** below 5° of sun height everything counts as shade (shadows are over 11× the
+  building height there and small errors dominate). On 19 Dec that is before ~07:03 and after ~17:31.
+- **Shadows are a sweep, not a convex hull:** footprint ∪ shifted footprint ∪ the strips between
+  them. L-shapes, courtyards (holes) and raised structures (optional `minHeightM`, e.g. a water
+  tank on a roof) come out right.
+- Ignored by design: trees, slope, cloud, refraction near the horizon.
+
+## Data files
+
+| File | Written by | Notes |
+|---|---|---|
+| `data/raw/osm-buildings.geojson` | `engine:osm` from an OSM download | Campus buildings plus outside buildings whose shadow can reach campus. © OpenStreetMap contributors, ODbL 1.0 |
+| `data/heights.csv` | Person 1 (by hand) | `buildingId,floors,heightM,heightSource`; `heightSource` is `osm`, `floors` or `measured` |
+| `data/buildings.geojson` | `engine:build-buildings` | Contract `Building` features |
+| `data/sunIntervals.json` | `engine:intervals` | Contract `SunInterval[]`, sorted by date then spotId |
+| `engine/evidence/observations.csv` | Person 1 (field work) | `spotId,date,kind,predicted,observed,tuned,photo,notes` |
+
+## Scripts (run in `engine/`; `npm install` first)
+
+| Command | Purpose |
+|---|---|
+| `npm run engine:test` / `engine:test:tz` | All tests / the same under UTC and Los Angeles |
+| `npm run engine:build-buildings` | OSM export + heights.csv → buildings.geojson. Buildings with no height are left out and listed loudly. |
+| `npm run engine:intervals -- --dates 2026-12-17,2026-12-18` | sunIntervals.json + summary table |
+| `npm run engine:export -- --date 2026-12-17 --time 16:40` | One GeoJSON for geojson.io: shadows, buildings, spots |
+| `npm run engine:transitions -- --date D [--windows 08:00-09:00,16:30-17:00]` | Field list: sun/shade changes with the casting building |
+| `npm run engine:sensitivity -- --date D [--floors 1]` | How far each change moves at ±1 floor; over 4 min = not filmable |
+| `npm run engine:fit -- --spot S --date D --observed HH:MM [--building ID]` | Height that matches an observed edge (writes nothing) |
+| `npm run engine:evidence` | observations.csv → evidence/EVIDENCE.md |
+| `npm run engine:osm -- <map.json> ../data/raw/osm-buildings.geojson` | Rebuild the OSM export from an `api/0.6/map.json` download |
+
+Until `data/spots.geojson` exists, the scripts use the demo fixtures in `engine/test/fixtures/` with
+demo buildings, print a DEMO banner, and write only to `engine/out/` (git-ignored).
+
+Credits: [SunCalc](https://github.com/mourner/suncalc) (BSD-2-Clause),
+[polygon-clipping](https://github.com/mfogel/polygon-clipping) (MIT), building data
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL 1.0).

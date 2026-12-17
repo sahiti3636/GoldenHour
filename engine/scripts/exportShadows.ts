@@ -10,7 +10,7 @@
  */
 import { isSunlit, shadingBuildings, shadowPolygons } from "../shadow";
 import { sunAt } from "../sun";
-import { argString, ENGINE_DIR, join, loadBuildings, loadSpots, parseArgs, parseHHMM, rel, writeJson } from "./lib";
+import { argString, ENGINE_DIR, join, loadScene, parseArgs, parseHHMM, rel, writeJson } from "./lib";
 
 function main() {
   const args = parseArgs();
@@ -18,11 +18,10 @@ function main() {
   const time = argString(args, "time");
   if (!date || !time) throw new Error("usage: --date YYYY-MM-DD --time HH:MM [--out file]");
   const minute = parseHHMM(time);
-  const { buildings, demo: demoB } = loadBuildings();
-  const { spots, demo: demoS } = loadSpots();
+  const { buildings, spots, demo } = loadScene();
   const out =
     argString(args, "out") ??
-    join(ENGINE_DIR, "out", `${demoB || demoS ? "demo-" : ""}shadows-${date}-${time.replace(":", "")}.geojson`);
+    join(ENGINE_DIR, "out", `${demo ? "demo-" : ""}shadows-${date}-${time.replace(":", "")}.geojson`);
 
   const sun = sunAt(date, minute);
   const merged = shadowPolygons(buildings, date, minute);

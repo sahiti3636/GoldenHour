@@ -10,16 +10,14 @@
  */
 import { intervalsForSpot } from "../shadow";
 import type { SunInterval } from "../types";
-import { argString, DEMO_OUT_DIR, hhmm, join, loadBuildings, loadSpots, parseArgs, PATHS, printTable, rel, writeJson } from "./lib";
+import { argString, DEMO_OUT_DIR, hhmm, join, loadScene, parseArgs, PATHS, printTable, rel, writeJson } from "./lib";
 
 const DEFAULT_DATES = ["2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"];
 
 function main() {
   const args = parseArgs();
   const dates = (argString(args, "dates")?.split(",").map((d) => d.trim()) ?? DEFAULT_DATES).sort();
-  const { spots, source: spotSrc, demo: demoSpots } = loadSpots();
-  const { buildings, source: bSrc, demo: demoBuildings } = loadBuildings();
-  const demo = demoSpots || demoBuildings;
+  const { spots, spotSource: spotSrc, buildings, buildingSource: bSrc, demo } = loadScene();
   const out = demo ? join(DEMO_OUT_DIR, "sunIntervals.json") : PATHS.sunIntervals;
 
   const t0 = performance.now();
