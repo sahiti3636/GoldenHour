@@ -1,5 +1,5 @@
 /**
- * Dhoop shared data contract.
+ * Golden Hour shared data contract.
  *
  * Persons 1 (engine), 2 (data + planner) and 3 (app + AWS) all read this file.
  * Do not rename fields without telling the other two.

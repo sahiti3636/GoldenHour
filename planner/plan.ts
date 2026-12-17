@@ -1,5 +1,5 @@
 /**
- * The Dhoop group planner.
+ * The Golden Hour group planner.
  *
  *   plan(request, intervals, graph, spots) -> Plan
  *

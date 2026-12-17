@@ -10,8 +10,8 @@
         "addr:housenumber": "1101",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -48,8 +48,8 @@
         "@id": "way/1099659542",
         "amenity": "shelter",
         "building": "yes",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 330
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 330
       },
       "geometry": {
         "type": "Polygon",
@@ -148,8 +148,8 @@
         "bench": "yes",
         "building": "yes",
         "shelter_type": "gazebo",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 260
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 260
       },
       "geometry": {
         "type": "Polygon",
@@ -207,8 +207,8 @@
         "addr:housenumber": "1117",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -246,8 +246,8 @@
         "addr:housenumber": "530",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 15,
-        "dhoopShadeMinutes": 370
+        "goldenHourSpotsShaded": 15,
+        "goldenHourShadeMinutes": 370
       },
       "geometry": {
         "type": "Polygon",
@@ -285,8 +285,8 @@
         "addr:housenumber": "532",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 16,
-        "dhoopShadeMinutes": 330
+        "goldenHourSpotsShaded": 16,
+        "goldenHourShadeMinutes": 330
       },
       "geometry": {
         "type": "Polygon",
@@ -324,8 +324,8 @@
         "addr:housenumber": "1163",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 13,
-        "dhoopShadeMinutes": 300
+        "goldenHourSpotsShaded": 13,
+        "goldenHourShadeMinutes": 300
       },
       "geometry": {
         "type": "Polygon",
@@ -363,8 +363,8 @@
         "addr:housenumber": "1130",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 19,
-        "dhoopShadeMinutes": 670
+        "goldenHourSpotsShaded": 19,
+        "goldenHourShadeMinutes": 670
       },
       "geometry": {
         "type": "Polygon",
@@ -402,8 +402,8 @@
         "addr:housenumber": "1216",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -439,8 +439,8 @@
       "properties": {
         "@id": "way/1099659557",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -479,8 +479,8 @@
         "addr:street": "14th Main Road",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -516,8 +516,8 @@
       "properties": {
         "@id": "way/1099659559",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -555,8 +555,8 @@
         "addr:housenumber": "1214",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -594,8 +594,8 @@
         "addr:housenumber": "1206",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -633,8 +633,8 @@
         "addr:housenumber": "1156",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -672,8 +672,8 @@
         "addr:housenumber": "1155",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -711,8 +711,8 @@
         "addr:housenumber": "1158",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -750,8 +750,8 @@
         "addr:housenumber": "1157",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -789,8 +789,8 @@
         "addr:housenumber": "1159",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 150
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 150
       },
       "geometry": {
         "type": "Polygon",
@@ -828,8 +828,8 @@
         "addr:housenumber": "1160",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 160
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 160
       },
       "geometry": {
         "type": "Polygon",
@@ -867,8 +867,8 @@
         "addr:housenumber": "1204",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -904,8 +904,8 @@
       "properties": {
         "@id": "way/1099659580",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -943,8 +943,8 @@
         "addr:housenumber": "497",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -980,8 +980,8 @@
       "properties": {
         "@id": "way/1099659588",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -1033,8 +1033,8 @@
       "properties": {
         "@id": "way/1099659592",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -1070,8 +1070,8 @@
       "properties": {
         "@id": "way/1099659596",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -1109,8 +1109,8 @@
         "addr:housenumber": "1146",
         "building": "house",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 10,
-        "dhoopShadeMinutes": 260
+        "goldenHourSpotsShaded": 10,
+        "goldenHourShadeMinutes": 260
       },
       "geometry": {
         "type": "Polygon",
@@ -1148,8 +1148,8 @@
         "addr:housenumber": "1137",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 18,
-        "dhoopShadeMinutes": 1040
+        "goldenHourSpotsShaded": 18,
+        "goldenHourShadeMinutes": 1040
       },
       "geometry": {
         "type": "Polygon",
@@ -1187,8 +1187,8 @@
         "addr:housenumber": "1141",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 13,
-        "dhoopShadeMinutes": 680
+        "goldenHourSpotsShaded": 13,
+        "goldenHourShadeMinutes": 680
       },
       "geometry": {
         "type": "Polygon",
@@ -1226,8 +1226,8 @@
         "addr:housenumber": "1151",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 11,
-        "dhoopShadeMinutes": 230
+        "goldenHourSpotsShaded": 11,
+        "goldenHourShadeMinutes": 230
       },
       "geometry": {
         "type": "Polygon",
@@ -1265,8 +1265,8 @@
         "addr:housenumber": "1142",
         "building": "house",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 9,
-        "dhoopShadeMinutes": 520
+        "goldenHourSpotsShaded": 9,
+        "goldenHourShadeMinutes": 520
       },
       "geometry": {
         "type": "Polygon",
@@ -1304,8 +1304,8 @@
         "addr:housenumber": "1144",
         "building": "house",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 11,
-        "dhoopShadeMinutes": 290
+        "goldenHourSpotsShaded": 11,
+        "goldenHourShadeMinutes": 290
       },
       "geometry": {
         "type": "Polygon",
@@ -1343,8 +1343,8 @@
         "addr:housenumber": "1143",
         "building": "house",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 13,
-        "dhoopShadeMinutes": 550
+        "goldenHourSpotsShaded": 13,
+        "goldenHourShadeMinutes": 550
       },
       "geometry": {
         "type": "Polygon",
@@ -1382,8 +1382,8 @@
         "addr:housenumber": "1112",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -1421,8 +1421,8 @@
         "addr:housenumber": "1121",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 11,
-        "dhoopShadeMinutes": 350
+        "goldenHourSpotsShaded": 11,
+        "goldenHourShadeMinutes": 350
       },
       "geometry": {
         "type": "Polygon",
@@ -1458,8 +1458,8 @@
       "properties": {
         "@id": "way/1099665409",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -1495,8 +1495,8 @@
       "properties": {
         "@id": "way/1191387832",
         "building": "yes",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 550
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 550
       },
       "geometry": {
         "type": "Polygon",
@@ -1534,8 +1534,8 @@
         "addr:housenumber": "292",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -1573,8 +1573,8 @@
         "addr:housenumber": "293",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -1612,8 +1612,8 @@
         "addr:housenumber": "285",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -1651,8 +1651,8 @@
         "addr:housenumber": "300",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -1688,8 +1688,8 @@
       "properties": {
         "@id": "way/1191387869",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -1725,8 +1725,8 @@
       "properties": {
         "@id": "way/1215337342",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -1764,8 +1764,8 @@
         "addr:housenumber": "1129",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 18,
-        "dhoopShadeMinutes": 580
+        "goldenHourSpotsShaded": 18,
+        "goldenHourShadeMinutes": 580
       },
       "geometry": {
         "type": "Polygon",
@@ -1803,8 +1803,8 @@
         "addr:housenumber": "1164",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 13,
-        "dhoopShadeMinutes": 380
+        "goldenHourSpotsShaded": 13,
+        "goldenHourShadeMinutes": 380
       },
       "geometry": {
         "type": "Polygon",
@@ -1842,8 +1842,8 @@
         "addr:housenumber": "1165",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 13,
-        "dhoopShadeMinutes": 330
+        "goldenHourSpotsShaded": 13,
+        "goldenHourShadeMinutes": 330
       },
       "geometry": {
         "type": "Polygon",
@@ -1879,8 +1879,8 @@
       "properties": {
         "@id": "way/1237164128",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -1916,8 +1916,8 @@
       "properties": {
         "@id": "way/1237164129",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -1955,8 +1955,8 @@
         "addr:housenumber": "494",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -1992,8 +1992,8 @@
       "properties": {
         "@id": "way/1237164131",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -2029,8 +2029,8 @@
       "properties": {
         "@id": "way/1237164132",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -2068,8 +2068,8 @@
         "addr:housenumber": "1092",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -2107,8 +2107,8 @@
         "addr:housenumber": "283",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -2146,8 +2146,8 @@
         "addr:housenumber": "281",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 180
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 180
       },
       "geometry": {
         "type": "Polygon",
@@ -2185,8 +2185,8 @@
         "amenity": "shelter",
         "building": "yes",
         "shelter_type": "gazebo",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 300
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 300
       },
       "geometry": {
         "type": "Polygon",
@@ -2228,8 +2228,8 @@
         "addr:housenumber": "91/B",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -2267,8 +2267,8 @@
         "addr:housenumber": "84/B",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -2306,8 +2306,8 @@
         "addr:housenumber": "83/B",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -2343,8 +2343,8 @@
       "properties": {
         "@id": "way/1254974907",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -2392,8 +2392,8 @@
         "toilets:handwashing": "no",
         "toilets:position": "seated;urinal",
         "wheelchair": "no",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 210
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 210
       },
       "geometry": {
         "type": "Polygon",
@@ -2439,8 +2439,8 @@
         "addr:housenumber": "1152",
         "building": "yes",
         "source:addr:housenumber": "GEPTIS",
-        "dhoopSpotsShaded": 12,
-        "dhoopShadeMinutes": 260
+        "goldenHourSpotsShaded": 12,
+        "goldenHourShadeMinutes": 260
       },
       "geometry": {
         "type": "Polygon",
@@ -2478,8 +2478,8 @@
         "amenity": "shelter",
         "bench": "yes",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -2517,8 +2517,8 @@
         "building": "retail",
         "building:levels": "4",
         "roof:levels": "0",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -2555,8 +2555,8 @@
         "@id": "way/1305706252",
         "building": "yes",
         "building:levels": "2",
-        "dhoopSpotsShaded": 9,
-        "dhoopShadeMinutes": 730
+        "goldenHourSpotsShaded": 9,
+        "goldenHourShadeMinutes": 730
       },
       "geometry": {
         "type": "Polygon",
@@ -2594,8 +2594,8 @@
         "addr:housenumber": "1213",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -2633,8 +2633,8 @@
         "addr:housenumber": "366/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -2670,8 +2670,8 @@
       "properties": {
         "@id": "way/1561680625",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -2707,8 +2707,8 @@
       "properties": {
         "@id": "way/1561680626",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -2746,8 +2746,8 @@
         "addr:housenumber": "364/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -2785,8 +2785,8 @@
         "addr:housenumber": "362/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -2824,8 +2824,8 @@
         "addr:housenumber": "361/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -2863,8 +2863,8 @@
         "addr:housenumber": "357/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -2902,8 +2902,8 @@
         "addr:housenumber": "842",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -2941,8 +2941,8 @@
         "addr:housenumber": "827",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 190
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 190
       },
       "geometry": {
         "type": "Polygon",
@@ -2980,8 +2980,8 @@
         "addr:housenumber": "826",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 540
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 540
       },
       "geometry": {
         "type": "Polygon",
@@ -3019,8 +3019,8 @@
         "addr:housenumber": "825",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 320
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 320
       },
       "geometry": {
         "type": "Polygon",
@@ -3056,8 +3056,8 @@
       "properties": {
         "@id": "way/1561680691",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 160
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 160
       },
       "geometry": {
         "type": "Polygon",
@@ -3095,8 +3095,8 @@
         "addr:housenumber": "681",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 200
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 200
       },
       "geometry": {
         "type": "Polygon",
@@ -3134,8 +3134,8 @@
         "addr:housenumber": "750",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 260
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 260
       },
       "geometry": {
         "type": "Polygon",
@@ -3173,8 +3173,8 @@
         "addr:housenumber": "748",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 210
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 210
       },
       "geometry": {
         "type": "Polygon",
@@ -3212,8 +3212,8 @@
         "addr:housenumber": "751",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 290
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 290
       },
       "geometry": {
         "type": "Polygon",
@@ -3251,8 +3251,8 @@
         "addr:housenumber": "752",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 170
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 170
       },
       "geometry": {
         "type": "Polygon",
@@ -3290,8 +3290,8 @@
         "addr:housenumber": "747",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -3327,8 +3327,8 @@
       "properties": {
         "@id": "way/1561680721",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -3366,8 +3366,8 @@
         "addr:housenumber": "709",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -3405,8 +3405,8 @@
         "addr:housenumber": "948",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 550
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 550
       },
       "geometry": {
         "type": "Polygon",
@@ -3444,8 +3444,8 @@
         "addr:housenumber": "949",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 430
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 430
       },
       "geometry": {
         "type": "Polygon",
@@ -3483,8 +3483,8 @@
         "addr:housenumber": "950",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 340
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 340
       },
       "geometry": {
         "type": "Polygon",
@@ -3522,8 +3522,8 @@
         "addr:housenumber": "951",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 310
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 310
       },
       "geometry": {
         "type": "Polygon",
@@ -3561,8 +3561,8 @@
         "addr:housenumber": "952",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 250
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 250
       },
       "geometry": {
         "type": "Polygon",
@@ -3600,8 +3600,8 @@
         "addr:housenumber": "954",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 420
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 420
       },
       "geometry": {
         "type": "Polygon",
@@ -3639,8 +3639,8 @@
         "addr:housenumber": "955",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 480
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 480
       },
       "geometry": {
         "type": "Polygon",
@@ -3678,8 +3678,8 @@
         "addr:housenumber": "956",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 330
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 330
       },
       "geometry": {
         "type": "Polygon",
@@ -3717,8 +3717,8 @@
         "addr:housenumber": "966",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 110
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 110
       },
       "geometry": {
         "type": "Polygon",
@@ -3756,8 +3756,8 @@
         "addr:housenumber": "965",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -3795,8 +3795,8 @@
         "addr:housenumber": "964",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -3834,8 +3834,8 @@
         "addr:housenumber": "963",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -3873,8 +3873,8 @@
         "addr:housenumber": "960",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -3912,8 +3912,8 @@
         "addr:housenumber": "959",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -3951,8 +3951,8 @@
         "addr:housenumber": "958",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 190
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 190
       },
       "geometry": {
         "type": "Polygon",
@@ -3990,8 +3990,8 @@
         "addr:housenumber": "957",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 360
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 360
       },
       "geometry": {
         "type": "Polygon",
@@ -4029,8 +4029,8 @@
         "addr:housenumber": "912/E",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -4068,8 +4068,8 @@
         "addr:housenumber": "912/F",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -4107,8 +4107,8 @@
         "addr:housenumber": "912/G",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -4144,8 +4144,8 @@
       "properties": {
         "@id": "way/1561885583",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -4181,8 +4181,8 @@
       "properties": {
         "@id": "way/1561885584",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -4226,8 +4226,8 @@
       "properties": {
         "@id": "way/1561885585",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -4265,8 +4265,8 @@
         "addr:housenumber": "698",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 240
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 240
       },
       "geometry": {
         "type": "Polygon",
@@ -4304,8 +4304,8 @@
         "addr:housenumber": "700",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -4343,8 +4343,8 @@
         "addr:housenumber": "701",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -4382,8 +4382,8 @@
         "addr:housenumber": "702",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 210
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 210
       },
       "geometry": {
         "type": "Polygon",
@@ -4421,8 +4421,8 @@
         "addr:housenumber": "703",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 310
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 310
       },
       "geometry": {
         "type": "Polygon",
@@ -4460,8 +4460,8 @@
         "addr:housenumber": "704",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 9,
-        "dhoopShadeMinutes": 290
+        "goldenHourSpotsShaded": 9,
+        "goldenHourShadeMinutes": 290
       },
       "geometry": {
         "type": "Polygon",
@@ -4499,8 +4499,8 @@
         "addr:housenumber": "705",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 210
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 210
       },
       "geometry": {
         "type": "Polygon",
@@ -4538,8 +4538,8 @@
         "addr:housenumber": "1054",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -4577,8 +4577,8 @@
         "addr:housenumber": "1055",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 330
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 330
       },
       "geometry": {
         "type": "Polygon",
@@ -4616,8 +4616,8 @@
         "addr:housenumber": "1056",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 350
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 350
       },
       "geometry": {
         "type": "Polygon",
@@ -4655,8 +4655,8 @@
         "addr:housenumber": "1058",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -4694,8 +4694,8 @@
         "addr:housenumber": "1059",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -4733,8 +4733,8 @@
         "addr:housenumber": "1062",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 360
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 360
       },
       "geometry": {
         "type": "Polygon",
@@ -4772,8 +4772,8 @@
         "addr:housenumber": "1063",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 300
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 300
       },
       "geometry": {
         "type": "Polygon",
@@ -4811,8 +4811,8 @@
         "addr:housenumber": "1065",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 310
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 310
       },
       "geometry": {
         "type": "Polygon",
@@ -4850,8 +4850,8 @@
         "addr:housenumber": "1067",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 490
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 490
       },
       "geometry": {
         "type": "Polygon",
@@ -4889,8 +4889,8 @@
         "addr:housenumber": "1068",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 420
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 420
       },
       "geometry": {
         "type": "Polygon",
@@ -4928,8 +4928,8 @@
         "addr:housenumber": "1069",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 190
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 190
       },
       "geometry": {
         "type": "Polygon",
@@ -4967,8 +4967,8 @@
         "addr:housenumber": "1070",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -5006,8 +5006,8 @@
         "addr:housenumber": "1071",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 240
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 240
       },
       "geometry": {
         "type": "Polygon",
@@ -5045,8 +5045,8 @@
         "addr:housenumber": "1073",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 430
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 430
       },
       "geometry": {
         "type": "Polygon",
@@ -5084,8 +5084,8 @@
         "addr:housenumber": "1074",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 190
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 190
       },
       "geometry": {
         "type": "Polygon",
@@ -5123,8 +5123,8 @@
         "addr:housenumber": "1075",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5162,8 +5162,8 @@
         "addr:housenumber": "943",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 510
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 510
       },
       "geometry": {
         "type": "Polygon",
@@ -5201,8 +5201,8 @@
         "addr:housenumber": "941",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 500
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 500
       },
       "geometry": {
         "type": "Polygon",
@@ -5240,8 +5240,8 @@
         "addr:housenumber": "939",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 300
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 300
       },
       "geometry": {
         "type": "Polygon",
@@ -5279,8 +5279,8 @@
         "addr:housenumber": "936",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 220
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 220
       },
       "geometry": {
         "type": "Polygon",
@@ -5318,8 +5318,8 @@
         "addr:housenumber": "935",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 460
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 460
       },
       "geometry": {
         "type": "Polygon",
@@ -5357,8 +5357,8 @@
         "addr:housenumber": "934",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -5394,8 +5394,8 @@
       "properties": {
         "@id": "way/1561885624",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 210
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 210
       },
       "geometry": {
         "type": "Polygon",
@@ -5433,8 +5433,8 @@
         "addr:housenumber": "118",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -5472,8 +5472,8 @@
         "addr:housenumber": "116",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -5511,8 +5511,8 @@
         "addr:housenumber": "115",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -5550,8 +5550,8 @@
         "addr:housenumber": "114",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -5589,8 +5589,8 @@
         "addr:housenumber": "120",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5628,8 +5628,8 @@
         "addr:housenumber": "119",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -5665,8 +5665,8 @@
       "properties": {
         "@id": "way/1562038470",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -5702,8 +5702,8 @@
       "properties": {
         "@id": "way/1562038471",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -5739,8 +5739,8 @@
       "properties": {
         "@id": "way/1562038472",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5776,8 +5776,8 @@
       "properties": {
         "@id": "way/1562038473",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5813,8 +5813,8 @@
       "properties": {
         "@id": "way/1562038474",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -5850,8 +5850,8 @@
       "properties": {
         "@id": "way/1562038475",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5887,8 +5887,8 @@
       "properties": {
         "@id": "way/1562038476",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5924,8 +5924,8 @@
       "properties": {
         "@id": "way/1562038477",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5961,8 +5961,8 @@
       "properties": {
         "@id": "way/1562038478",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -5998,8 +5998,8 @@
       "properties": {
         "@id": "way/1562038479",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -6035,8 +6035,8 @@
       "properties": {
         "@id": "way/1562038480",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -6072,8 +6072,8 @@
       "properties": {
         "@id": "way/1562038481",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -6111,8 +6111,8 @@
         "addr:housenumber": "215",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -6150,8 +6150,8 @@
         "addr:housenumber": "214",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -6189,8 +6189,8 @@
         "addr:housenumber": "208",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -6229,8 +6229,8 @@
         "addr:street": "17th Main Road",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -6268,8 +6268,8 @@
         "addr:housenumber": "216",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -6307,8 +6307,8 @@
         "addr:housenumber": "217",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -6347,8 +6347,8 @@
         "addr:street": "17th Main Road",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -6386,8 +6386,8 @@
         "addr:housenumber": "218",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -6425,8 +6425,8 @@
         "addr:housenumber": "219",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 110
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 110
       },
       "geometry": {
         "type": "Polygon",
@@ -6464,8 +6464,8 @@
         "addr:housenumber": "220",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -6503,8 +6503,8 @@
         "addr:housenumber": "221",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -6542,8 +6542,8 @@
         "addr:housenumber": "222",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -6581,8 +6581,8 @@
         "addr:housenumber": "201",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -6620,8 +6620,8 @@
         "addr:housenumber": "262",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -6659,8 +6659,8 @@
         "addr:housenumber": "261",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -6698,8 +6698,8 @@
         "addr:housenumber": "260",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 200
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 200
       },
       "geometry": {
         "type": "Polygon",
@@ -6737,8 +6737,8 @@
         "addr:housenumber": "259",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -6776,8 +6776,8 @@
         "addr:housenumber": "258",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -6815,8 +6815,8 @@
         "addr:housenumber": "257",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -6854,8 +6854,8 @@
         "addr:housenumber": "256",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -6893,8 +6893,8 @@
         "addr:housenumber": "255",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -6932,8 +6932,8 @@
         "addr:housenumber": "252",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -6971,8 +6971,8 @@
         "addr:housenumber": "251",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -7010,8 +7010,8 @@
         "addr:housenumber": "250",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -7049,8 +7049,8 @@
         "addr:housenumber": "249",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -7088,8 +7088,8 @@
         "addr:housenumber": "248",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -7127,8 +7127,8 @@
         "addr:housenumber": "247",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 170
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 170
       },
       "geometry": {
         "type": "Polygon",
@@ -7166,8 +7166,8 @@
         "addr:housenumber": "246",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 150
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 150
       },
       "geometry": {
         "type": "Polygon",
@@ -7205,8 +7205,8 @@
         "addr:housenumber": "245",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -7244,8 +7244,8 @@
         "addr:housenumber": "244",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -7283,8 +7283,8 @@
         "addr:housenumber": "197",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -7322,8 +7322,8 @@
         "addr:housenumber": "196",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -7361,8 +7361,8 @@
         "addr:housenumber": "195",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -7400,8 +7400,8 @@
         "addr:housenumber": "194",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -7439,8 +7439,8 @@
         "addr:housenumber": "193",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -7478,8 +7478,8 @@
         "addr:housenumber": "230",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -7517,8 +7517,8 @@
         "addr:housenumber": "229",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -7556,8 +7556,8 @@
         "addr:housenumber": "227",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -7595,8 +7595,8 @@
         "addr:housenumber": "226",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -7634,8 +7634,8 @@
         "addr:housenumber": "198",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -7673,8 +7673,8 @@
         "addr:housenumber": "199",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -7712,8 +7712,8 @@
         "addr:housenumber": "224",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -7751,8 +7751,8 @@
         "addr:housenumber": "308",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -7788,8 +7788,8 @@
       "properties": {
         "@id": "way/1562038570",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -7827,8 +7827,8 @@
         "addr:housenumber": "167",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -7866,8 +7866,8 @@
         "addr:housenumber": "168",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -7905,8 +7905,8 @@
         "addr:housenumber": "169",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -7944,8 +7944,8 @@
         "addr:housenumber": "170",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -7983,8 +7983,8 @@
         "addr:housenumber": "177",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8022,8 +8022,8 @@
         "addr:housenumber": "176",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -8061,8 +8061,8 @@
         "addr:housenumber": "69/B",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -8100,8 +8100,8 @@
         "addr:housenumber": "70/B",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8139,8 +8139,8 @@
         "addr:housenumber": "441/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -8178,8 +8178,8 @@
         "addr:housenumber": "442/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8217,8 +8217,8 @@
         "addr:housenumber": "443/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8256,8 +8256,8 @@
         "addr:housenumber": "444/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -8295,8 +8295,8 @@
         "addr:housenumber": "445/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -8334,8 +8334,8 @@
         "addr:housenumber": "446/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -8373,8 +8373,8 @@
         "addr:housenumber": "449/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -8412,8 +8412,8 @@
         "addr:housenumber": "450/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8451,8 +8451,8 @@
         "addr:housenumber": "451/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -8490,8 +8490,8 @@
         "addr:housenumber": "433/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -8529,8 +8529,8 @@
         "addr:housenumber": "432/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8568,8 +8568,8 @@
         "addr:housenumber": "431/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8607,8 +8607,8 @@
         "addr:housenumber": "430/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8646,8 +8646,8 @@
         "addr:housenumber": "429/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -8685,8 +8685,8 @@
         "addr:housenumber": "428/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8724,8 +8724,8 @@
         "addr:housenumber": "427/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -8763,8 +8763,8 @@
         "addr:housenumber": "425/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -8802,8 +8802,8 @@
         "addr:housenumber": "424/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -8841,8 +8841,8 @@
         "addr:housenumber": "423/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -8880,8 +8880,8 @@
         "addr:housenumber": "422/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -8919,8 +8919,8 @@
         "addr:housenumber": "421/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -8958,8 +8958,8 @@
         "addr:housenumber": "419/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -8997,8 +8997,8 @@
         "addr:housenumber": "404/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9036,8 +9036,8 @@
         "addr:housenumber": "406/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9075,8 +9075,8 @@
         "addr:housenumber": "407/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9114,8 +9114,8 @@
         "addr:housenumber": "408/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -9153,8 +9153,8 @@
         "addr:housenumber": "409/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -9192,8 +9192,8 @@
         "addr:housenumber": "411/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -9231,8 +9231,8 @@
         "addr:housenumber": "412/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -9270,8 +9270,8 @@
         "addr:housenumber": "413/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -9309,8 +9309,8 @@
         "addr:housenumber": "414/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -9348,8 +9348,8 @@
         "addr:housenumber": "415/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -9387,8 +9387,8 @@
         "addr:housenumber": "417/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -9426,8 +9426,8 @@
         "addr:housenumber": "418/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -9465,8 +9465,8 @@
         "addr:housenumber": "396/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9504,8 +9504,8 @@
         "addr:housenumber": "395/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9543,8 +9543,8 @@
         "addr:housenumber": "394/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9582,8 +9582,8 @@
         "addr:housenumber": "393/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9621,8 +9621,8 @@
         "addr:housenumber": "391/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -9660,8 +9660,8 @@
         "addr:housenumber": "390/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -9699,8 +9699,8 @@
         "addr:housenumber": "389/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -9738,8 +9738,8 @@
         "addr:housenumber": "388/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -9777,8 +9777,8 @@
         "addr:housenumber": "387/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -9816,8 +9816,8 @@
         "addr:housenumber": "386/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -9855,8 +9855,8 @@
         "addr:housenumber": "385/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -9894,8 +9894,8 @@
         "addr:housenumber": "384/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -9933,8 +9933,8 @@
         "addr:housenumber": "383/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -9972,8 +9972,8 @@
         "addr:housenumber": "325/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10011,8 +10011,8 @@
         "addr:housenumber": "326/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -10050,8 +10050,8 @@
         "addr:housenumber": "327/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -10089,8 +10089,8 @@
         "addr:housenumber": "328/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -10128,8 +10128,8 @@
         "addr:housenumber": "329/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -10167,8 +10167,8 @@
         "addr:housenumber": "331/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -10206,8 +10206,8 @@
         "addr:housenumber": "332/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -10245,8 +10245,8 @@
         "addr:housenumber": "333/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -10284,8 +10284,8 @@
         "addr:housenumber": "334/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -10323,8 +10323,8 @@
         "addr:housenumber": "335/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -10362,8 +10362,8 @@
         "addr:housenumber": "337/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10401,8 +10401,8 @@
         "addr:housenumber": "305/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10439,8 +10439,8 @@
         "@id": "way/1562038714",
         "addr:housenumber": "304/A",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -10477,8 +10477,8 @@
         "@id": "way/1562038715",
         "addr:housenumber": "303/A",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -10515,8 +10515,8 @@
         "@id": "way/1562038716",
         "addr:housenumber": "302/A",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -10554,8 +10554,8 @@
         "addr:housenumber": "301",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -10593,8 +10593,8 @@
         "addr:housenumber": "299/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -10632,8 +10632,8 @@
         "addr:housenumber": "298/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -10671,8 +10671,8 @@
         "addr:housenumber": "297/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10708,8 +10708,8 @@
       "properties": {
         "@id": "way/343666704",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10745,8 +10745,8 @@
       "properties": {
         "@id": "way/343666705",
         "building": "yes",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -10782,8 +10782,8 @@
       "properties": {
         "@id": "way/343666706",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -10819,8 +10819,8 @@
       "properties": {
         "@id": "way/343666707",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -10856,8 +10856,8 @@
       "properties": {
         "@id": "way/343666708",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10893,8 +10893,8 @@
       "properties": {
         "@id": "way/343666709",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10930,8 +10930,8 @@
       "properties": {
         "@id": "way/343666710",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -10967,8 +10967,8 @@
       "properties": {
         "@id": "way/343666711",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -11004,8 +11004,8 @@
       "properties": {
         "@id": "way/343666712",
         "building": "yes",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -11041,8 +11041,8 @@
       "properties": {
         "@id": "way/343666713",
         "building": "yes",
-        "dhoopSpotsShaded": 12,
-        "dhoopShadeMinutes": 150
+        "goldenHourSpotsShaded": 12,
+        "goldenHourShadeMinutes": 150
       },
       "geometry": {
         "type": "Polygon",
@@ -11086,8 +11086,8 @@
       "properties": {
         "@id": "way/343666714",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -11123,8 +11123,8 @@
       "properties": {
         "@id": "way/343666715",
         "building": "yes",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -11160,8 +11160,8 @@
       "properties": {
         "@id": "way/343666716",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -11197,8 +11197,8 @@
       "properties": {
         "@id": "way/343666717",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11234,8 +11234,8 @@
       "properties": {
         "@id": "way/343666718",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11271,8 +11271,8 @@
       "properties": {
         "@id": "way/343670278",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -11320,8 +11320,8 @@
       "properties": {
         "@id": "way/343670279",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11357,8 +11357,8 @@
       "properties": {
         "@id": "way/343671036",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -11394,8 +11394,8 @@
       "properties": {
         "@id": "way/343671037",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11431,8 +11431,8 @@
       "properties": {
         "@id": "way/343671040",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -11488,8 +11488,8 @@
       "properties": {
         "@id": "way/343671042",
         "building": "yes",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -11525,8 +11525,8 @@
       "properties": {
         "@id": "way/343671043",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11562,8 +11562,8 @@
       "properties": {
         "@id": "way/343671044",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -11599,8 +11599,8 @@
       "properties": {
         "@id": "way/343671045",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -11636,8 +11636,8 @@
       "properties": {
         "@id": "way/343671046",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -11673,8 +11673,8 @@
       "properties": {
         "@id": "way/343671047",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -11710,8 +11710,8 @@
       "properties": {
         "@id": "way/343671048",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -11747,8 +11747,8 @@
       "properties": {
         "@id": "way/343671049",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -11784,8 +11784,8 @@
       "properties": {
         "@id": "way/343671050",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -11821,8 +11821,8 @@
       "properties": {
         "@id": "way/343671051",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11858,8 +11858,8 @@
       "properties": {
         "@id": "way/343671052",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11895,8 +11895,8 @@
       "properties": {
         "@id": "way/343671247",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -11932,8 +11932,8 @@
       "properties": {
         "@id": "way/343671250",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -11969,8 +11969,8 @@
       "properties": {
         "@id": "way/343671251",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -12006,8 +12006,8 @@
       "properties": {
         "@id": "way/343671252",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -12043,8 +12043,8 @@
       "properties": {
         "@id": "way/343671253",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -12080,8 +12080,8 @@
       "properties": {
         "@id": "way/343671254",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -12117,8 +12117,8 @@
       "properties": {
         "@id": "way/343671255",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -12154,8 +12154,8 @@
       "properties": {
         "@id": "way/343674140",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -12191,8 +12191,8 @@
       "properties": {
         "@id": "way/343674143",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -12230,8 +12230,8 @@
         "addr:housenumber": "1215",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -12267,8 +12267,8 @@
       "properties": {
         "@id": "way/343676103",
         "building": "yes",
-        "dhoopSpotsShaded": 9,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 9,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -12304,8 +12304,8 @@
       "properties": {
         "@id": "way/343676104",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -12341,8 +12341,8 @@
       "properties": {
         "@id": "way/343676105",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -12378,8 +12378,8 @@
       "properties": {
         "@id": "way/343676106",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -12421,8 +12421,8 @@
         "building": "commercial",
         "building:levels": "5",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -12462,8 +12462,8 @@
         "building:levels": "5",
         "name": "SBM Fortune",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -12501,8 +12501,8 @@
         "addr:housenumber": "1210",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -12538,8 +12538,8 @@
       "properties": {
         "@id": "way/343677952",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -12575,8 +12575,8 @@
       "properties": {
         "@id": "way/343677953",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -12614,8 +12614,8 @@
         "addr:housenumber": "78/B",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -12653,8 +12653,8 @@
         "addr:housenumber": "1102",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -12692,8 +12692,8 @@
         "addr:housenumber": "1093",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -12729,8 +12729,8 @@
       "properties": {
         "@id": "way/343678676",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 380
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 380
       },
       "geometry": {
         "type": "Polygon",
@@ -12768,8 +12768,8 @@
         "addr:housenumber": "1103",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 200
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 200
       },
       "geometry": {
         "type": "Polygon",
@@ -12807,8 +12807,8 @@
         "addr:housenumber": "1107",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 11,
-        "dhoopShadeMinutes": 390
+        "goldenHourSpotsShaded": 11,
+        "goldenHourShadeMinutes": 390
       },
       "geometry": {
         "type": "Polygon",
@@ -12846,8 +12846,8 @@
         "addr:housenumber": "1113",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 110
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 110
       },
       "geometry": {
         "type": "Polygon",
@@ -12885,8 +12885,8 @@
         "addr:housenumber": "1114",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 110
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 110
       },
       "geometry": {
         "type": "Polygon",
@@ -12924,8 +12924,8 @@
         "addr:housenumber": "1120",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 10,
-        "dhoopShadeMinutes": 270
+        "goldenHourSpotsShaded": 10,
+        "goldenHourShadeMinutes": 270
       },
       "geometry": {
         "type": "Polygon",
@@ -12963,8 +12963,8 @@
         "addr:housenumber": "1118",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -13002,8 +13002,8 @@
         "addr:housenumber": "1125",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 210
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 210
       },
       "geometry": {
         "type": "Polygon",
@@ -13041,8 +13041,8 @@
         "addr:housenumber": "1128",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 16,
-        "dhoopShadeMinutes": 780
+        "goldenHourSpotsShaded": 16,
+        "goldenHourShadeMinutes": 780
       },
       "geometry": {
         "type": "Polygon",
@@ -13080,8 +13080,8 @@
         "addr:housenumber": "1131",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 15,
-        "dhoopShadeMinutes": 650
+        "goldenHourSpotsShaded": 15,
+        "goldenHourShadeMinutes": 650
       },
       "geometry": {
         "type": "Polygon",
@@ -13119,8 +13119,8 @@
         "addr:housenumber": "1161",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -13158,8 +13158,8 @@
         "addr:housenumber": "1138",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 16,
-        "dhoopShadeMinutes": 820
+        "goldenHourSpotsShaded": 16,
+        "goldenHourShadeMinutes": 820
       },
       "geometry": {
         "type": "Polygon",
@@ -13197,8 +13197,8 @@
         "addr:housenumber": "1147",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 150
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 150
       },
       "geometry": {
         "type": "Polygon",
@@ -13236,8 +13236,8 @@
         "addr:housenumber": "1153",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 190
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 190
       },
       "geometry": {
         "type": "Polygon",
@@ -13275,8 +13275,8 @@
         "addr:housenumber": "1135",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 12,
-        "dhoopShadeMinutes": 630
+        "goldenHourSpotsShaded": 12,
+        "goldenHourShadeMinutes": 630
       },
       "geometry": {
         "type": "Polygon",
@@ -13312,8 +13312,8 @@
       "properties": {
         "@id": "way/343679068",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -13351,8 +13351,8 @@
         "addr:housenumber": "1205",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -13388,8 +13388,8 @@
       "properties": {
         "@id": "way/343679070",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -13425,8 +13425,8 @@
       "properties": {
         "@id": "way/343683204",
         "building": "yes",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -13462,8 +13462,8 @@
       "properties": {
         "@id": "way/343683206",
         "building": "yes",
-        "dhoopSpotsShaded": 9,
-        "dhoopShadeMinutes": 150
+        "goldenHourSpotsShaded": 9,
+        "goldenHourShadeMinutes": 150
       },
       "geometry": {
         "type": "Polygon",
@@ -13499,8 +13499,8 @@
       "properties": {
         "@id": "way/343683207",
         "building": "yes",
-        "dhoopSpotsShaded": 9,
-        "dhoopShadeMinutes": 220
+        "goldenHourSpotsShaded": 9,
+        "goldenHourShadeMinutes": 220
       },
       "geometry": {
         "type": "Polygon",
@@ -13536,8 +13536,8 @@
       "properties": {
         "@id": "way/343683209",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -13573,8 +13573,8 @@
       "properties": {
         "@id": "way/343683210",
         "building": "yes",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 90
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 90
       },
       "geometry": {
         "type": "Polygon",
@@ -13610,8 +13610,8 @@
       "properties": {
         "@id": "way/343683211",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -13663,8 +13663,8 @@
       "properties": {
         "@id": "way/343683212",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -13700,8 +13700,8 @@
       "properties": {
         "@id": "way/343683213",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -13737,8 +13737,8 @@
       "properties": {
         "@id": "way/343683214",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -13774,8 +13774,8 @@
       "properties": {
         "@id": "way/343683215",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -13811,8 +13811,8 @@
       "properties": {
         "@id": "way/343683216",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -13848,8 +13848,8 @@
       "properties": {
         "@id": "way/343683217",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -13885,8 +13885,8 @@
       "properties": {
         "@id": "way/343683219",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -13922,8 +13922,8 @@
       "properties": {
         "@id": "way/343683222",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -13959,8 +13959,8 @@
       "properties": {
         "@id": "way/343683224",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -13996,8 +13996,8 @@
       "properties": {
         "@id": "way/343683226",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -14041,8 +14041,8 @@
       "properties": {
         "@id": "way/343683228",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -14080,8 +14080,8 @@
         "addr:housenumber": "682",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -14119,8 +14119,8 @@
         "addr:housenumber": "683",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 160
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 160
       },
       "geometry": {
         "type": "Polygon",
@@ -14156,8 +14156,8 @@
       "properties": {
         "@id": "way/343684573",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -14193,8 +14193,8 @@
       "properties": {
         "@id": "way/343684574",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -14230,8 +14230,8 @@
       "properties": {
         "@id": "way/343684575",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -14267,8 +14267,8 @@
       "properties": {
         "@id": "way/343684576",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -14304,8 +14304,8 @@
       "properties": {
         "@id": "way/343686489",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -14343,8 +14343,8 @@
         "addr:housenumber": "937",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 190
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 190
       },
       "geometry": {
         "type": "Polygon",
@@ -14382,8 +14382,8 @@
         "addr:housenumber": "938",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 270
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 270
       },
       "geometry": {
         "type": "Polygon",
@@ -14421,8 +14421,8 @@
         "addr:housenumber": "942",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 8,
-        "dhoopShadeMinutes": 460
+        "goldenHourSpotsShaded": 8,
+        "goldenHourShadeMinutes": 460
       },
       "geometry": {
         "type": "Polygon",
@@ -14460,8 +14460,8 @@
         "addr:housenumber": "940",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 490
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 490
       },
       "geometry": {
         "type": "Polygon",
@@ -14497,8 +14497,8 @@
       "properties": {
         "@id": "way/347435996",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 160
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 160
       },
       "geometry": {
         "type": "Polygon",
@@ -14534,8 +14534,8 @@
       "properties": {
         "@id": "way/347436700",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 270
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 270
       },
       "geometry": {
         "type": "Polygon",
@@ -14573,8 +14573,8 @@
         "addr:housenumber": "846",
         "building": "house",
         "name": "Janani",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 510
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 510
       },
       "geometry": {
         "type": "Polygon",
@@ -14610,8 +14610,8 @@
       "properties": {
         "@id": "way/347437268",
         "building": "yes",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 550
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 550
       },
       "geometry": {
         "type": "Polygon",
@@ -14649,8 +14649,8 @@
         "addr:housenumber": "299",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 200
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 200
       },
       "geometry": {
         "type": "Polygon",
@@ -14688,8 +14688,8 @@
         "addr:housenumber": "286",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 290
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 290
       },
       "geometry": {
         "type": "Polygon",
@@ -14727,8 +14727,8 @@
         "addr:housenumber": "289",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -14766,8 +14766,8 @@
         "addr:housenumber": "310",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -14805,8 +14805,8 @@
         "addr:housenumber": "306",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -14844,8 +14844,8 @@
         "addr:housenumber": "276",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -14881,8 +14881,8 @@
       "properties": {
         "@id": "way/347538459",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -14918,8 +14918,8 @@
       "properties": {
         "@id": "way/347538464",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 70
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 70
       },
       "geometry": {
         "type": "Polygon",
@@ -14955,8 +14955,8 @@
       "properties": {
         "@id": "way/347538472",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 20
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 20
       },
       "geometry": {
         "type": "Polygon",
@@ -14994,8 +14994,8 @@
         "addr:housenumber": "68/B",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -15034,8 +15034,8 @@
         "building": "apartments",
         "name": "Kumara Krupa",
         "name:kn": "ಕುಮಾರ ಕೃಪ",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 240
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 240
       },
       "geometry": {
         "type": "Polygon",
@@ -15073,8 +15073,8 @@
         "addr:housenumber": "305",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 220
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 220
       },
       "geometry": {
         "type": "Polygon",
@@ -15110,8 +15110,8 @@
       "properties": {
         "@id": "way/347538801",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -15149,8 +15149,8 @@
         "addr:housenumber": "297",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 250
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 250
       },
       "geometry": {
         "type": "Polygon",
@@ -15188,8 +15188,8 @@
         "addr:housenumber": "307",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -15227,8 +15227,8 @@
         "addr:housenumber": "287",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 220
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 220
       },
       "geometry": {
         "type": "Polygon",
@@ -15264,8 +15264,8 @@
       "properties": {
         "@id": "way/347538872",
         "building": "yes",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -15303,8 +15303,8 @@
         "addr:housenumber": "290",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -15342,8 +15342,8 @@
         "addr:housenumber": "294",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -15379,8 +15379,8 @@
       "properties": {
         "@id": "way/347539006",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -15416,8 +15416,8 @@
       "properties": {
         "@id": "way/347539036",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -15455,8 +15455,8 @@
         "addr:housenumber": "370/A",
         "building": "apartments",
         "name": "Skanda",
-        "dhoopSpotsShaded": 7,
-        "dhoopShadeMinutes": 220
+        "goldenHourSpotsShaded": 7,
+        "goldenHourShadeMinutes": 220
       },
       "geometry": {
         "type": "Polygon",
@@ -15494,8 +15494,8 @@
         "addr:housenumber": "360/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 80
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 80
       },
       "geometry": {
         "type": "Polygon",
@@ -15533,8 +15533,8 @@
         "addr:housenumber": "298",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 160
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 160
       },
       "geometry": {
         "type": "Polygon",
@@ -15570,8 +15570,8 @@
       "properties": {
         "@id": "way/347539281",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -15609,8 +15609,8 @@
         "addr:housenumber": "274",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 50
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 50
       },
       "geometry": {
         "type": "Polygon",
@@ -15648,8 +15648,8 @@
         "addr:housenumber": "278",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 130
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 130
       },
       "geometry": {
         "type": "Polygon",
@@ -15687,8 +15687,8 @@
         "addr:housenumber": "277",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -15724,8 +15724,8 @@
       "properties": {
         "@id": "way/347539396",
         "building": "yes",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 40
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 40
       },
       "geometry": {
         "type": "Polygon",
@@ -15761,8 +15761,8 @@
       "properties": {
         "@id": "way/347539402",
         "building": "yes",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 120
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 120
       },
       "geometry": {
         "type": "Polygon",
@@ -15800,8 +15800,8 @@
         "addr:housenumber": "358/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -15839,8 +15839,8 @@
         "addr:housenumber": "496",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -15878,8 +15878,8 @@
         "addr:housenumber": "275",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 100
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 100
       },
       "geometry": {
         "type": "Polygon",
@@ -15917,8 +15917,8 @@
         "addr:housenumber": "499",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -15956,8 +15956,8 @@
         "addr:housenumber": "295",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 5,
-        "dhoopShadeMinutes": 300
+        "goldenHourSpotsShaded": 5,
+        "goldenHourShadeMinutes": 300
       },
       "geometry": {
         "type": "Polygon",
@@ -15995,8 +15995,8 @@
         "addr:housenumber": "288",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 4,
-        "dhoopShadeMinutes": 180
+        "goldenHourSpotsShaded": 4,
+        "goldenHourShadeMinutes": 180
       },
       "geometry": {
         "type": "Polygon",
@@ -16034,8 +16034,8 @@
         "addr:housenumber": "291",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -16073,8 +16073,8 @@
         "addr:housenumber": "359/A",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 6,
-        "dhoopShadeMinutes": 140
+        "goldenHourSpotsShaded": 6,
+        "goldenHourShadeMinutes": 140
       },
       "geometry": {
         "type": "Polygon",
@@ -16110,8 +16110,8 @@
       "properties": {
         "@id": "way/347539849",
         "building": "yes",
-        "dhoopSpotsShaded": 3,
-        "dhoopShadeMinutes": 60
+        "goldenHourSpotsShaded": 3,
+        "goldenHourShadeMinutes": 60
       },
       "geometry": {
         "type": "Polygon",
@@ -16147,8 +16147,8 @@
       "properties": {
         "@id": "way/348947573",
         "building": "yes",
-        "dhoopSpotsShaded": 13,
-        "dhoopShadeMinutes": 240
+        "goldenHourSpotsShaded": 13,
+        "goldenHourShadeMinutes": 240
       },
       "geometry": {
         "type": "Polygon",
@@ -16197,8 +16197,8 @@
         "addr:street": "14th Main Road",
         "building": "yes",
         "source": "GEPTIS",
-        "dhoopSpotsShaded": 2,
-        "dhoopShadeMinutes": 30
+        "goldenHourSpotsShaded": 2,
+        "goldenHourShadeMinutes": 30
       },
       "geometry": {
         "type": "Polygon",
@@ -16234,8 +16234,8 @@
       "properties": {
         "@id": "way/970140587",
         "building": "yes",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",
@@ -16272,8 +16272,8 @@
         "@id": "way/970276331",
         "building": "house",
         "building:levels": "4",
-        "dhoopSpotsShaded": 1,
-        "dhoopShadeMinutes": 10
+        "goldenHourSpotsShaded": 1,
+        "goldenHourShadeMinutes": 10
       },
       "geometry": {
         "type": "Polygon",

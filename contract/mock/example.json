@@ -1,5 +1,5 @@
 {
-  "description": "Worked example from the Dhoop brief, section 12. A star graph: three homes, two spots, every home joined straight to both spots. Pace is 60 m/min, so metres divide evenly into minutes. Coordinates are schematic; edge lengths are authoritative.",
+  "description": "Worked example from the Golden Hour brief, section 12. A star graph: three homes, two spots, every home joined straight to both spots. Pace is 60 m/min, so metres divide evenly into minutes. Coordinates are schematic; edge lengths are authoritative.",
   "source": "mock: hand-made worked example, not OpenStreetMap data",
   "request": {
     "groupId": "example",

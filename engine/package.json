@@ -1,9 +1,9 @@
 {
-  "name": "@dhoop/engine",
+  "name": "@golden-hour/engine",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Dhoop shadow engine (Person 1). Runs unchanged in the browser, AWS Lambda and Vitest.",
+  "description": "Golden Hour shadow engine (Person 1). Runs unchanged in the browser, AWS Lambda and Vitest.",
   "main": "index.ts",
   "scripts": {
     "engine:test": "vitest run",

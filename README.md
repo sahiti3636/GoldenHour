@@ -1,12 +1,12 @@
-# Dhoop
+# Golden Hour
 
-Dhoop ("sunlight" in Hindi) helps older residents take a winter morning walk and sit together in direct sun. A small group of friends each leaves from their own home. Dhoop finds one bench and one time where:
+Golden Hour helps older residents take a winter morning walk and sit together in direct sun. A small group of friends each leaves from their own home. Golden Hour finds one bench and one time where:
 
 - every friend can walk there on a route they are able to use,
 - the bench is in direct sunlight for the whole break they asked for,
 - every friend can still walk home before their own deadline.
 
-If one friend runs late, Dhoop recomputes. It keeps the current bench when the full break still fits. Otherwise it proposes the next bench that works, or says plainly what falls short.
+If one friend runs late, Golden Hour recomputes. It keeps the current bench when the full break still fits. Otherwise it proposes the next bench that works, or says plainly what falls short.
 
 Demo site: HSR Layout Sector 3, Bengaluru 560102, around Swabhiman Park and the two Twin Parks. Built for AWS Winter Hacks 2026.
 

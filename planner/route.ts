@@ -1,5 +1,5 @@
 /**
- * Walking routes on the Dhoop graph.
+ * Walking routes on the Golden Hour graph.
  *
  * Pure functions: no file reads, no clock, no randomness, no dependencies.
  *

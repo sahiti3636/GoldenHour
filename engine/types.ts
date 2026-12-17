@@ -1,5 +1,5 @@
 /**
- * Types for the Dhoop shadow engine.
+ * Types for the Golden Hour shadow engine.
  *
  * Spot, SunInterval and Confidence come from the team contract (/contract/types.ts)
  * and are re-exported unchanged. Building is defined here: the contract leaves

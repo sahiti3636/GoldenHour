@@ -1,5 +1,5 @@
 /**
- * Dhoop data build (Person 2).
+ * Golden Hour data build (Person 2).
  *
  *   npm run build:data
  *

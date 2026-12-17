@@ -12,8 +12,8 @@
  *
  * Accepts OSM XML (.osm, as fetched from api/0.6/map) or the same as JSON (map.json).
  * Each kept building gets two extra properties to plan the floor-count walk:
- *   dhoopSpotsShaded  = how many benches it can shade (at the probe height)
- *   dhoopShadeMinutes = sum over benches of minutes it shades them (10-min samples x 10)
+ *   goldenHourSpotsShaded  = how many benches it can shade (at the probe height)
+ *   goldenHourShadeMinutes = sum over benches of minutes it shades them (10-min samples x 10)
  * Map data (c) OpenStreetMap contributors, ODbL 1.0.
  */
 import { readFileSync } from "node:fs";
@@ -215,7 +215,7 @@ function main() {
   }
   const kept = features
     .filter((f) => spotsShaded.has(f.id))
-    .map((f) => ({ ...f, properties: { ...f.properties, dhoopSpotsShaded: spotsShaded.get(f.id)!.size, dhoopShadeMinutes: minutes.get(f.id) } }))
+    .map((f) => ({ ...f, properties: { ...f.properties, goldenHourSpotsShaded: spotsShaded.get(f.id)!.size, goldenHourShadeMinutes: minutes.get(f.id) } }))
     .sort((a, b) => a.id.localeCompare(b.id));
 
   writeJson(outPath, {

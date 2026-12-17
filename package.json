@@ -1,9 +1,9 @@
 {
-  "name": "dhoop",
+  "name": "golden-hour",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Dhoop: find a sunny bench and a time a small group of older friends can all walk to. Root package for /contract, /data and /planner (Person 2).",
+  "description": "Golden Hour: find a sunny bench and a time a small group of older friends can all walk to. Root package for /contract, /data and /planner (Person 2).",
   "engines": {
     "node": ">=20"
   },
