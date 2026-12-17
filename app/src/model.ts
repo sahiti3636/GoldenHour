@@ -1,0 +1,841 @@
+// Planning engine. No DOM here: everything is derived from the simulation's map and solar code.
+import { benches, buildings, land, roads, segDist, width } from '../../simulation/district.ts';
+import { route } from '../../simulation/promenade/path.ts';
+import { daylight, intervalsForSpot, shadowTest, sunAt, type Point } from '../../simulation/solar.ts';
+
+export { daylight, sunAt };
+/** Tells whether building shade leaves a point in direct sun. */
+export const sunTest = (p: Point) => shadowTest(p, buildings);
+export type { Point };
+export type Interval = { startMin: number; endMin: number };
+export type Pace = 'Leisure' | 'Normal' | 'Brisk';
+export type Mode = 'break' | 'destination' | 'run';
+
+export type Friend = {
+  id: string;
+  name: string;
+  place: string;
+  from: number;
+  until: number;
+  pace: Pace;
+  stepFree: boolean;
+};
+export type Delay = { id: string; min: number };
+export type Report = { spotId: string; date: string; minute: number };
+
+export type Spot = {
+  id: string;
+  name: string;
+  /** How the name reads mid-sentence: "the courtyard". */
+  the: string;
+  note: string;
+  image: string;
+  p: Point;
+  seats: number | null;
+  bench: string;
+  treesNearby: boolean;
+  lowTraffic: boolean;
+};
+
+// Names describe the location. Positions and seat counts come from OpenStreetMap.
+const featured: [bench: number, id: string, name: string, the: string, note: string][] = [
+  [42, 'lakeside', 'Lakeside Bench', 'the lakeside bench', 'Open seating by the west pond'],
+  [4, 'courtyard', 'Courtyard', 'the courtyard', 'Bench beside the south walk'],
+  [57, 'garden', 'Garden', 'the garden', 'Bench in the north garden'],
+  [37, 'central', 'Central Walk', 'the central walk', 'Bench in the middle of the park'],
+  [27, 'east', 'East Walk', 'the east walk', 'Bench on the quieter east side'],
+  [47, 'amphitheatre', 'Amphitheatre', 'the amphitheatre', 'Bench facing the open-air seating'],
+  [46, 'playground', 'Playground Side', 'the playground side', 'Bench next to the play area'],
+  [58, 'west', 'West Lawn', 'the west lawn', 'Bench on the north-west lawn'],
+  [45, 'long', 'Long Bench', 'the long bench', 'The largest bench in the park'],
+];
+
+const treeCover = ([x, y]: Point) => {
+  let n = 0;
+  for (const dx of [-9, 0, 9]) for (const dy of [-9, 0, 9]) if (land([x + dx, y + dy]) === 10) n++;
+  return n;
+};
+const roadDistance = (p: Point) => {
+  let best = Infinity;
+  for (const r of roads)
+    if (width(r.type) >= 5)
+      for (let i = 1; i < r.p.length; i++) best = Math.min(best, segDist(p, r.p[i - 1], r.p[i]));
+  return best;
+};
+
+export const spots: Spot[] = featured.map(([n, id, name, the, note]) => {
+  const b = benches[n - 1];
+  return {
+    id,
+    name,
+    the,
+    note,
+    image: id,
+    p: b.p,
+    seats: b.seats,
+    bench: b.name,
+    treesNearby: treeCover(b.p) >= 4,
+    lowTraffic: roadDistance(b.p) > 25,
+  };
+});
+export const spotById = (id: string) => spots.find((s) => s.id === id) ?? spots[0];
+
+// Sample starting points placed on mapped streets around the park.
+export const places: { name: string; p: Point }[] = [
+  { name: 'Maple Hostel', p: [-118, -318] },
+  { name: 'Cedar Hostel', p: [92, -262] },
+  { name: 'Pine Hostel', p: [-262, -168] },
+  { name: 'Library Gate', p: [196, 92] },
+  { name: 'North Block', p: [-58, 246] },
+  { name: 'East Labs', p: [318, -74] },
+  { name: 'Park Gate', p: [-10, -76] },
+];
+export const placeByName = (name: string) => places.find((p) => p.name === name) ?? places[0];
+
+/* ------------------------------------------------------------------ routing */
+
+export const speed: Record<Pace, number> = { Leisure: 1.05, Normal: 1.34, Brisk: 1.65 };
+export const runPace: Record<Pace, number> = { Leisure: 7.5, Normal: 6.5, Brisk: 5.5 }; // min per km
+
+type Edge = { to: number; len: number; steps: boolean };
+const nodes: Point[] = [];
+const edges: Edge[][] = [];
+const index = new Map<string, number>();
+const node = (p: Point) => {
+  const key = p[0].toFixed(2) + ',' + p[1].toFixed(2);
+  let i = index.get(key);
+  if (i === undefined) {
+    i = nodes.length;
+    index.set(key, i);
+    nodes.push(p);
+    edges.push([]);
+  }
+  return i;
+};
+const REACH = 900;
+const noWalking = new Set(['motorway', 'trunk', 'trunk_link']);
+for (const r of roads) {
+  if (noWalking.has(r.type)) continue;
+  for (let i = 1; i < r.p.length; i++) {
+    const [a, b] = [r.p[i - 1], r.p[i]];
+    if (Math.hypot(...a) > REACH && Math.hypot(...b) > REACH) continue;
+    const [u, v] = [node(a), node(b)];
+    const len = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const steps = r.type === 'steps';
+    edges[u].push({ to: v, len, steps });
+    edges[v].push({ to: u, len, steps });
+  }
+}
+
+// Keep the component that contains the park so nobody starts on an unconnected fragment.
+const connected = (() => {
+  const run = (stepFree: boolean) => {
+    const seen = new Uint8Array(nodes.length);
+    let best: number[] = [];
+    for (let s = 0; s < nodes.length; s++) {
+      if (seen[s]) continue;
+      const list = [s];
+      seen[s] = 1;
+      for (let i = 0; i < list.length; i++)
+        for (const e of edges[list[i]])
+          if (!seen[e.to] && !(stepFree && e.steps)) {
+            seen[e.to] = 1;
+            list.push(e.to);
+          }
+      if (list.length > best.length) best = list;
+    }
+    const ok = new Uint8Array(nodes.length);
+    for (const i of best) ok[i] = 1;
+    return ok;
+  };
+  return [run(false), run(true)];
+})();
+
+type Link = { p: Point; off: number; a: number; b: number; da: number; db: number };
+/** Nearest point on a walkable segment, linked to both of its ends. */
+function snap([x, y]: Point, stepFree: boolean): Link {
+  const ok = connected[+stepFree];
+  let best: Link | undefined;
+  for (let a = 0; a < nodes.length; a++) {
+    if (!ok[a]) continue;
+    const [ax, ay] = nodes[a];
+    for (const { to: b, len, steps } of edges[a]) {
+      if (b < a || !ok[b] || (stepFree && steps)) continue;
+      const [bx, by] = nodes[b];
+      const t = len ? Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (len * len))) : 0;
+      const p: Point = [ax + (bx - ax) * t, ay + (by - ay) * t];
+      const off = Math.hypot(p[0] - x, p[1] - y);
+      if (!best || off < best.off) best = { p, off, a, b, da: len * t, db: len * (1 - t) };
+    }
+  }
+  return best!;
+}
+
+/** Anything with a stable id that can be walked to. */
+type Goal = { id: string; p: Point };
+type Tree = { link: Link; dist: Float64Array; prev: Int32Array };
+const trees = new Map<string, Tree>();
+/** Dijkstra from a spot. Walks are symmetric, so one tree serves every friend. */
+function treeFor(to: Goal, stepFree: boolean): Tree {
+  const key = to.id + stepFree;
+  const cached = trees.get(key);
+  if (cached) return cached;
+  const link = snap(to.p, stepFree);
+  const dist = new Float64Array(nodes.length).fill(Infinity);
+  const prev = new Int32Array(nodes.length).fill(-1);
+  const heap: [number, number][] = [];
+  const push = (d: number, n: number) => {
+    let i = heap.push([d, n]) - 1;
+    while (i > 0) {
+      const up = (i - 1) >> 1;
+      if (heap[up][0] <= heap[i][0]) break;
+      [heap[up], heap[i]] = [heap[i], heap[up]];
+      i = up;
+    }
+  };
+  const pop = () => {
+    const top = heap[0];
+    const last = heap.pop()!;
+    if (heap.length) {
+      heap[0] = last;
+      for (let i = 0; ; ) {
+        let k = i;
+        for (const c of [2 * i + 1, 2 * i + 2]) if (c < heap.length && heap[c][0] < heap[k][0]) k = c;
+        if (k === i) break;
+        [heap[k], heap[i]] = [heap[i], heap[k]];
+        i = k;
+      }
+    }
+    return top;
+  };
+  for (const [n, d] of [
+    [link.a, link.off + link.da],
+    [link.b, link.off + link.db],
+  ])
+    if (d < dist[n]) {
+      dist[n] = d;
+      push(d, n);
+    }
+  while (heap.length) {
+    const [d, n] = pop();
+    if (d > dist[n]) continue;
+    for (const e of edges[n]) {
+      if (stepFree && e.steps) continue;
+      const next = d + e.len;
+      if (next < dist[e.to]) {
+        dist[e.to] = next;
+        prev[e.to] = n;
+        push(next, e.to);
+      }
+    }
+  }
+  const tree = { link, dist, prev };
+  trees.set(key, tree);
+  return tree;
+}
+
+export type Walk = { metres: number; path: Point[] };
+const walks = new Map<string, Walk>();
+export const walkTo = (place: string, spot: Spot, stepFree: boolean) =>
+  walkBetween({ id: place, p: placeByName(place).p }, spot, stepFree);
+function walkBetween(origin: Goal, spot: Goal, stepFree: boolean): Walk {
+  const key = [origin.id, spot.id, stepFree].join('|');
+  const cached = walks.get(key);
+  if (cached) return cached;
+  const start = origin.p;
+  const from = snap(start, stepFree);
+  const { link, dist, prev } = treeFor(spot, stepFree);
+  const viaA = dist[from.a] + from.da;
+  const viaB = dist[from.b] + from.db;
+  const path: Point[] = [start, from.p];
+  for (let n = viaA <= viaB ? from.a : from.b; n >= 0; n = prev[n]) path.push(nodes[n]);
+  path.push(link.p, spot.p);
+  const walk = { metres: from.off + Math.min(viaA, viaB), path };
+  walks.set(key, walk);
+  return walk;
+}
+export const walkMinutes = (f: Friend, spot: Spot) =>
+  Math.ceil(walkTo(f.place, spot, f.stepFree).metres / speed[f.pace] / 60);
+
+/** Share of a walk spent in direct sun, given the minute the walker sets off. */
+export function sunShare(walk: Walk, pace: Pace, date: string, leave: number) {
+  let total = 0,
+    lit = 0,
+    travelled = 0;
+  for (let i = 1; i < walk.path.length; i++) {
+    const [a, b] = [walk.path[i - 1], walk.path[i]];
+    const len = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const n = Math.ceil(len / 25);
+    for (let k = 0; k < n; k++) {
+      const t = (k + 0.5) / n;
+      const p: Point = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      const minute = leave + (travelled + len * t) / speed[pace] / 60;
+      total += len / n;
+      if (shadowTest(p, buildings)(sunAt(date, minute))) lit += len / n;
+    }
+    travelled += len;
+  }
+  return total ? lit / total : 0;
+}
+
+/* --------------------------------------------------------------------- sun */
+
+const windows = new Map<string, Interval[]>();
+export function modelWindows(spot: Spot, date: string) {
+  const key = spot.id + date;
+  let found = windows.get(key);
+  if (!found) windows.set(key, (found = intervalsForSpot(spot.p, buildings, date)));
+  return found;
+}
+/** A shade report hides the sun at that spot for this long. */
+export const REPORT_MIN = 45;
+export function sunWindows(spot: Spot, date: string, reports: Report[] = []) {
+  let list = modelWindows(spot, date);
+  for (const r of reports) {
+    if (r.spotId !== spot.id || r.date !== date) continue;
+    list = list.flatMap(({ startMin, endMin }) =>
+      [
+        { startMin, endMin: Math.min(endMin, r.minute) },
+        { startMin: Math.max(startMin, r.minute + REPORT_MIN), endMin },
+      ].filter((w) => w.endMin > w.startMin),
+    );
+  }
+  return list;
+}
+export const windowAt = (list: Interval[], minute: number) =>
+  list.find((w) => w.startMin <= minute && w.endMin > minute);
+
+/* ---------------------------------------------------------------- planning */
+
+export type Arrival = {
+  friend: Friend;
+  walk: Walk;
+  minutes: number;
+  leave: number;
+  arrive: number;
+  home: number;
+};
+export type Limit = 'shade' | 'deadline' | 'sun';
+export type Plan = {
+  spot: Spot;
+  arrivals: Arrival[];
+  last: Arrival;
+  /** Everyone has arrived. */
+  meet: number;
+  /** The sunny break begins: after the run, and after any wait for the sun. */
+  start: number;
+  end: number;
+  shade: number | null;
+  latestStay: number;
+  /** Full sunny minutes available to the whole group. */
+  sunny: number;
+  spare: number;
+  feasible: boolean;
+  limit: Limit;
+  /** The friend whose deadline binds first. */
+  first: Arrival;
+  shortOn: 'seats' | null;
+};
+export type Request = {
+  date: string;
+  friends: Friend[];
+  breakMin: number;
+  mode: Mode;
+  runKm: number;
+  delay?: Delay | null;
+  reports?: Report[];
+};
+
+export const activityMinutes = ({ mode, runKm, friends }: Request) =>
+  mode === 'run' ? Math.ceil(runKm * Math.max(...friends.map((f) => runPace[f.pace]))) : 0;
+
+export function evaluate(spot: Spot, request: Request): Plan {
+  const { friends, date, breakMin, delay, reports } = request;
+  const arrivals = friends.map((friend): Arrival => {
+    const walk = walkTo(friend.place, spot, friend.stepFree);
+    const minutes = walkMinutes(friend, spot);
+    const leave = friend.from + (delay?.id === friend.id ? delay.min : 0);
+    return { friend, walk, minutes, leave, arrive: leave + minutes, home: 0 };
+  });
+  const last = arrivals.reduce((a, b) => (b.arrive > a.arrive ? b : a));
+  const first = arrivals.reduce((a, b) => (b.friend.until - b.minutes < a.friend.until - a.minutes ? b : a));
+  const meet = last.arrive;
+  const ready = meet + activityMinutes(request);
+  const list = sunWindows(spot, date, reports);
+  const leaveBy = first.friend.until - first.minutes;
+
+  // Usually the sun is already there. Otherwise wait for the next window only if it gives a full break,
+  // or if there is no sun on arrival at all.
+  const options = list
+    .filter((w) => w.endMin > ready)
+    .map((w) => {
+      const start = Math.max(ready, w.startMin);
+      return { start, shade: w.endMin, sunny: Math.max(0, Math.min(w.endMin, leaveBy) - start) };
+    });
+  const choice =
+    options.find((o) => o.sunny >= breakMin) ??
+    options.reduce<(typeof options)[number] | undefined>((a, b) => (!a || b.sunny > a.sunny ? b : a), undefined);
+  const start = choice?.sunny ? choice.start : ready;
+  const shade = choice?.sunny ? choice.shade : null;
+  const sunny = choice?.sunny ?? 0;
+  const end = start + breakMin;
+  const latestStay = shade === null ? Math.max(ready, leaveBy) : Math.min(shade, leaveBy);
+  for (const a of arrivals) a.home = end + a.minutes;
+  const shortOn = spot.seats !== null && spot.seats < friends.length ? 'seats' : null;
+  return {
+    spot,
+    arrivals,
+    last,
+    first,
+    meet,
+    start,
+    end,
+    shade,
+    latestStay,
+    sunny,
+    spare: latestStay - end,
+    feasible: sunny >= breakMin,
+    limit: shade === null ? (leaveBy <= ready ? 'deadline' : 'sun') : leaveBy < shade ? 'deadline' : 'shade',
+    shortOn,
+  };
+}
+
+const cost = (p: Plan) =>
+  p.start +
+  (0.5 * p.arrivals.reduce((s, a) => s + a.minutes, 0)) / p.arrivals.length -
+  0.15 * Math.min(p.spare, 8) +
+  (p.spot.treesNearby ? 0.5 : 0) +
+  (p.shortOn ? 6 : 0);
+
+/** Every spot, best first. Spots that cannot hold the full break come last, longest sun first. */
+export const rank = (request: Request) =>
+  spots
+    .map((s) => evaluate(s, request))
+    .sort((a, b) =>
+      a.feasible !== b.feasible ? +b.feasible - +a.feasible : a.feasible ? cost(a) - cost(b) : b.sunny - a.sunny,
+    );
+
+/** Other times today when the same group gets the full break at this spot. */
+export function otherTimes(
+  spot: Spot,
+  request: Request,
+  allow: (shift: number, leave: number) => boolean = () => true,
+  count = 3,
+) {
+  const found: { shift: number; plan: Plan }[] = [];
+  const [rise, set] = daylight(request.date);
+  const tries = Array.from({ length: 144 }, (_, i) => (i + 1) * 5).flatMap((n) => [n, -n]);
+  for (const shift of tries) {
+    if (!allow(shift, Math.min(...request.friends.map((f) => f.from)) + shift)) continue;
+    const friends = request.friends.map((f) => ({ ...f, from: f.from + shift, until: f.until + shift }));
+    if (friends.some((f) => f.from < rise - 30 || f.until > set + 60)) continue;
+    const plan = evaluate(spot, { ...request, friends });
+    if (!plan.feasible || found.some((o) => Math.abs(o.shift - shift) < 45)) continue;
+    found.push({ shift, plan });
+    if (found.length === count) break;
+  }
+  return found.sort((a, b) => a.shift - b.shift);
+}
+
+/** The route reaches this spot without using mapped steps. */
+export const stepFreeReach = (spot: Spot) =>
+  Number.isFinite(walkTo(places[0].name, spot, true).metres) && snap(spot.p, true).off < 15;
+
+/* ------------------------------------------------------------------ motion */
+
+/** Where someone is, minute by minute. Metres let the walking figure keep its stride. */
+export type Track = { t: number[]; p: Point[]; m: number[] };
+const step = (track: Track, t: number, p: Point, m: number) => {
+  track.t.push(t);
+  track.p.push(p);
+  track.m.push(m);
+};
+function lay(track: Track, path: Point[], start: number, end: number) {
+  const total = pathLength(path) || 1;
+  const from = track.m.at(-1) ?? 0;
+  let d = 0;
+  path.forEach((p, i) => {
+    if (i) d += gap(path[i - 1], p);
+    step(track, start + ((end - start) * d) / total, p, from + d);
+  });
+}
+export const gap = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+export const pathLength = (path: Point[]) => path.reduce((s, p, i) => (i ? s + gap(path[i - 1], p) : 0), 0);
+
+export function trackAt({ t, p, m }: Track, minute: number) {
+  const last = t.length - 1;
+  let i = t.findIndex((x) => x > minute);
+  if (i === 0) i = 1;
+  if (i < 0) i = last;
+  const span = t[i] - t[i - 1];
+  const f = span > 0 ? Math.min(1, Math.max(0, (minute - t[i - 1]) / span)) : 1;
+  const [a, b] = [p[i - 1], p[i]];
+  const len = gap(a, b);
+  const inside = minute > t[0] && minute < t[last];
+  return {
+    p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f] as Point,
+    dir: (len ? [(b[0] - a[0]) / len, (b[1] - a[1]) / len] : [0, 1]) as Point,
+    metres: m[i - 1] + (m[i] - m[i - 1]) * f,
+    moving: inside && len > 0.01,
+    resting: inside && len <= 0.01,
+  };
+}
+
+/** The park's garden loop, as a closed line. */
+export const parkLoop: Point[] = route.getSpacedPoints(160).map((v): Point => [v.x, -v.z]);
+export const loopMetres = pathLength(parkLoop);
+/** Laps of the loop from its nearest point to p, ending where they began. */
+function laps(p: Point, metres: number): Point[] {
+  const ring = parkLoop.slice(0, -1);
+  const first = ring.reduce((b, q, i) => (gap(q, p) < gap(ring[b], p) ? i : b), 0);
+  const path = [ring[first]];
+  for (let i = 1, d = 0; d < metres && i < 9000; i++) {
+    const q = ring[(first + i) % ring.length];
+    d += gap(path[path.length - 1], q);
+    path.push(q);
+  }
+  return path;
+}
+
+/** Home, to the spot, the run if there is one, the break, then home again. */
+export function trackFor(a: Arrival, plan: Plan, request: Request): Track {
+  const track: Track = { t: [], p: [], m: [] };
+  lay(track, a.walk.path, a.leave, a.arrive);
+  const run = activityMinutes(request);
+  if (run) {
+    const path = laps(plan.spot.p, request.runKm * 1000);
+    lay(track, [plan.spot.p, ...path, plan.spot.p], plan.meet, plan.meet + run);
+  }
+  step(track, plan.end, plan.spot.p, track.m.at(-1)!);
+  lay(track, [...a.walk.path].reverse(), plan.end, a.home);
+  return track;
+}
+
+/* ------------------------------------------------------------- solo rounds */
+
+export type RoundRequest = {
+  date: string;
+  place: string;
+  from: number;
+  until: number;
+  pace: Pace;
+  stepFree: boolean;
+  /** Aim for this many minutes on foot, or this many metres when running. */
+  minutes?: number;
+  metres?: number;
+  /** Minutes to sit at the sunniest stop on the way. */
+  sit: number;
+  reports?: Report[];
+};
+export type Leg = { name: string; metres: number; minutes: number; sunny: number };
+export type Round = {
+  id: string;
+  name: string;
+  path: Point[];
+  metres: number;
+  /** Whole outing including any sit. */
+  minutes: number;
+  leave: number;
+  back: number;
+  /** Minutes in direct sun, sitting included. */
+  sunny: number;
+  share: number;
+  track: Track;
+  lit: boolean[];
+  strip: { start: number; end: number; lit: boolean }[];
+  legs: Leg[];
+  sit: { spot: Spot; start: number; end: number; sunny: number } | null;
+  departures: { leave: number; share: number }[];
+};
+
+// Shade tests near the same place share their building search.
+const shades = new Map<string, ReturnType<typeof shadowTest>>();
+const suns = new Map<string, ReturnType<typeof sunAt>>();
+function sunny(p: Point, date: string, minute: number) {
+  const q: Point = [Math.round(p[0] / 3) * 3, Math.round(p[1] / 3) * 3];
+  let test = shades.get(q.join());
+  if (!test) shades.set(q.join(), (test = shadowTest(q, buildings)));
+  const at = Math.round(minute),
+    key = date + at;
+  let sun = suns.get(key);
+  if (!sun) suns.set(key, (sun = sunAt(date, at)));
+  return test(sun);
+}
+
+type Shape = { id: string; name: string; parts: { name: string; path: Point[]; stop?: Spot }[]; metres: number; again: number };
+/** Even samples keep the sun strip and the coloured route honest on long straight roads. */
+function resample(path: Point[], every = 12): Point[] {
+  const out = [path[0]];
+  for (let i = 1; i < path.length; i++) {
+    const n = Math.ceil(gap(path[i - 1], path[i]) / every);
+    const [a, b] = [path[i - 1], path[i]];
+    for (let k = 1; k <= n; k++) out.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+  }
+  return out;
+}
+/** Share of a route that covers ground already walked. */
+function repeated(path: Point[]) {
+  const seen = new Map<string, number>();
+  let again = 0;
+  const pts = resample(path, 10);
+  pts.forEach((p, i) => {
+    const key = Math.round(p[0] / 9) + ',' + Math.round(p[1] / 9);
+    const first = seen.get(key);
+    if (first === undefined) seen.set(key, i);
+    else if (i - first > 6) again++;
+  });
+  return again / pts.length;
+}
+const shapeCache = new Map<string, Shape[]>();
+function shapes(place: string, stepFree: boolean, target: number): Shape[] {
+  const key = [place, stepFree, target].join('|');
+  const cached = shapeCache.get(key);
+  if (cached) return cached;
+  const home: Goal = { id: place, p: placeByName(place).p };
+  const go = (a: Goal, b: Goal) => walkBetween(a, b, stepFree);
+  const found: { id: string; name: string; metres: number; make: () => Shape['parts'] }[] = [];
+  const tour = (stops: Spot[]) => {
+    let metres = go(home, stops[0]).metres + go(home, stops[stops.length - 1]).metres;
+    for (let i = 1; i < stops.length; i++) metres += go(stops[i - 1], stops[i]).metres;
+    found.push({
+      id: stops.map((s) => s.id).join('-'),
+      name: stops.map((s) => s.name).join(', ').replace(/, ([^,]+)$/, ' and $1'),
+      metres,
+      make: () => [
+        ...stops.map((s, i) => ({ name: 'To ' + s.the, path: go(i ? stops[i - 1] : home, s).path, stop: s })),
+        { name: 'Back to ' + place, path: [...go(home, stops[stops.length - 1]).path].reverse() },
+      ],
+    });
+  };
+  spots.forEach((a, i) =>
+    spots.forEach((b, j) => {
+      if (i === j) return;
+      if (i < j) tour([a, b]);
+      spots.forEach((c, k) => {
+        if (k > i && k !== j) tour([a, b, c]);
+      });
+    }),
+  );
+  // Two stops with laps of the garden loop between them, for longer outings.
+  for (const a of spots)
+    for (const b of spots) {
+      if (a === b) continue;
+      const plain = go(home, a).metres + go(a, b).metres + go(home, b).metres;
+      const n = Math.round((target - plain) / loopMetres);
+      if (n < 1 || n > 4 || (a.id > b.id && n === 1)) continue;
+      const ring = laps(a.p, n * loopMetres - 1);
+      const extra = 2 * gap(a.p, ring[0]) + n * loopMetres;
+      if (gap(a.p, ring[0]) > 22) continue;
+      found.push({
+        id: `${a.id}-${b.id}-x${n}`,
+        name: `${a.name}, ${n === 1 ? 'a lap' : n + ' laps'} and ${b.name}`,
+        metres: plain + extra,
+        make: () => [
+          { name: 'To ' + a.the, path: go(home, a).path, stop: a },
+          { name: n === 1 ? 'One lap of the garden loop' : n + ' laps of the garden loop', path: [a.p, ...ring, a.p] },
+          { name: 'To ' + b.the, path: go(a, b).path, stop: b },
+          { name: 'Back to ' + place, path: [...go(home, b).path].reverse() },
+        ],
+      });
+    }
+  // Laps of the garden loop, joined at whichever side is nearest on foot.
+  const doors = Array.from({ length: 8 }, (_, i): Goal => ({ id: 'loop' + i, p: parkLoop[i * 20] }));
+  const door = doors.reduce((a, b) => (go(home, b).metres < go(home, a).metres ? b : a));
+  const approach = go(home, door);
+  for (let n = 1; n <= 24; n++) {
+    const metres = 2 * approach.metres + n * loopMetres;
+    if (n > 1 && metres > target * 1.25) break;
+    found.push({
+      id: 'loop-' + n,
+      name: n === 1 ? 'Garden loop' : `Garden loop, ${n} laps`,
+      metres,
+      make: () => [
+        { name: 'To the garden loop', path: approach.path },
+        { name: n === 1 ? 'One lap' : n + ' laps', path: laps(door.p, n * loopMetres - 1) },
+        { name: 'Back to ' + place, path: [...approach.path].reverse() },
+      ],
+    });
+  }
+  const off = (m: number) => Math.abs(m - target) / target;
+  const list = found
+    .sort((a, b) => off(a.metres) - off(b.metres))
+    .slice(0, 60)
+    .map((f): Shape => {
+      const parts = f.make();
+      return { id: f.id, name: f.name, metres: f.metres, parts, again: repeated(parts.flatMap((p) => p.path)) };
+    })
+    .sort((a, b) => off(a.metres) + 0.35 * a.again - off(b.metres) - 0.35 * b.again)
+    .filter((s, _, all) => off(s.metres) < 0.15 || off(all[0].metres) >= 0.15)
+    .slice(0, 12);
+  shapeCache.set(key, list);
+  return list;
+}
+
+function outing(shape: Shape, r: RoundRequest, leave: number, perMin: number): Omit<Round, 'departures'> {
+  const track: Track = { t: [], p: [], m: [] };
+  const lit: boolean[] = [];
+  const legs: Leg[] = [];
+  let t = leave,
+    sit: Round['sit'] = null;
+  // Sit at the stop with the most sun on arrival.
+  let sitAt: Spot | undefined;
+  if (r.sit) {
+    let clockAt = leave,
+      best = -1;
+    for (const part of shape.parts) {
+      clockAt += pathLength(part.path) / perMin;
+      if (!part.stop) continue;
+      const w = windowAt(sunWindows(part.stop, r.date, r.reports), Math.ceil(clockAt));
+      const good = w ? Math.min(r.sit, w.endMin - clockAt) : 0;
+      if (good > best) [best, sitAt] = [good, part.stop];
+    }
+  }
+  const path: Point[] = [];
+  const strip: Round['strip'] = [];
+  const mark = (start: number, end: number, on: boolean) => {
+    const last = strip[strip.length - 1];
+    if (last && last.lit === on) last.end = end;
+    else strip.push({ start, end, lit: on });
+  };
+  for (const part of shape.parts) {
+    const pts = resample(part.path);
+    const begin = t;
+    let legSun = 0,
+      d = 0;
+    const base = track.m.at(-1) ?? 0;
+    pts.forEach((p, i) => {
+      const len = i ? gap(pts[i - 1], p) : 0;
+      const prev = begin + d / perMin;
+      d += len;
+      const at = begin + d / perMin;
+      const on = sunny(p, r.date, at);
+      if (i) {
+        mark(prev, at, on);
+        if (on) legSun += at - prev;
+      }
+      step(track, at, p, base + d);
+      path.push(p);
+      lit.push(on);
+    });
+    t = begin + d / perMin;
+    legs.push({ name: part.name, metres: d, minutes: d / perMin, sunny: legSun });
+    if (part.stop && part.stop === sitAt && !sit) {
+      const w = windowAt(sunWindows(part.stop, r.date, r.reports), Math.ceil(t));
+      const good = w ? Math.max(0, Math.min(r.sit, w.endMin - t)) : 0;
+      sit = { spot: part.stop, start: t, end: t + r.sit, sunny: good };
+      if (good) mark(t, t + good, true);
+      if (good < r.sit) mark(t + good, t + r.sit, false);
+      legs.push({ name: 'Sit at ' + part.stop.the, metres: 0, minutes: r.sit, sunny: good });
+      t += r.sit;
+      step(track, t, pts[pts.length - 1], track.m.at(-1)!);
+    }
+  }
+  const sunMin = legs.reduce((s, l) => s + l.sunny, 0);
+  return {
+    id: shape.id,
+    name: shape.name,
+    path,
+    metres: shape.metres,
+    minutes: t - leave,
+    leave,
+    back: t,
+    sunny: sunMin,
+    share: sunMin / (t - leave),
+    track,
+    lit,
+    strip,
+    legs,
+    sit,
+  };
+}
+
+export type Rounds = { rounds: Round[]; target: number; fits: boolean; shortest: number };
+/** The sunniest rounds for one person, each at its sunniest departure. */
+export function planRounds(r: RoundRequest): Rounds {
+  const running = r.metres !== undefined;
+  const perMin = running ? 1000 / runPace[r.pace] : speed[r.pace] * 60;
+  const target = r.metres ?? Math.max(1, r.minutes! * perMin);
+  const list = shapes(r.place, r.stepFree, Math.round(target));
+  const length = (s: Shape) => s.metres / perMin + (r.sit && s.parts.some((p) => p.stop) ? r.sit : 0);
+  const shortest = Math.min(...list.map(length));
+  const usable = list.filter((s) => r.from + length(s) <= r.until + 0.5);
+  const off = (s: Shape) => Math.abs(s.metres - target) / target;
+  const scored = usable.map((shape) => {
+    const departures: Round['departures'] = [];
+    let best: ReturnType<typeof outing> | undefined;
+    const last = r.until - length(shape) + 0.5;
+    // At most 24 departures, so a whole free day still plans quickly.
+    const every = Math.max(5, Math.ceil((last - r.from) / 24 / 5) * 5);
+    for (let at = r.from; at <= last; at += every) {
+      const o = outing(shape, r, at, perMin);
+      departures.push({ leave: at, share: o.share });
+      // Leave later only when it really buys more sun.
+      if (!best || o.share > best.share + 0.02) best = o;
+    }
+    const noStop = r.sit && !shape.parts.some((p) => p.stop) ? 0.3 : 0;
+    return { round: { ...best!, departures }, score: best!.share - 0.9 * off(shape) - 0.3 * shape.again - noStop };
+  });
+  scored.sort((a, b) => b.score - a.score);
+  // Offer choices that differ, not three orderings of the same stops.
+  const rounds: Round[] = [];
+  const sets = new Set<string>();
+  for (const { round } of scored) {
+    const set = round.id.startsWith('loop') ? 'loop' : round.id.replace(/-x\d+$/, '').split('-').sort().join();
+    if (sets.has(set)) continue;
+    sets.add(set);
+    rounds.push(round);
+    if (rounds.length === 3) break;
+  }
+  return { rounds, target, fits: rounds.length > 0, shortest };
+}
+/** Any round by id at a given departure. "to-<spot>" is a plain walk there and back. */
+export function roundAt(id: string, r: RoundRequest, leave: number): Round | undefined {
+  const perMin = r.metres !== undefined ? 1000 / runPace[r.pace] : speed[r.pace] * 60;
+  let shape: Shape | undefined;
+  if (id.startsWith('to-')) {
+    const spot = spotById(id.slice(3));
+    const walk = walkTo(r.place, spot, r.stepFree);
+    shape = {
+      id,
+      name: spot.name,
+      metres: 2 * walk.metres,
+      again: 1,
+      parts: [
+        { name: 'To ' + spot.the, path: walk.path, stop: spot },
+        { name: 'Back to ' + r.place, path: [...walk.path].reverse() },
+      ],
+    };
+  } else {
+    const target = r.metres ?? Math.max(1, r.minutes! * perMin);
+    shape = shapes(r.place, r.stepFree, Math.round(target)).find((s) => s.id === id);
+  }
+  return shape && { ...outing(shape, r, leave, perMin), departures: [] };
+}
+/** Sunny minutes between leaving and a given minute. */
+export const sunSoFar = (r: Round, minute: number) =>
+  r.strip.reduce((n, s) => n + (s.lit ? Math.max(0, Math.min(minute, s.end) - s.start) : 0), 0);
+
+/* ------------------------------------------------------------------- dates */
+
+/** Wall-clock time in Bengaluru, whatever the device's own zone. */
+export const bengaluruNow = () => {
+  const d = new Date(Date.now() + 19800000);
+  return { date: d.toISOString().slice(0, 10), minute: d.getUTCHours() * 60 + d.getUTCMinutes() };
+};
+export const addDays = (date: string, n: number) =>
+  new Date(Date.parse(date + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+export const clock = (m: number) => {
+  m = ((Math.round(m) % 1440) + 1440) % 1440;
+  const h = Math.floor(m / 60);
+  return ((h + 11) % 12) + 1 + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm');
+};
+export const duration = (m: number) => {
+  const h = Math.floor(m / 60);
+  return [h ? h + ' h' : '', m % 60 || !h ? (m % 60) + ' min' : ''].filter(Boolean).join(' ');
+};
+
+export const defaultFriends = (): Friend[] => [
+  { id: 'asha', name: 'Asha', place: 'Maple Hostel', from: 485, until: 540, pace: 'Leisure', stepFree: true },
+  { id: 'kabir', name: 'Kabir', place: 'Cedar Hostel', from: 491, until: 540, pace: 'Normal', stepFree: false },
+  { id: 'riya', name: 'Riya', place: 'Pine Hostel', from: 490, until: 535, pace: 'Brisk', stepFree: true },
+];

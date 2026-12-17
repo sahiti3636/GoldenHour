@@ -1,0 +1,29 @@
+{
+  "name": "goldenhour-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GoldenHour: plan an outdoor break around real sunlight",
+  "scripts": {
+    "start": "node build.mjs --serve",
+    "build": "tsc && node build.mjs",
+    "test": "node tools/test.mjs",
+    "test:browser": "node tools/browser-test.mjs",
+    "stills": "node tools/stills.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "lucide": "^1.94.0",
+    "suncalc": "^1.9.0",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/suncalc": "^1.9.2",
+    "@types/three": "^0.183.1",
+    "esbuild": "^0.27.7",
+    "playwright": "1.60.0",
+    "typescript": "^5.9.3"
+  }
+}
