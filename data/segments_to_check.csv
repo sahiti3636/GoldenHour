@@ -1,0 +1,25 @@
+wayId,name,highway,lengthM,currentStepFree
+24488892,17th Main Road,tertiary,159.2,unchecked
+133944951,,residential,82.6,unchecked
+133945863,21st A Cross Road,residential,71.6,unchecked
+136017971,22nd A Cross Road,residential,45.2,unchecked
+136017976,,residential,112.6,unchecked
+136018583,21st Cross Road,residential,5.3,unchecked
+230172042,18th Cross Road,residential,200.0,unchecked
+323642595,,residential,250.7,unchecked
+640876756,22nd Cross Road,tertiary,18.5,unchecked
+1055657462,,residential,49.2,unchecked
+1066915260,,footway,14.6,unchecked
+1103093307,,footway,11.4,unchecked
+1103093308,,footway,2.2,unchecked
+1254626809,,footway,4.5,unchecked
+1254626810,,footway,2.0,unchecked
+1254626820,,steps,1.2,no
+1254626821,,footway,6.8,unchecked
+1254626822,,footway,13.5,unchecked
+1301590116,,steps,4.0,no
+1561885486,,footway,16.0,unchecked
+connector:osm:11299991394,connector to Twin park 1 bench 5,connector,3.3,unchecked
+connector:osm:11299996913,connector to Twin park 2 bench 6,connector,2.8,unchecked
+connector:osm:13075368679,connector to Swabhiman Park bench 9,connector,7.6,unchecked
+connector:osm:13075442923,connector to Swabhiman Park bench 53,connector,2.6,unchecked

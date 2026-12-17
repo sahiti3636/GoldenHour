@@ -1,0 +1,6 @@
+wayId,stepFree,note
+# Fill this in after walking a route. One row per way. Overrides win over the OSM-derived value.
+# wayId: the OSM way id from segments_to_check.csv (with or without "osm:"),
+#        or connector:osm:<benchNodeId> for the short link from a bench to its path.
+# stepFree: yes, no or unchecked. Example:
+# 123456789,yes,walked 2026-12-18: level paving and no kerb at either end
