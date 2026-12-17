@@ -7,7 +7,9 @@
  * - buildingId = properties.buildingId (hand-drawn features, e.g. water tanks),
  *   else the OSM id "way/123" / "relation/456" (overpass-turbo's "@id" or feature id).
  * - Height priority: heights.csv measured > heights.csv heightM > OSM height >
- *   floors x 3.3 (floors from heights.csv, else building:levels).
+ *   floors x 3.3 (floors from heights.csv, else building:levels) >
+ *   satellite estimate (data/raw/satellite-heights.csv, from engine:import-satellite;
+ *   not used for open shelters) > --assume-floors.
  * - Buildings with NO height data are left OUT and listed loudly, unless you pass
  *   --assume-floors N: then they get N floors x 3.3 m with heightSource "assumed",
  *   and the count is printed loudly. Any real value (csv or OSM) always wins.
@@ -23,6 +25,8 @@ import {
   existsSync,
   FLOOR_HEIGHT_M,
   isOpenShelter,
+  parseSatelliteHeights,
+  satelliteHeight,
   join,
   OPEN_SHELTER_ROOF,
   normalisePolygon,
@@ -71,6 +75,8 @@ function main() {
   if (csv.header.length && csv.header.join(",") !== CSV_HEADER) {
     throw new Error(`${rel(heightsIn)}: header must be "${CSV_HEADER}", got "${csv.header.join(",")}"`);
   }
+  const satText = !demo && existsSync(PATHS.satelliteHeights) ? readFileSync(PATHS.satelliteHeights, "utf8") : "";
+  const satById = parseSatelliteHeights(satText);
   const csvById = new Map<string, HeightCsvRow>();
   for (const r of csv.rows as unknown as HeightCsvRow[]) {
     if (csvById.has(r.buildingId)) throw new Error(`${rel(heightsIn)}: duplicate row for ${r.buildingId}`);
@@ -107,6 +113,7 @@ function main() {
 
     const name = String(props.name ?? "");
     let h: (ReturnType<typeof resolveHeight> & { minHeightM?: number }) | null = resolveHeight(csvById.get(id), props);
+    if (!h) h = satelliteHeight(props, satById.get(id));
     if (!h && assumeFloors !== null) h = assumeHeight(props, assumeFloors);
     if (!h) {
       noHeight.push({ id, name });
@@ -143,12 +150,13 @@ function main() {
   for (const id of missingRows) text += `${id},,,\n`;
   if (text !== csvText) writeFileSync(heightsOut, text);
 
-  console.log(`Input:  ${rel(osmPath)} (${raw.length} features), ${rel(heightsIn)} (${csv.rows.length} rows)`);
+  console.log(`Input:  ${rel(osmPath)} (${raw.length} features), ${rel(heightsIn)} (${csv.rows.length} rows)` +
+    (satById.size ? `, ${rel(PATHS.satelliteHeights)} (${satById.size} rows)` : ""));
   console.log(`Output: ${rel(out)} (${built.length} buildings)\n`);
   const bySource = new Map<string, number>();
   for (const b of built) bySource.set(b.properties.heightSource, (bySource.get(b.properties.heightSource) ?? 0) + 1);
   console.log(`Heights by source: ${[...bySource].sort().map(([k, n]) => `${k} ${n}`).join(", ")}\n`);
-  const realRows = table.filter((r) => r.heightSource !== "assumed");
+  const realRows = table.filter((r) => r.heightSource !== "assumed" && r.heightSource !== "satellite");
   printTable(realRows, ["buildingId", "name", "floors", "heightM", "heightSource", "via", "raised"]);
 
   if (skipped.length) console.log(`\nSkipped ${skipped.length} non-polygon feature(s): ${skipped.join(", ")}`);
@@ -156,6 +164,14 @@ function main() {
   if (missingRows.length) console.log(`\nAdded ${missingRows.length} blank row(s) to ${rel(heightsOut)}: fill in floors on your walk.`);
   if (geomErrors.length) {
     banner(["GEOMETRY ERRORS: fix these footprints in geojson.io, then re-run", ...geomErrors]);
+  }
+  const satN = bySource.get("satellite") ?? 0;
+  if (satN) {
+    banner([
+      `${satN} of ${built.length} BUILDINGS USE A SATELLITE HEIGHT ESTIMATE (Open Buildings 2.5D, 2023; roughly +-2-3 m).`,
+      "Better than a flat guess, but NOT verified. They are not in the table above.",
+      `A floor count in ${rel(heightsOut)} always overrides them; see engine:walk-list for which matter most.`,
+    ]);
   }
   const assumedN = bySource.get("assumed") ?? 0;
   if (assumedN) {

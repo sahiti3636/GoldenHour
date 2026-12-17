@@ -48,6 +48,7 @@ function main() {
         buildingId: b.properties.buildingId,
         heightSource: b.properties.heightSource,
         floors: b.properties.floors ?? "",
+        heightM: b.properties.heightM,
         benchMinutes: st.minutes,
         benches: st.spots.size,
         parks: [...st.parks].join(" + "),
@@ -68,12 +69,12 @@ function main() {
   md += `Count floors (note water tanks, stair heads, parapets), then put them in data/heights.csv as \`buildingId,floors,,floors\`, or \`buildingId,floors,heightM,measured\` if you timed an edge.\n\n`;
   md += `| # | buildingId | height now | bench-minutes | cum % | benches | parks | shades during | where | lat,lon | floors counted |\n|---|---|---|---|---|---|---|---|---|---|---|\n`;
   rows.forEach((r, i) => {
-    md += `| ${i + 1} | [${r.buildingId}](https://www.openstreetmap.org/${r.buildingId}) | ${r.floors} fl, ${r.heightSource} | ${r.benchMinutes} | ${cum[i]} | ${r.benches} | ${r.parks} | ${r.when} | ${r.where} | [${r.latlon}](https://www.google.com/maps?q=${r.latlon}) | |\n`;
+    md += `| ${i + 1} | [${r.buildingId}](https://www.openstreetmap.org/${r.buildingId}) | ${r.heightM} m${r.floors !== "" ? ` (${r.floors} fl)` : ""}, ${r.heightSource} | ${r.benchMinutes} | ${cum[i]} | ${r.benches} | ${r.parks} | ${r.when} | ${r.where} | [${r.latlon}](https://www.google.com/maps?q=${r.latlon}) | |\n`;
   });
   writeFileSync(out, md);
 
   console.log(`${date}: ${rows.length} buildings shade a bench during park hours; the top ${n80} cause 80% of the shade.\n`);
-  printTable(rows.slice(0, top).map((r, i) => ({ "#": i + 1, ...r, "cum%": cum[i] })), ["#", "buildingId", "heightSource", "floors", "benchMinutes", "cum%", "benches", "parks", "when", "where"]);
+  printTable(rows.slice(0, top).map((r, i) => ({ "#": i + 1, ...r, "cum%": cum[i] })), ["#", "buildingId", "heightSource", "heightM", "floors", "benchMinutes", "cum%", "benches", "parks", "when", "where"]);
   console.log(`\nFull list with map links: ${rel(out)}`);
 }
 

@@ -4,8 +4,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 433,
-        "endMin": 975
+        "startMin": 445,
+        "endMin": 978
       }
     ],
     "confidence": "low"
@@ -15,8 +15,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 455,
-        "endMin": 950
+        "startMin": 434,
+        "endMin": 438
+      },
+      {
+        "startMin": 461,
+        "endMin": 986
       }
     ],
     "confidence": "low"
@@ -26,8 +30,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 467,
-        "endMin": 1036
+        "startMin": 468,
+        "endMin": 1032
       }
     ],
     "confidence": "low"
@@ -37,8 +41,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 451,
-        "endMin": 1036
+        "startMin": 452,
+        "endMin": 1037
       }
     ],
     "confidence": "low"
@@ -48,8 +52,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 449,
-        "endMin": 909
+        "startMin": 460,
+        "endMin": 976
       }
     ],
     "confidence": "low"
@@ -59,12 +63,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 494,
-        "endMin": 891
-      },
-      {
-        "startMin": 901,
-        "endMin": 902
+        "startMin": 474,
+        "endMin": 935
       }
     ],
     "confidence": "low"
@@ -74,8 +74,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 457,
-        "endMin": 958
+        "startMin": 435,
+        "endMin": 446
+      },
+      {
+        "startMin": 461,
+        "endMin": 990
       }
     ],
     "confidence": "low"
@@ -85,8 +89,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 528,
-        "endMin": 994
+        "startMin": 559,
+        "endMin": 1008
       }
     ],
     "confidence": "low"
@@ -96,8 +100,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 440,
-        "endMin": 1007
+        "startMin": 430,
+        "endMin": 1009
       }
     ],
     "confidence": "low"
@@ -107,8 +111,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 528,
-        "endMin": 1043
+        "startMin": 576,
+        "endMin": 1039
       }
     ],
     "confidence": "low"
@@ -118,8 +122,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 486,
-        "endMin": 1043
+        "startMin": 459,
+        "endMin": 467
+      },
+      {
+        "startMin": 488,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -129,8 +137,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 456,
-        "endMin": 1043
+        "startMin": 446,
+        "endMin": 1039
       }
     ],
     "confidence": "low"
@@ -140,8 +148,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 448,
-        "endMin": 1020
+        "startMin": 453,
+        "endMin": 1003
       }
     ],
     "confidence": "low"
@@ -151,8 +159,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 525,
-        "endMin": 1022
+        "startMin": 579,
+        "endMin": 1030
       }
     ],
     "confidence": "low"
@@ -162,8 +170,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 451,
-        "endMin": 1025
+        "startMin": 478,
+        "endMin": 1022
       }
     ],
     "confidence": "low"
@@ -173,8 +181,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 444,
-        "endMin": 1016
+        "startMin": 468,
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -184,8 +192,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 487,
-        "endMin": 1039
+        "startMin": 527,
+        "endMin": 1038
       }
     ],
     "confidence": "low"
@@ -195,8 +203,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 535,
-        "endMin": 1043
+        "startMin": 551,
+        "endMin": 1031
       }
     ],
     "confidence": "low"
@@ -206,8 +214,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 443,
-        "endMin": 1015
+        "startMin": 438,
+        "endMin": 1016
       }
     ],
     "confidence": "low"
@@ -217,8 +225,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 433,
-        "endMin": 985
+        "startMin": 438,
+        "endMin": 973
       }
     ],
     "confidence": "low"
@@ -228,7 +236,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 460,
+        "startMin": 490,
         "endMin": 1031
       }
     ],
@@ -239,8 +247,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 429,
-        "endMin": 912
+        "startMin": 422,
+        "endMin": 880
       }
     ],
     "confidence": "low"
@@ -250,8 +258,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 462,
-        "endMin": 977
+        "startMin": 449,
+        "endMin": 947
       }
     ],
     "confidence": "low"
@@ -261,8 +269,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 513,
-        "endMin": 1042
+        "startMin": 514,
+        "endMin": 1037
       }
     ],
     "confidence": "low"
@@ -272,8 +280,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 440,
-        "endMin": 1007
+        "startMin": 445,
+        "endMin": 1000
       }
     ],
     "confidence": "low"
@@ -283,8 +291,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 469,
-        "endMin": 1034
+        "startMin": 470,
+        "endMin": 1021
       }
     ],
     "confidence": "low"
@@ -294,8 +302,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 432,
-        "endMin": 978
+        "startMin": 430,
+        "endMin": 983
       }
     ],
     "confidence": "low"
@@ -305,12 +313,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 514,
-        "endMin": 856
+        "startMin": 472,
+        "endMin": 852
       },
       {
         "startMin": 956,
-        "endMin": 988
+        "endMin": 971
       }
     ],
     "confidence": "low"
@@ -320,8 +328,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 486,
-        "endMin": 1039
+        "startMin": 487,
+        "endMin": 1033
       }
     ],
     "confidence": "low"
@@ -331,8 +339,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 436,
-        "endMin": 995
+        "startMin": 449,
+        "endMin": 998
       }
     ],
     "confidence": "low"
@@ -343,7 +351,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1051
+        "endMin": 1049
       }
     ],
     "confidence": "low"
@@ -354,7 +362,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1051
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -365,7 +373,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1051
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -375,8 +383,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 439,
-        "endMin": 1017
+        "startMin": 442,
+        "endMin": 1027
       }
     ],
     "confidence": "low"
@@ -386,8 +394,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 426,
-        "endMin": 978
+        "startMin": 443,
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -402,7 +410,7 @@
       },
       {
         "startMin": 460,
-        "endMin": 1023
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -413,7 +421,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1024
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -424,7 +432,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1051
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -434,7 +442,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 468,
+        "startMin": 486,
         "endMin": 1051
       }
     ],
@@ -445,7 +453,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 422,
+        "startMin": 424,
         "endMin": 1051
       }
     ],
@@ -456,7 +464,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 426,
+        "startMin": 435,
         "endMin": 1051
       }
     ],
@@ -467,7 +475,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 442,
+        "startMin": 452,
         "endMin": 1051
       }
     ],
@@ -478,7 +486,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 458,
+        "startMin": 463,
         "endMin": 1051
       }
     ],
@@ -489,7 +497,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 425,
+        "startMin": 421,
         "endMin": 1051
       }
     ],
@@ -500,7 +508,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 427,
+        "startMin": 432,
         "endMin": 1051
       }
     ],
@@ -511,7 +519,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 425,
+        "startMin": 431,
         "endMin": 1051
       }
     ],
@@ -522,7 +530,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 422,
+        "startMin": 421,
         "endMin": 1051
       }
     ],
@@ -567,7 +575,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 983
+        "endMin": 1011
       }
     ],
     "confidence": "low"
@@ -578,7 +586,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 989
+        "endMin": 1016
       }
     ],
     "confidence": "low"
@@ -589,7 +597,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 990
+        "endMin": 1017
       }
     ],
     "confidence": "low"
@@ -600,7 +608,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 984
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -611,7 +619,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1030
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -622,7 +630,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1042
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -644,7 +652,7 @@
     "intervals": [
       {
         "startMin": 421,
-        "endMin": 1051
+        "endMin": 1044
       }
     ],
     "confidence": "low"
@@ -654,7 +662,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 459,
+        "startMin": 452,
         "endMin": 1051
       }
     ],
@@ -665,8 +673,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 421,
-        "endMin": 1051
+        "startMin": 423,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -676,8 +684,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 436,
-        "endMin": 1044
+        "startMin": 445,
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -687,8 +695,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 1044
+        "startMin": 445,
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -698,8 +706,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 1045
+        "startMin": 446,
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -709,12 +717,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 432,
+        "startMin": 439,
         "endMin": 458
       },
       {
         "startMin": 485,
-        "endMin": 1040
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -725,7 +733,7 @@
     "intervals": [
       {
         "startMin": 516,
-        "endMin": 1040
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -736,7 +744,7 @@
     "intervals": [
       {
         "startMin": 499,
-        "endMin": 1039
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -746,8 +754,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 467,
-        "endMin": 1038
+        "startMin": 456,
+        "endMin": 511
+      },
+      {
+        "startMin": 539,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -757,8 +769,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 460,
-        "endMin": 1018
+        "startMin": 494,
+        "endMin": 1028
       }
     ],
     "confidence": "low"
@@ -768,12 +780,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 465,
-        "endMin": 999
-      },
-      {
-        "startMin": 1005,
-        "endMin": 1006
+        "startMin": 459,
+        "endMin": 1012
       }
     ],
     "confidence": "low"
@@ -783,8 +791,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 1039
+        "startMin": 459,
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -794,8 +802,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 429,
-        "endMin": 1041
+        "startMin": 424,
+        "endMin": 432
+      },
+      {
+        "startMin": 452,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -805,12 +817,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 428,
-        "endMin": 1042
+        "startMin": 423,
+        "endMin": 433
       },
       {
-        "startMin": 1045,
-        "endMin": 1048
+        "startMin": 449,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -820,12 +832,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 430,
-        "endMin": 1041
-      },
-      {
-        "startMin": 1044,
-        "endMin": 1047
+        "startMin": 452,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -835,8 +843,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 1037
+        "startMin": 454,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -846,8 +854,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 448,
-        "endMin": 1015
+        "startMin": 447,
+        "endMin": 1031
       }
     ],
     "confidence": "low"
@@ -857,7 +865,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 423,
+        "startMin": 440,
         "endMin": 885
       }
     ],
@@ -869,7 +877,7 @@
     "intervals": [
       {
         "startMin": 424,
-        "endMin": 1051
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -890,7 +898,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 448,
+        "startMin": 457,
         "endMin": 902
       }
     ],
@@ -901,12 +909,12 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 458,
+        "startMin": 456,
         "endMin": 468
       },
       {
-        "startMin": 472,
-        "endMin": 999
+        "startMin": 492,
+        "endMin": 961
       }
     ],
     "confidence": "low"
@@ -916,7 +924,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 451,
+        "startMin": 431,
         "endMin": 1050
       }
     ],
@@ -927,8 +935,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 1027
+        "startMin": 436,
+        "endMin": 1016
       }
     ],
     "confidence": "low"
@@ -938,8 +946,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 443,
-        "endMin": 1034
+        "startMin": 441,
+        "endMin": 1024
       }
     ],
     "confidence": "low"
@@ -949,7 +957,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 498,
+        "startMin": 495,
         "endMin": 774
       }
     ],
@@ -960,8 +968,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 464,
-        "endMin": 1051
+        "startMin": 480,
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -971,8 +979,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 451,
-        "endMin": 1051
+        "startMin": 465,
+        "endMin": 1044
       }
     ],
     "confidence": "low"
@@ -982,8 +990,8 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 426,
-        "endMin": 1051
+        "startMin": 425,
+        "endMin": 1038
       }
     ],
     "confidence": "low"
@@ -1004,7 +1012,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 423,
+        "startMin": 422,
         "endMin": 1051
       }
     ],
@@ -1081,7 +1089,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 421,
+        "startMin": 426,
         "endMin": 1051
       }
     ],
@@ -1092,7 +1100,7 @@
     "date": "2026-12-17",
     "intervals": [
       {
-        "startMin": 503,
+        "startMin": 490,
         "endMin": 1051
       }
     ],
@@ -1103,8 +1111,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 433,
-        "endMin": 975
+        "startMin": 445,
+        "endMin": 979
       }
     ],
     "confidence": "low"
@@ -1114,8 +1122,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 456,
-        "endMin": 951
+        "startMin": 434,
+        "endMin": 438
+      },
+      {
+        "startMin": 462,
+        "endMin": 986
       }
     ],
     "confidence": "low"
@@ -1125,8 +1137,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 468,
-        "endMin": 1037
+        "startMin": 469,
+        "endMin": 1032
       }
     ],
     "confidence": "low"
@@ -1137,7 +1149,7 @@
     "intervals": [
       {
         "startMin": 452,
-        "endMin": 1036
+        "endMin": 1038
       }
     ],
     "confidence": "low"
@@ -1147,8 +1159,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 450,
-        "endMin": 909
+        "startMin": 461,
+        "endMin": 977
       }
     ],
     "confidence": "low"
@@ -1158,12 +1170,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 495,
-        "endMin": 891
-      },
-      {
-        "startMin": 901,
-        "endMin": 902
+        "startMin": 475,
+        "endMin": 935
       }
     ],
     "confidence": "low"
@@ -1173,8 +1181,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 458,
-        "endMin": 959
+        "startMin": 435,
+        "endMin": 446
+      },
+      {
+        "startMin": 462,
+        "endMin": 990
       }
     ],
     "confidence": "low"
@@ -1184,8 +1196,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 528,
-        "endMin": 994
+        "startMin": 559,
+        "endMin": 1009
       }
     ],
     "confidence": "low"
@@ -1195,8 +1207,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 441,
-        "endMin": 1007
+        "startMin": 431,
+        "endMin": 1010
       }
     ],
     "confidence": "low"
@@ -1206,8 +1218,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 529,
-        "endMin": 1043
+        "startMin": 577,
+        "endMin": 1040
       }
     ],
     "confidence": "low"
@@ -1217,8 +1229,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 487,
-        "endMin": 1043
+        "startMin": 460,
+        "endMin": 467
+      },
+      {
+        "startMin": 488,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -1228,8 +1244,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 457,
-        "endMin": 1043
+        "startMin": 446,
+        "endMin": 1040
       }
     ],
     "confidence": "low"
@@ -1239,8 +1255,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 448,
-        "endMin": 1021
+        "startMin": 453,
+        "endMin": 1003
       }
     ],
     "confidence": "low"
@@ -1250,8 +1266,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 526,
-        "endMin": 1023
+        "startMin": 580,
+        "endMin": 1030
       }
     ],
     "confidence": "low"
@@ -1261,8 +1277,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 451,
-        "endMin": 1025
+        "startMin": 479,
+        "endMin": 1022
       }
     ],
     "confidence": "low"
@@ -1272,8 +1288,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 444,
-        "endMin": 1017
+        "startMin": 468,
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -1283,7 +1299,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 487,
+        "startMin": 528,
         "endMin": 1039
       }
     ],
@@ -1294,8 +1310,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 536,
-        "endMin": 1044
+        "startMin": 551,
+        "endMin": 1032
       }
     ],
     "confidence": "low"
@@ -1305,7 +1321,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 444,
+        "startMin": 438,
         "endMin": 1016
       }
     ],
@@ -1316,8 +1332,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 985
+        "startMin": 439,
+        "endMin": 973
       }
     ],
     "confidence": "low"
@@ -1327,7 +1343,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 460,
+        "startMin": 491,
         "endMin": 1031
       }
     ],
@@ -1338,8 +1354,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 430,
-        "endMin": 912
+        "startMin": 422,
+        "endMin": 881
       }
     ],
     "confidence": "low"
@@ -1349,8 +1365,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 463,
-        "endMin": 978
+        "startMin": 450,
+        "endMin": 947
       }
     ],
     "confidence": "low"
@@ -1360,8 +1376,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 514,
-        "endMin": 1042
+        "startMin": 515,
+        "endMin": 1038
       }
     ],
     "confidence": "low"
@@ -1371,8 +1387,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 441,
-        "endMin": 1008
+        "startMin": 445,
+        "endMin": 1000
       }
     ],
     "confidence": "low"
@@ -1382,8 +1398,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 470,
-        "endMin": 1035
+        "startMin": 471,
+        "endMin": 1021
       }
     ],
     "confidence": "low"
@@ -1393,8 +1409,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 432,
-        "endMin": 979
+        "startMin": 431,
+        "endMin": 983
       }
     ],
     "confidence": "low"
@@ -1404,12 +1420,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 514,
-        "endMin": 856
+        "startMin": 473,
+        "endMin": 852
       },
       {
         "startMin": 957,
-        "endMin": 989
+        "endMin": 972
       }
     ],
     "confidence": "low"
@@ -1419,8 +1435,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 487,
-        "endMin": 1040
+        "startMin": 488,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -1430,8 +1446,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 436,
-        "endMin": 995
+        "startMin": 449,
+        "endMin": 998
       }
     ],
     "confidence": "low"
@@ -1442,7 +1458,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1051
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -1453,7 +1469,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1051
+        "endMin": 1048
       }
     ],
     "confidence": "low"
@@ -1464,7 +1480,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1051
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -1474,8 +1490,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 440,
-        "endMin": 1018
+        "startMin": 442,
+        "endMin": 1027
       }
     ],
     "confidence": "low"
@@ -1485,8 +1501,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 427,
-        "endMin": 979
+        "startMin": 443,
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -1501,7 +1517,7 @@
       },
       {
         "startMin": 461,
-        "endMin": 1024
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -1512,7 +1528,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1025
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -1523,7 +1539,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1051
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -1533,7 +1549,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 469,
+        "startMin": 487,
         "endMin": 1051
       }
     ],
@@ -1544,7 +1560,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 422,
+        "startMin": 425,
         "endMin": 1051
       }
     ],
@@ -1555,7 +1571,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 426,
+        "startMin": 436,
         "endMin": 1051
       }
     ],
@@ -1566,7 +1582,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 442,
+        "startMin": 453,
         "endMin": 1051
       }
     ],
@@ -1577,7 +1593,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 459,
+        "startMin": 464,
         "endMin": 1051
       }
     ],
@@ -1588,7 +1604,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 425,
+        "startMin": 422,
         "endMin": 1051
       }
     ],
@@ -1599,7 +1615,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 427,
+        "startMin": 433,
         "endMin": 1051
       }
     ],
@@ -1610,7 +1626,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 426,
+        "startMin": 432,
         "endMin": 1051
       }
     ],
@@ -1666,7 +1682,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 983
+        "endMin": 1012
       }
     ],
     "confidence": "low"
@@ -1677,7 +1693,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 990
+        "endMin": 1017
       }
     ],
     "confidence": "low"
@@ -1688,7 +1704,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 990
+        "endMin": 1017
       }
     ],
     "confidence": "low"
@@ -1699,7 +1715,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 985
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -1710,7 +1726,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1030
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -1721,7 +1737,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1042
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -1742,8 +1758,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 422,
-        "endMin": 1051
+        "startMin": 423,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -1753,7 +1769,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 460,
+        "startMin": 452,
         "endMin": 1051
       }
     ],
@@ -1764,8 +1780,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 422,
-        "endMin": 1051
+        "startMin": 424,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -1775,8 +1791,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 1045
+        "startMin": 446,
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -1786,8 +1802,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 438,
-        "endMin": 1045
+        "startMin": 446,
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -1797,8 +1813,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 438,
-        "endMin": 1045
+        "startMin": 447,
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -1808,12 +1824,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 432,
+        "startMin": 439,
         "endMin": 458
       },
       {
         "startMin": 486,
-        "endMin": 1040
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -1824,7 +1840,7 @@
     "intervals": [
       {
         "startMin": 517,
-        "endMin": 1040
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -1835,7 +1851,7 @@
     "intervals": [
       {
         "startMin": 500,
-        "endMin": 1040
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -1845,8 +1861,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 467,
-        "endMin": 1039
+        "startMin": 456,
+        "endMin": 511
+      },
+      {
+        "startMin": 540,
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -1856,8 +1876,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 461,
-        "endMin": 1018
+        "startMin": 494,
+        "endMin": 1028
       }
     ],
     "confidence": "low"
@@ -1867,12 +1887,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 465,
-        "endMin": 999
-      },
-      {
-        "startMin": 1005,
-        "endMin": 1006
+        "startMin": 460,
+        "endMin": 1012
       }
     ],
     "confidence": "low"
@@ -1882,8 +1898,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 1039
+        "startMin": 460,
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -1893,8 +1909,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 430,
-        "endMin": 1041
+        "startMin": 425,
+        "endMin": 432
+      },
+      {
+        "startMin": 453,
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -1904,12 +1924,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 428,
-        "endMin": 1043
+        "startMin": 424,
+        "endMin": 433
       },
       {
-        "startMin": 1046,
-        "endMin": 1049
+        "startMin": 450,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -1919,12 +1939,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 430,
-        "endMin": 1041
-      },
-      {
-        "startMin": 1045,
-        "endMin": 1047
+        "startMin": 453,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -1934,8 +1950,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 1038
+        "startMin": 455,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -1945,8 +1961,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 449,
-        "endMin": 1016
+        "startMin": 448,
+        "endMin": 1031
       }
     ],
     "confidence": "low"
@@ -1956,7 +1972,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 424,
+        "startMin": 441,
         "endMin": 886
       }
     ],
@@ -1968,7 +1984,7 @@
     "intervals": [
       {
         "startMin": 425,
-        "endMin": 1051
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -1989,7 +2005,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 448,
+        "startMin": 458,
         "endMin": 903
       }
     ],
@@ -2000,12 +2016,12 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 459,
+        "startMin": 456,
         "endMin": 468
       },
       {
-        "startMin": 473,
-        "endMin": 1000
+        "startMin": 493,
+        "endMin": 961
       }
     ],
     "confidence": "low"
@@ -2015,7 +2031,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 451,
+        "startMin": 432,
         "endMin": 1050
       }
     ],
@@ -2026,8 +2042,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 1027
+        "startMin": 436,
+        "endMin": 1017
       }
     ],
     "confidence": "low"
@@ -2037,8 +2053,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 444,
-        "endMin": 1035
+        "startMin": 442,
+        "endMin": 1024
       }
     ],
     "confidence": "low"
@@ -2048,7 +2064,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 499,
+        "startMin": 495,
         "endMin": 775
       }
     ],
@@ -2059,8 +2075,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 465,
-        "endMin": 1051
+        "startMin": 481,
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -2070,8 +2086,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 452,
-        "endMin": 1051
+        "startMin": 465,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -2081,8 +2097,8 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 426,
-        "endMin": 1051
+        "startMin": 425,
+        "endMin": 1039
       }
     ],
     "confidence": "low"
@@ -2103,7 +2119,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 424,
+        "startMin": 422,
         "endMin": 1051
       }
     ],
@@ -2180,7 +2196,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 422,
+        "startMin": 427,
         "endMin": 1051
       }
     ],
@@ -2191,7 +2207,7 @@
     "date": "2026-12-18",
     "intervals": [
       {
-        "startMin": 503,
+        "startMin": 490,
         "endMin": 1051
       }
     ],
@@ -2202,8 +2218,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 976
+        "startMin": 446,
+        "endMin": 979
       }
     ],
     "confidence": "low"
@@ -2213,8 +2229,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 456,
-        "endMin": 951
+        "startMin": 435,
+        "endMin": 438
+      },
+      {
+        "startMin": 463,
+        "endMin": 987
       }
     ],
     "confidence": "low"
@@ -2224,8 +2244,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 468,
-        "endMin": 1037
+        "startMin": 469,
+        "endMin": 1033
       }
     ],
     "confidence": "low"
@@ -2235,8 +2255,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 452,
-        "endMin": 1036
+        "startMin": 453,
+        "endMin": 1038
       }
     ],
     "confidence": "low"
@@ -2246,8 +2266,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 450,
-        "endMin": 909
+        "startMin": 462,
+        "endMin": 977
       }
     ],
     "confidence": "low"
@@ -2257,12 +2277,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 496,
-        "endMin": 891
-      },
-      {
-        "startMin": 902,
-        "endMin": 903
+        "startMin": 475,
+        "endMin": 935
       }
     ],
     "confidence": "low"
@@ -2272,8 +2288,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 458,
-        "endMin": 959
+        "startMin": 436,
+        "endMin": 446
+      },
+      {
+        "startMin": 463,
+        "endMin": 991
       }
     ],
     "confidence": "low"
@@ -2283,8 +2303,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 529,
-        "endMin": 994
+        "startMin": 559,
+        "endMin": 1009
       }
     ],
     "confidence": "low"
@@ -2294,8 +2314,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 441,
-        "endMin": 1008
+        "startMin": 431,
+        "endMin": 1010
       }
     ],
     "confidence": "low"
@@ -2305,8 +2325,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 529,
-        "endMin": 1044
+        "startMin": 577,
+        "endMin": 1040
       }
     ],
     "confidence": "low"
@@ -2316,8 +2336,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 488,
-        "endMin": 1044
+        "startMin": 460,
+        "endMin": 467
+      },
+      {
+        "startMin": 489,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -2327,8 +2351,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 457,
-        "endMin": 1044
+        "startMin": 446,
+        "endMin": 1040
       }
     ],
     "confidence": "low"
@@ -2338,8 +2362,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 449,
-        "endMin": 1021
+        "startMin": 454,
+        "endMin": 1004
       }
     ],
     "confidence": "low"
@@ -2349,8 +2373,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 526,
-        "endMin": 1023
+        "startMin": 581,
+        "endMin": 1030
       }
     ],
     "confidence": "low"
@@ -2360,8 +2384,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 452,
-        "endMin": 1026
+        "startMin": 479,
+        "endMin": 1023
       }
     ],
     "confidence": "low"
@@ -2371,8 +2395,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 445,
-        "endMin": 1017
+        "startMin": 469,
+        "endMin": 1014
       }
     ],
     "confidence": "low"
@@ -2382,8 +2406,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 488,
-        "endMin": 1040
+        "startMin": 528,
+        "endMin": 1039
       }
     ],
     "confidence": "low"
@@ -2393,8 +2417,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 537,
-        "endMin": 1044
+        "startMin": 552,
+        "endMin": 1032
       }
     ],
     "confidence": "low"
@@ -2404,8 +2428,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 444,
-        "endMin": 1016
+        "startMin": 438,
+        "endMin": 1017
       }
     ],
     "confidence": "low"
@@ -2415,8 +2439,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 986
+        "startMin": 439,
+        "endMin": 973
       }
     ],
     "confidence": "low"
@@ -2426,8 +2450,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 461,
-        "endMin": 1032
+        "startMin": 491,
+        "endMin": 1031
       }
     ],
     "confidence": "low"
@@ -2437,8 +2461,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 430,
-        "endMin": 913
+        "startMin": 422,
+        "endMin": 881
       }
     ],
     "confidence": "low"
@@ -2448,8 +2472,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 463,
-        "endMin": 978
+        "startMin": 451,
+        "endMin": 948
       }
     ],
     "confidence": "low"
@@ -2459,8 +2483,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 514,
-        "endMin": 1043
+        "startMin": 515,
+        "endMin": 1038
       }
     ],
     "confidence": "low"
@@ -2470,8 +2494,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 441,
-        "endMin": 1008
+        "startMin": 446,
+        "endMin": 1000
       }
     ],
     "confidence": "low"
@@ -2481,8 +2505,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 470,
-        "endMin": 1035
+        "startMin": 471,
+        "endMin": 1022
       }
     ],
     "confidence": "low"
@@ -2492,8 +2516,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 433,
-        "endMin": 979
+        "startMin": 431,
+        "endMin": 984
       }
     ],
     "confidence": "low"
@@ -2503,12 +2527,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 515,
-        "endMin": 856
+        "startMin": 474,
+        "endMin": 852
       },
       {
         "startMin": 957,
-        "endMin": 989
+        "endMin": 973
       }
     ],
     "confidence": "low"
@@ -2518,8 +2542,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 487,
-        "endMin": 1040
+        "startMin": 489,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -2529,8 +2553,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 996
+        "startMin": 450,
+        "endMin": 999
       }
     ],
     "confidence": "low"
@@ -2541,7 +2565,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1052
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -2552,7 +2576,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1052
+        "endMin": 1049
       }
     ],
     "confidence": "low"
@@ -2563,7 +2587,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1052
+        "endMin": 1048
       }
     ],
     "confidence": "low"
@@ -2573,8 +2597,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 441,
-        "endMin": 1018
+        "startMin": 443,
+        "endMin": 1028
       }
     ],
     "confidence": "low"
@@ -2584,8 +2608,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 427,
-        "endMin": 979
+        "startMin": 444,
+        "endMin": 1014
       }
     ],
     "confidence": "low"
@@ -2600,7 +2624,7 @@
       },
       {
         "startMin": 461,
-        "endMin": 1024
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -2611,7 +2635,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1025
+        "endMin": 1037
       }
     ],
     "confidence": "low"
@@ -2622,7 +2646,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1052
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -2632,7 +2656,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 469,
+        "startMin": 488,
         "endMin": 1052
       }
     ],
@@ -2643,7 +2667,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 423,
+        "startMin": 425,
         "endMin": 1052
       }
     ],
@@ -2654,7 +2678,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 427,
+        "startMin": 436,
         "endMin": 1052
       }
     ],
@@ -2665,7 +2689,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 443,
+        "startMin": 453,
         "endMin": 1052
       }
     ],
@@ -2676,7 +2700,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 459,
+        "startMin": 464,
         "endMin": 1052
       }
     ],
@@ -2687,7 +2711,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 426,
+        "startMin": 422,
         "endMin": 1052
       }
     ],
@@ -2698,7 +2722,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 428,
+        "startMin": 433,
         "endMin": 1052
       }
     ],
@@ -2709,7 +2733,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 427,
+        "startMin": 432,
         "endMin": 1052
       }
     ],
@@ -2720,7 +2744,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 423,
+        "startMin": 422,
         "endMin": 1052
       }
     ],
@@ -2765,7 +2789,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 984
+        "endMin": 1012
       }
     ],
     "confidence": "low"
@@ -2776,7 +2800,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 990
+        "endMin": 1017
       }
     ],
     "confidence": "low"
@@ -2787,7 +2811,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 991
+        "endMin": 1018
       }
     ],
     "confidence": "low"
@@ -2798,7 +2822,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 985
+        "endMin": 1014
       }
     ],
     "confidence": "low"
@@ -2809,7 +2833,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1031
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -2820,7 +2844,7 @@
     "intervals": [
       {
         "startMin": 422,
-        "endMin": 1043
+        "endMin": 1052
       }
     ],
     "confidence": "low"
@@ -2841,8 +2865,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 422,
-        "endMin": 1052
+        "startMin": 423,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -2852,7 +2876,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 460,
+        "startMin": 452,
         "endMin": 1052
       }
     ],
@@ -2863,8 +2887,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 422,
-        "endMin": 1052
+        "startMin": 424,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -2874,8 +2898,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 1045
+        "startMin": 446,
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -2885,8 +2909,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 438,
-        "endMin": 1045
+        "startMin": 446,
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -2896,8 +2920,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 438,
-        "endMin": 1045
+        "startMin": 447,
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -2907,12 +2931,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 433,
+        "startMin": 440,
         "endMin": 458
       },
       {
         "startMin": 487,
-        "endMin": 1041
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -2923,7 +2947,7 @@
     "intervals": [
       {
         "startMin": 517,
-        "endMin": 1041
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -2934,7 +2958,7 @@
     "intervals": [
       {
         "startMin": 500,
-        "endMin": 1040
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -2944,8 +2968,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 468,
-        "endMin": 1039
+        "startMin": 457,
+        "endMin": 512
+      },
+      {
+        "startMin": 541,
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -2955,8 +2983,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 461,
-        "endMin": 1019
+        "startMin": 495,
+        "endMin": 1029
       }
     ],
     "confidence": "low"
@@ -2966,12 +2994,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 466,
-        "endMin": 999
-      },
-      {
-        "startMin": 1006,
-        "endMin": 1007
+        "startMin": 460,
+        "endMin": 1012
       }
     ],
     "confidence": "low"
@@ -2981,8 +3005,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 435,
-        "endMin": 1040
+        "startMin": 460,
+        "endMin": 1037
       }
     ],
     "confidence": "low"
@@ -2992,8 +3016,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 430,
-        "endMin": 1042
+        "startMin": 425,
+        "endMin": 432
+      },
+      {
+        "startMin": 453,
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -3003,12 +3031,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 429,
-        "endMin": 1043
+        "startMin": 424,
+        "endMin": 434
       },
       {
-        "startMin": 1047,
-        "endMin": 1050
+        "startMin": 451,
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -3018,12 +3046,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 431,
-        "endMin": 1042
-      },
-      {
-        "startMin": 1046,
-        "endMin": 1048
+        "startMin": 453,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -3033,8 +3057,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 435,
-        "endMin": 1038
+        "startMin": 455,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -3044,8 +3068,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 450,
-        "endMin": 1016
+        "startMin": 448,
+        "endMin": 1032
       }
     ],
     "confidence": "low"
@@ -3055,7 +3079,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 424,
+        "startMin": 441,
         "endMin": 887
       }
     ],
@@ -3067,7 +3091,7 @@
     "intervals": [
       {
         "startMin": 425,
-        "endMin": 1052
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -3088,7 +3112,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 449,
+        "startMin": 459,
         "endMin": 904
       }
     ],
@@ -3099,12 +3123,12 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 460,
+        "startMin": 457,
         "endMin": 469
       },
       {
-        "startMin": 473,
-        "endMin": 1000
+        "startMin": 494,
+        "endMin": 962
       }
     ],
     "confidence": "low"
@@ -3114,7 +3138,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 452,
+        "startMin": 432,
         "endMin": 1051
       }
     ],
@@ -3125,8 +3149,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 438,
-        "endMin": 1027
+        "startMin": 437,
+        "endMin": 1017
       }
     ],
     "confidence": "low"
@@ -3136,8 +3160,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 444,
-        "endMin": 1035
+        "startMin": 442,
+        "endMin": 1025
       }
     ],
     "confidence": "low"
@@ -3147,7 +3171,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 499,
+        "startMin": 496,
         "endMin": 775
       }
     ],
@@ -3158,8 +3182,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 465,
-        "endMin": 1052
+        "startMin": 481,
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -3169,8 +3193,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 453,
-        "endMin": 1052
+        "startMin": 466,
+        "endMin": 1045
       }
     ],
     "confidence": "low"
@@ -3180,8 +3204,8 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 427,
-        "endMin": 1052
+        "startMin": 426,
+        "endMin": 1039
       }
     ],
     "confidence": "low"
@@ -3202,7 +3226,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 424,
+        "startMin": 423,
         "endMin": 1052
       }
     ],
@@ -3279,7 +3303,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 422,
+        "startMin": 427,
         "endMin": 1052
       }
     ],
@@ -3290,7 +3314,7 @@
     "date": "2026-12-19",
     "intervals": [
       {
-        "startMin": 504,
+        "startMin": 491,
         "endMin": 1052
       }
     ],
@@ -3301,8 +3325,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 434,
-        "endMin": 976
+        "startMin": 446,
+        "endMin": 980
       }
     ],
     "confidence": "low"
@@ -3312,8 +3336,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 457,
-        "endMin": 952
+        "startMin": 435,
+        "endMin": 438
+      },
+      {
+        "startMin": 463,
+        "endMin": 987
       }
     ],
     "confidence": "low"
@@ -3323,8 +3351,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 469,
-        "endMin": 1038
+        "startMin": 470,
+        "endMin": 1033
       }
     ],
     "confidence": "low"
@@ -3335,7 +3363,7 @@
     "intervals": [
       {
         "startMin": 453,
-        "endMin": 1037
+        "endMin": 1038
       }
     ],
     "confidence": "low"
@@ -3345,8 +3373,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 451,
-        "endMin": 910
+        "startMin": 462,
+        "endMin": 978
       }
     ],
     "confidence": "low"
@@ -3356,8 +3384,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 497,
-        "endMin": 892
+        "startMin": 476,
+        "endMin": 936
       }
     ],
     "confidence": "low"
@@ -3367,8 +3395,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 459,
-        "endMin": 960
+        "startMin": 436,
+        "endMin": 446
+      },
+      {
+        "startMin": 463,
+        "endMin": 991
       }
     ],
     "confidence": "low"
@@ -3378,8 +3410,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 529,
-        "endMin": 995
+        "startMin": 560,
+        "endMin": 1009
       }
     ],
     "confidence": "low"
@@ -3389,8 +3421,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 442,
-        "endMin": 1008
+        "startMin": 432,
+        "endMin": 1011
       }
     ],
     "confidence": "low"
@@ -3400,8 +3432,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 530,
-        "endMin": 1044
+        "startMin": 578,
+        "endMin": 1041
       }
     ],
     "confidence": "low"
@@ -3411,8 +3443,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 488,
-        "endMin": 1044
+        "startMin": 461,
+        "endMin": 468
+      },
+      {
+        "startMin": 490,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -3422,8 +3458,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 458,
-        "endMin": 1044
+        "startMin": 446,
+        "endMin": 1041
       }
     ],
     "confidence": "low"
@@ -3433,8 +3469,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 449,
-        "endMin": 1022
+        "startMin": 454,
+        "endMin": 1004
       }
     ],
     "confidence": "low"
@@ -3444,8 +3480,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 527,
-        "endMin": 1023
+        "startMin": 581,
+        "endMin": 1031
       }
     ],
     "confidence": "low"
@@ -3455,8 +3491,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 452,
-        "endMin": 1026
+        "startMin": 480,
+        "endMin": 1023
       }
     ],
     "confidence": "low"
@@ -3466,8 +3502,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 445,
-        "endMin": 1018
+        "startMin": 469,
+        "endMin": 1014
       }
     ],
     "confidence": "low"
@@ -3477,7 +3513,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 488,
+        "startMin": 529,
         "endMin": 1040
       }
     ],
@@ -3488,8 +3524,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 538,
-        "endMin": 1045
+        "startMin": 552,
+        "endMin": 1033
       }
     ],
     "confidence": "low"
@@ -3499,7 +3535,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 445,
+        "startMin": 438,
         "endMin": 1017
       }
     ],
@@ -3510,8 +3546,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 435,
-        "endMin": 986
+        "startMin": 440,
+        "endMin": 974
       }
     ],
     "confidence": "low"
@@ -3521,7 +3557,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 461,
+        "startMin": 492,
         "endMin": 1032
       }
     ],
@@ -3532,8 +3568,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 431,
-        "endMin": 913
+        "startMin": 423,
+        "endMin": 882
       }
     ],
     "confidence": "low"
@@ -3543,8 +3579,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 464,
-        "endMin": 979
+        "startMin": 451,
+        "endMin": 948
       }
     ],
     "confidence": "low"
@@ -3554,8 +3590,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 515,
-        "endMin": 1043
+        "startMin": 516,
+        "endMin": 1039
       }
     ],
     "confidence": "low"
@@ -3565,8 +3601,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 442,
-        "endMin": 1009
+        "startMin": 446,
+        "endMin": 1001
       }
     ],
     "confidence": "low"
@@ -3576,8 +3612,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 471,
-        "endMin": 1036
+        "startMin": 472,
+        "endMin": 1022
       }
     ],
     "confidence": "low"
@@ -3587,8 +3623,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 433,
-        "endMin": 979
+        "startMin": 432,
+        "endMin": 984
       }
     ],
     "confidence": "low"
@@ -3598,12 +3634,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 516,
-        "endMin": 856
+        "startMin": 474,
+        "endMin": 853
       },
       {
         "startMin": 958,
-        "endMin": 990
+        "endMin": 973
       }
     ],
     "confidence": "low"
@@ -3613,8 +3649,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 488,
-        "endMin": 1041
+        "startMin": 489,
+        "endMin": 1034
       }
     ],
     "confidence": "low"
@@ -3624,8 +3660,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 437,
-        "endMin": 996
+        "startMin": 451,
+        "endMin": 999
       }
     ],
     "confidence": "low"
@@ -3647,7 +3683,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 1052
+        "endMin": 1050
       }
     ],
     "confidence": "low"
@@ -3658,7 +3694,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 1052
+        "endMin": 1048
       }
     ],
     "confidence": "low"
@@ -3668,8 +3704,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 441,
-        "endMin": 1019
+        "startMin": 443,
+        "endMin": 1028
       }
     ],
     "confidence": "low"
@@ -3679,8 +3715,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 428,
-        "endMin": 980
+        "startMin": 444,
+        "endMin": 1014
       }
     ],
     "confidence": "low"
@@ -3695,7 +3731,7 @@
       },
       {
         "startMin": 462,
-        "endMin": 1024
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -3706,7 +3742,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 1025
+        "endMin": 1037
       }
     ],
     "confidence": "low"
@@ -3717,7 +3753,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 1052
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -3727,7 +3763,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 470,
+        "startMin": 488,
         "endMin": 1052
       }
     ],
@@ -3738,7 +3774,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 423,
+        "startMin": 426,
         "endMin": 1052
       }
     ],
@@ -3749,7 +3785,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 427,
+        "startMin": 437,
         "endMin": 1052
       }
     ],
@@ -3760,7 +3796,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 443,
+        "startMin": 454,
         "endMin": 1052
       }
     ],
@@ -3771,7 +3807,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 460,
+        "startMin": 465,
         "endMin": 1052
       }
     ],
@@ -3782,7 +3818,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 426,
+        "startMin": 423,
         "endMin": 1052
       }
     ],
@@ -3793,7 +3829,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 428,
+        "startMin": 433,
         "endMin": 1052
       }
     ],
@@ -3804,7 +3840,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 427,
+        "startMin": 433,
         "endMin": 1052
       }
     ],
@@ -3860,7 +3896,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 984
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -3871,7 +3907,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 991
+        "endMin": 1018
       }
     ],
     "confidence": "low"
@@ -3882,7 +3918,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 991
+        "endMin": 1018
       }
     ],
     "confidence": "low"
@@ -3893,7 +3929,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 986
+        "endMin": 1014
       }
     ],
     "confidence": "low"
@@ -3904,7 +3940,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 1031
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -3915,7 +3951,7 @@
     "intervals": [
       {
         "startMin": 423,
-        "endMin": 1043
+        "endMin": 1052
       }
     ],
     "confidence": "low"
@@ -3936,8 +3972,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 423,
-        "endMin": 1052
+        "startMin": 424,
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -3947,7 +3983,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 461,
+        "startMin": 453,
         "endMin": 1052
       }
     ],
@@ -3958,8 +3994,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 423,
-        "endMin": 1052
+        "startMin": 425,
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -3969,8 +4005,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 438,
-        "endMin": 1046
+        "startMin": 447,
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -3980,8 +4016,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 439,
-        "endMin": 1046
+        "startMin": 447,
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -3991,8 +4027,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 439,
-        "endMin": 1046
+        "startMin": 448,
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -4002,12 +4038,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 434,
+        "startMin": 440,
         "endMin": 459
       },
       {
         "startMin": 487,
-        "endMin": 1041
+        "endMin": 1048
       }
     ],
     "confidence": "low"
@@ -4018,7 +4054,7 @@
     "intervals": [
       {
         "startMin": 518,
-        "endMin": 1041
+        "endMin": 1048
       }
     ],
     "confidence": "low"
@@ -4029,7 +4065,7 @@
     "intervals": [
       {
         "startMin": 501,
-        "endMin": 1041
+        "endMin": 1047
       }
     ],
     "confidence": "low"
@@ -4039,8 +4075,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 469,
-        "endMin": 1040
+        "startMin": 457,
+        "endMin": 512
+      },
+      {
+        "startMin": 542,
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -4050,8 +4090,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 462,
-        "endMin": 1019
+        "startMin": 495,
+        "endMin": 1029
       }
     ],
     "confidence": "low"
@@ -4061,8 +4101,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 467,
-        "endMin": 1000
+        "startMin": 461,
+        "endMin": 1013
       }
     ],
     "confidence": "low"
@@ -4072,8 +4112,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 435,
-        "endMin": 1040
+        "startMin": 461,
+        "endMin": 1037
       }
     ],
     "confidence": "low"
@@ -4083,8 +4123,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 431,
-        "endMin": 1042
+        "startMin": 426,
+        "endMin": 432
+      },
+      {
+        "startMin": 454,
+        "endMin": 1037
       }
     ],
     "confidence": "low"
@@ -4094,12 +4138,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 429,
-        "endMin": 1044
+        "startMin": 425,
+        "endMin": 434
       },
       {
-        "startMin": 1047,
-        "endMin": 1050
+        "startMin": 451,
+        "endMin": 1036
       }
     ],
     "confidence": "low"
@@ -4109,12 +4153,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 432,
-        "endMin": 1042
-      },
-      {
-        "startMin": 1047,
-        "endMin": 1049
+        "startMin": 454,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -4124,8 +4164,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 435,
-        "endMin": 1038
+        "startMin": 456,
+        "endMin": 1035
       }
     ],
     "confidence": "low"
@@ -4135,8 +4175,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 450,
-        "endMin": 1017
+        "startMin": 449,
+        "endMin": 1032
       }
     ],
     "confidence": "low"
@@ -4146,7 +4186,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 425,
+        "startMin": 442,
         "endMin": 887
       }
     ],
@@ -4158,7 +4198,7 @@
     "intervals": [
       {
         "startMin": 426,
-        "endMin": 1052
+        "endMin": 1051
       }
     ],
     "confidence": "low"
@@ -4179,7 +4219,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 449,
+        "startMin": 459,
         "endMin": 904
       }
     ],
@@ -4190,12 +4230,12 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 460,
+        "startMin": 457,
         "endMin": 469
       },
       {
-        "startMin": 474,
-        "endMin": 1001
+        "startMin": 494,
+        "endMin": 962
       }
     ],
     "confidence": "low"
@@ -4205,7 +4245,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 453,
+        "startMin": 433,
         "endMin": 1051
       }
     ],
@@ -4216,8 +4256,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 439,
-        "endMin": 1028
+        "startMin": 437,
+        "endMin": 1018
       }
     ],
     "confidence": "low"
@@ -4227,8 +4267,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 445,
-        "endMin": 1036
+        "startMin": 443,
+        "endMin": 1025
       }
     ],
     "confidence": "low"
@@ -4238,7 +4278,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 500,
+        "startMin": 496,
         "endMin": 776
       }
     ],
@@ -4249,8 +4289,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 466,
-        "endMin": 1052
+        "startMin": 482,
+        "endMin": 1048
       }
     ],
     "confidence": "low"
@@ -4260,8 +4300,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 453,
-        "endMin": 1052
+        "startMin": 466,
+        "endMin": 1046
       }
     ],
     "confidence": "low"
@@ -4271,8 +4311,8 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 427,
-        "endMin": 1052
+        "startMin": 426,
+        "endMin": 1040
       }
     ],
     "confidence": "low"
@@ -4293,7 +4333,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 425,
+        "startMin": 423,
         "endMin": 1052
       }
     ],
@@ -4370,7 +4410,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 423,
+        "startMin": 428,
         "endMin": 1052
       }
     ],
@@ -4381,7 +4421,7 @@
     "date": "2026-12-20",
     "intervals": [
       {
-        "startMin": 504,
+        "startMin": 492,
         "endMin": 1052
       }
     ],

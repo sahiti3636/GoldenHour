@@ -33,9 +33,9 @@
       },
       "properties": {
         "buildingId": "way/1071442330",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -226,9 +226,9 @@
       },
       "properties": {
         "buildingId": "way/1099659550",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -263,9 +263,9 @@
       },
       "properties": {
         "buildingId": "way/1099659551",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -300,9 +300,9 @@
       },
       "properties": {
         "buildingId": "way/1099659552",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -337,9 +337,9 @@
       },
       "properties": {
         "buildingId": "way/1099659553",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -374,9 +374,9 @@
       },
       "properties": {
         "buildingId": "way/1099659554",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -411,9 +411,9 @@
       },
       "properties": {
         "buildingId": "way/1099659555",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -448,9 +448,9 @@
       },
       "properties": {
         "buildingId": "way/1099659557",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -485,9 +485,9 @@
       },
       "properties": {
         "buildingId": "way/1099659558",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -522,9 +522,9 @@
       },
       "properties": {
         "buildingId": "way/1099659559",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 14.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -559,9 +559,9 @@
       },
       "properties": {
         "buildingId": "way/1099659560",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -596,9 +596,9 @@
       },
       "properties": {
         "buildingId": "way/1099659568",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -633,9 +633,9 @@
       },
       "properties": {
         "buildingId": "way/1099659571",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -670,9 +670,9 @@
       },
       "properties": {
         "buildingId": "way/1099659572",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -707,9 +707,9 @@
       },
       "properties": {
         "buildingId": "way/1099659573",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -744,9 +744,9 @@
       },
       "properties": {
         "buildingId": "way/1099659574",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -781,9 +781,9 @@
       },
       "properties": {
         "buildingId": "way/1099659575",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -818,9 +818,9 @@
       },
       "properties": {
         "buildingId": "way/1099659576",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -855,9 +855,9 @@
       },
       "properties": {
         "buildingId": "way/1099659578",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -892,9 +892,9 @@
       },
       "properties": {
         "buildingId": "way/1099659580",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 14,
+        "heightSource": "satellite"
       }
     },
     {
@@ -929,9 +929,9 @@
       },
       "properties": {
         "buildingId": "way/1099659586",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -982,9 +982,9 @@
       },
       "properties": {
         "buildingId": "way/1099659588",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 16,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1019,9 +1019,9 @@
       },
       "properties": {
         "buildingId": "way/1099659592",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1056,9 +1056,9 @@
       },
       "properties": {
         "buildingId": "way/1099659596",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 3.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1093,9 +1093,9 @@
       },
       "properties": {
         "buildingId": "way/1099659598",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1130,9 +1130,9 @@
       },
       "properties": {
         "buildingId": "way/1099659599",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 16,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1167,9 +1167,9 @@
       },
       "properties": {
         "buildingId": "way/1099659600",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1204,9 +1204,9 @@
       },
       "properties": {
         "buildingId": "way/1099659601",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1241,9 +1241,9 @@
       },
       "properties": {
         "buildingId": "way/1099659602",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1278,9 +1278,9 @@
       },
       "properties": {
         "buildingId": "way/1099659603",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1315,9 +1315,9 @@
       },
       "properties": {
         "buildingId": "way/1099659604",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1352,9 +1352,9 @@
       },
       "properties": {
         "buildingId": "way/1099659605",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1389,9 +1389,9 @@
       },
       "properties": {
         "buildingId": "way/1099659606",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1426,9 +1426,9 @@
       },
       "properties": {
         "buildingId": "way/1099665409",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1463,9 +1463,9 @@
       },
       "properties": {
         "buildingId": "way/1191387832",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1500,9 +1500,9 @@
       },
       "properties": {
         "buildingId": "way/1191387844",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1537,9 +1537,9 @@
       },
       "properties": {
         "buildingId": "way/1191387845",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1574,9 +1574,9 @@
       },
       "properties": {
         "buildingId": "way/1191387846",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1611,9 +1611,9 @@
       },
       "properties": {
         "buildingId": "way/1191387847",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1648,9 +1648,9 @@
       },
       "properties": {
         "buildingId": "way/1191387869",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1685,9 +1685,9 @@
       },
       "properties": {
         "buildingId": "way/1215337342",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1722,9 +1722,9 @@
       },
       "properties": {
         "buildingId": "way/1236275303",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1759,9 +1759,9 @@
       },
       "properties": {
         "buildingId": "way/1236275304",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1796,9 +1796,9 @@
       },
       "properties": {
         "buildingId": "way/1236275305",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1833,9 +1833,9 @@
       },
       "properties": {
         "buildingId": "way/1237164128",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1870,9 +1870,9 @@
       },
       "properties": {
         "buildingId": "way/1237164129",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1907,9 +1907,9 @@
       },
       "properties": {
         "buildingId": "way/1237164130",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1944,9 +1944,9 @@
       },
       "properties": {
         "buildingId": "way/1237164131",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 23.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -1981,9 +1981,9 @@
       },
       "properties": {
         "buildingId": "way/1237164132",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 21,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2018,9 +2018,9 @@
       },
       "properties": {
         "buildingId": "way/1237164133",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2055,9 +2055,9 @@
       },
       "properties": {
         "buildingId": "way/1237188716",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2092,9 +2092,9 @@
       },
       "properties": {
         "buildingId": "way/1237188718",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2171,9 +2171,9 @@
       },
       "properties": {
         "buildingId": "way/1254974904",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2208,9 +2208,9 @@
       },
       "properties": {
         "buildingId": "way/1254974905",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2245,9 +2245,9 @@
       },
       "properties": {
         "buildingId": "way/1254974906",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2282,9 +2282,9 @@
       },
       "properties": {
         "buildingId": "way/1254974907",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2364,9 +2364,9 @@
       },
       "properties": {
         "buildingId": "way/1272669585",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2513,9 +2513,9 @@
       },
       "properties": {
         "buildingId": "way/1561680619",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2550,9 +2550,9 @@
       },
       "properties": {
         "buildingId": "way/1561680624",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2587,9 +2587,9 @@
       },
       "properties": {
         "buildingId": "way/1561680625",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2624,9 +2624,9 @@
       },
       "properties": {
         "buildingId": "way/1561680626",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2661,9 +2661,9 @@
       },
       "properties": {
         "buildingId": "way/1561680627",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2698,9 +2698,9 @@
       },
       "properties": {
         "buildingId": "way/1561680628",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2735,9 +2735,9 @@
       },
       "properties": {
         "buildingId": "way/1561680629",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2772,9 +2772,9 @@
       },
       "properties": {
         "buildingId": "way/1561680630",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2809,9 +2809,9 @@
       },
       "properties": {
         "buildingId": "way/1561680637",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 18.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2846,9 +2846,9 @@
       },
       "properties": {
         "buildingId": "way/1561680648",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 15.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2883,9 +2883,9 @@
       },
       "properties": {
         "buildingId": "way/1561680649",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 15.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2920,9 +2920,9 @@
       },
       "properties": {
         "buildingId": "way/1561680650",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2957,9 +2957,9 @@
       },
       "properties": {
         "buildingId": "way/1561680691",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -2994,9 +2994,9 @@
       },
       "properties": {
         "buildingId": "way/1561680692",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3031,9 +3031,9 @@
       },
       "properties": {
         "buildingId": "way/1561680693",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3068,9 +3068,9 @@
       },
       "properties": {
         "buildingId": "way/1561680694",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3105,9 +3105,9 @@
       },
       "properties": {
         "buildingId": "way/1561680695",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3142,9 +3142,9 @@
       },
       "properties": {
         "buildingId": "way/1561680696",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3179,9 +3179,9 @@
       },
       "properties": {
         "buildingId": "way/1561680697",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3216,9 +3216,9 @@
       },
       "properties": {
         "buildingId": "way/1561680721",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3253,9 +3253,9 @@
       },
       "properties": {
         "buildingId": "way/1561680722",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3290,9 +3290,9 @@
       },
       "properties": {
         "buildingId": "way/1561885468",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3327,9 +3327,9 @@
       },
       "properties": {
         "buildingId": "way/1561885469",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3364,9 +3364,9 @@
       },
       "properties": {
         "buildingId": "way/1561885470",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3401,9 +3401,9 @@
       },
       "properties": {
         "buildingId": "way/1561885471",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3438,9 +3438,9 @@
       },
       "properties": {
         "buildingId": "way/1561885472",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3475,9 +3475,9 @@
       },
       "properties": {
         "buildingId": "way/1561885473",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3512,9 +3512,9 @@
       },
       "properties": {
         "buildingId": "way/1561885474",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3549,9 +3549,9 @@
       },
       "properties": {
         "buildingId": "way/1561885475",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3586,9 +3586,9 @@
       },
       "properties": {
         "buildingId": "way/1561885476",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3623,9 +3623,9 @@
       },
       "properties": {
         "buildingId": "way/1561885477",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3660,9 +3660,9 @@
       },
       "properties": {
         "buildingId": "way/1561885478",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3697,9 +3697,9 @@
       },
       "properties": {
         "buildingId": "way/1561885479",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3734,9 +3734,9 @@
       },
       "properties": {
         "buildingId": "way/1561885482",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3771,9 +3771,9 @@
       },
       "properties": {
         "buildingId": "way/1561885483",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3808,9 +3808,9 @@
       },
       "properties": {
         "buildingId": "way/1561885484",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3845,9 +3845,9 @@
       },
       "properties": {
         "buildingId": "way/1561885485",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3882,9 +3882,9 @@
       },
       "properties": {
         "buildingId": "way/1561885525",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3919,9 +3919,9 @@
       },
       "properties": {
         "buildingId": "way/1561885526",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -3956,9 +3956,9 @@
       },
       "properties": {
         "buildingId": "way/1561885527",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4075,9 +4075,9 @@
       },
       "properties": {
         "buildingId": "way/1561885585",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4112,9 +4112,9 @@
       },
       "properties": {
         "buildingId": "way/1561885586",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4149,9 +4149,9 @@
       },
       "properties": {
         "buildingId": "way/1561885587",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4186,9 +4186,9 @@
       },
       "properties": {
         "buildingId": "way/1561885588",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4223,9 +4223,9 @@
       },
       "properties": {
         "buildingId": "way/1561885589",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4260,9 +4260,9 @@
       },
       "properties": {
         "buildingId": "way/1561885590",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4297,9 +4297,9 @@
       },
       "properties": {
         "buildingId": "way/1561885591",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4334,9 +4334,9 @@
       },
       "properties": {
         "buildingId": "way/1561885592",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4371,9 +4371,9 @@
       },
       "properties": {
         "buildingId": "way/1561885593",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4408,9 +4408,9 @@
       },
       "properties": {
         "buildingId": "way/1561885594",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4445,9 +4445,9 @@
       },
       "properties": {
         "buildingId": "way/1561885595",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4482,9 +4482,9 @@
       },
       "properties": {
         "buildingId": "way/1561885596",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4519,9 +4519,9 @@
       },
       "properties": {
         "buildingId": "way/1561885597",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4556,9 +4556,9 @@
       },
       "properties": {
         "buildingId": "way/1561885598",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4593,9 +4593,9 @@
       },
       "properties": {
         "buildingId": "way/1561885599",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4630,9 +4630,9 @@
       },
       "properties": {
         "buildingId": "way/1561885600",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4667,9 +4667,9 @@
       },
       "properties": {
         "buildingId": "way/1561885601",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4704,9 +4704,9 @@
       },
       "properties": {
         "buildingId": "way/1561885602",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4741,9 +4741,9 @@
       },
       "properties": {
         "buildingId": "way/1561885603",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4778,9 +4778,9 @@
       },
       "properties": {
         "buildingId": "way/1561885604",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4815,9 +4815,9 @@
       },
       "properties": {
         "buildingId": "way/1561885605",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 14,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4852,9 +4852,9 @@
       },
       "properties": {
         "buildingId": "way/1561885606",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4889,9 +4889,9 @@
       },
       "properties": {
         "buildingId": "way/1561885607",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4926,9 +4926,9 @@
       },
       "properties": {
         "buildingId": "way/1561885608",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -4963,9 +4963,9 @@
       },
       "properties": {
         "buildingId": "way/1561885611",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5000,9 +5000,9 @@
       },
       "properties": {
         "buildingId": "way/1561885612",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5037,9 +5037,9 @@
       },
       "properties": {
         "buildingId": "way/1561885613",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5074,9 +5074,9 @@
       },
       "properties": {
         "buildingId": "way/1561885614",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5111,9 +5111,9 @@
       },
       "properties": {
         "buildingId": "way/1561885615",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5148,9 +5148,9 @@
       },
       "properties": {
         "buildingId": "way/1561885616",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 15,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5185,9 +5185,9 @@
       },
       "properties": {
         "buildingId": "way/1561885624",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5222,9 +5222,9 @@
       },
       "properties": {
         "buildingId": "way/1562038442",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5259,9 +5259,9 @@
       },
       "properties": {
         "buildingId": "way/1562038444",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5296,9 +5296,9 @@
       },
       "properties": {
         "buildingId": "way/1562038445",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5333,9 +5333,9 @@
       },
       "properties": {
         "buildingId": "way/1562038446",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5370,9 +5370,9 @@
       },
       "properties": {
         "buildingId": "way/1562038455",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5407,9 +5407,9 @@
       },
       "properties": {
         "buildingId": "way/1562038456",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5444,9 +5444,9 @@
       },
       "properties": {
         "buildingId": "way/1562038470",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5481,9 +5481,9 @@
       },
       "properties": {
         "buildingId": "way/1562038471",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5518,9 +5518,9 @@
       },
       "properties": {
         "buildingId": "way/1562038472",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5555,9 +5555,9 @@
       },
       "properties": {
         "buildingId": "way/1562038473",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5592,9 +5592,9 @@
       },
       "properties": {
         "buildingId": "way/1562038474",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5629,9 +5629,9 @@
       },
       "properties": {
         "buildingId": "way/1562038475",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5666,9 +5666,9 @@
       },
       "properties": {
         "buildingId": "way/1562038476",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5703,9 +5703,9 @@
       },
       "properties": {
         "buildingId": "way/1562038477",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5740,9 +5740,9 @@
       },
       "properties": {
         "buildingId": "way/1562038478",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5777,9 +5777,9 @@
       },
       "properties": {
         "buildingId": "way/1562038479",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5814,9 +5814,9 @@
       },
       "properties": {
         "buildingId": "way/1562038480",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5851,9 +5851,9 @@
       },
       "properties": {
         "buildingId": "way/1562038481",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5888,9 +5888,9 @@
       },
       "properties": {
         "buildingId": "way/1562038482",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5925,9 +5925,9 @@
       },
       "properties": {
         "buildingId": "way/1562038483",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5962,9 +5962,9 @@
       },
       "properties": {
         "buildingId": "way/1562038487",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -5999,9 +5999,9 @@
       },
       "properties": {
         "buildingId": "way/1562038488",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6036,9 +6036,9 @@
       },
       "properties": {
         "buildingId": "way/1562038489",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6073,9 +6073,9 @@
       },
       "properties": {
         "buildingId": "way/1562038490",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 17,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6110,9 +6110,9 @@
       },
       "properties": {
         "buildingId": "way/1562038491",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6147,9 +6147,9 @@
       },
       "properties": {
         "buildingId": "way/1562038492",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6184,9 +6184,9 @@
       },
       "properties": {
         "buildingId": "way/1562038493",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6221,9 +6221,9 @@
       },
       "properties": {
         "buildingId": "way/1562038494",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6258,9 +6258,9 @@
       },
       "properties": {
         "buildingId": "way/1562038495",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6295,9 +6295,9 @@
       },
       "properties": {
         "buildingId": "way/1562038496",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6332,9 +6332,9 @@
       },
       "properties": {
         "buildingId": "way/1562038497",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6369,9 +6369,9 @@
       },
       "properties": {
         "buildingId": "way/1562038498",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6406,9 +6406,9 @@
       },
       "properties": {
         "buildingId": "way/1562038499",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6443,9 +6443,9 @@
       },
       "properties": {
         "buildingId": "way/1562038500",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6480,9 +6480,9 @@
       },
       "properties": {
         "buildingId": "way/1562038501",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6517,9 +6517,9 @@
       },
       "properties": {
         "buildingId": "way/1562038502",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6554,9 +6554,9 @@
       },
       "properties": {
         "buildingId": "way/1562038503",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6591,9 +6591,9 @@
       },
       "properties": {
         "buildingId": "way/1562038504",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6628,9 +6628,9 @@
       },
       "properties": {
         "buildingId": "way/1562038505",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6665,9 +6665,9 @@
       },
       "properties": {
         "buildingId": "way/1562038508",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6702,9 +6702,9 @@
       },
       "properties": {
         "buildingId": "way/1562038509",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6739,9 +6739,9 @@
       },
       "properties": {
         "buildingId": "way/1562038510",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6776,9 +6776,9 @@
       },
       "properties": {
         "buildingId": "way/1562038511",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6813,9 +6813,9 @@
       },
       "properties": {
         "buildingId": "way/1562038512",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6850,9 +6850,9 @@
       },
       "properties": {
         "buildingId": "way/1562038513",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6887,9 +6887,9 @@
       },
       "properties": {
         "buildingId": "way/1562038514",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6924,9 +6924,9 @@
       },
       "properties": {
         "buildingId": "way/1562038515",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6961,9 +6961,9 @@
       },
       "properties": {
         "buildingId": "way/1562038516",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -6998,9 +6998,9 @@
       },
       "properties": {
         "buildingId": "way/1562038549",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7035,9 +7035,9 @@
       },
       "properties": {
         "buildingId": "way/1562038550",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7072,9 +7072,9 @@
       },
       "properties": {
         "buildingId": "way/1562038551",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7109,9 +7109,9 @@
       },
       "properties": {
         "buildingId": "way/1562038552",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 14.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7146,9 +7146,9 @@
       },
       "properties": {
         "buildingId": "way/1562038553",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7183,9 +7183,9 @@
       },
       "properties": {
         "buildingId": "way/1562038561",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7220,9 +7220,9 @@
       },
       "properties": {
         "buildingId": "way/1562038562",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 15,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7257,9 +7257,9 @@
       },
       "properties": {
         "buildingId": "way/1562038564",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7294,9 +7294,9 @@
       },
       "properties": {
         "buildingId": "way/1562038565",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7331,9 +7331,9 @@
       },
       "properties": {
         "buildingId": "way/1562038566",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7368,9 +7368,9 @@
       },
       "properties": {
         "buildingId": "way/1562038567",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7405,9 +7405,9 @@
       },
       "properties": {
         "buildingId": "way/1562038568",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.2,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7442,9 +7442,9 @@
       },
       "properties": {
         "buildingId": "way/1562038569",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7479,9 +7479,9 @@
       },
       "properties": {
         "buildingId": "way/1562038570",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7516,9 +7516,9 @@
       },
       "properties": {
         "buildingId": "way/1562038576",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7553,9 +7553,9 @@
       },
       "properties": {
         "buildingId": "way/1562038577",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7590,9 +7590,9 @@
       },
       "properties": {
         "buildingId": "way/1562038578",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7627,9 +7627,9 @@
       },
       "properties": {
         "buildingId": "way/1562038579",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7664,9 +7664,9 @@
       },
       "properties": {
         "buildingId": "way/1562038592",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7701,9 +7701,9 @@
       },
       "properties": {
         "buildingId": "way/1562038593",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7738,9 +7738,9 @@
       },
       "properties": {
         "buildingId": "way/1562038595",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7775,9 +7775,9 @@
       },
       "properties": {
         "buildingId": "way/1562038596",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7812,9 +7812,9 @@
       },
       "properties": {
         "buildingId": "way/1562038604",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7849,9 +7849,9 @@
       },
       "properties": {
         "buildingId": "way/1562038605",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7886,9 +7886,9 @@
       },
       "properties": {
         "buildingId": "way/1562038606",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7923,9 +7923,9 @@
       },
       "properties": {
         "buildingId": "way/1562038607",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7960,9 +7960,9 @@
       },
       "properties": {
         "buildingId": "way/1562038608",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -7997,9 +7997,9 @@
       },
       "properties": {
         "buildingId": "way/1562038609",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8034,9 +8034,9 @@
       },
       "properties": {
         "buildingId": "way/1562038610",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8071,9 +8071,9 @@
       },
       "properties": {
         "buildingId": "way/1562038611",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8108,9 +8108,9 @@
       },
       "properties": {
         "buildingId": "way/1562038612",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8145,9 +8145,9 @@
       },
       "properties": {
         "buildingId": "way/1562038620",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8182,9 +8182,9 @@
       },
       "properties": {
         "buildingId": "way/1562038621",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8219,9 +8219,9 @@
       },
       "properties": {
         "buildingId": "way/1562038622",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8256,9 +8256,9 @@
       },
       "properties": {
         "buildingId": "way/1562038623",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8293,9 +8293,9 @@
       },
       "properties": {
         "buildingId": "way/1562038624",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8330,9 +8330,9 @@
       },
       "properties": {
         "buildingId": "way/1562038625",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8367,9 +8367,9 @@
       },
       "properties": {
         "buildingId": "way/1562038626",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8404,9 +8404,9 @@
       },
       "properties": {
         "buildingId": "way/1562038627",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8441,9 +8441,9 @@
       },
       "properties": {
         "buildingId": "way/1562038628",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8478,9 +8478,9 @@
       },
       "properties": {
         "buildingId": "way/1562038629",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8515,9 +8515,9 @@
       },
       "properties": {
         "buildingId": "way/1562038630",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8552,9 +8552,9 @@
       },
       "properties": {
         "buildingId": "way/1562038631",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8589,9 +8589,9 @@
       },
       "properties": {
         "buildingId": "way/1562038632",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8626,9 +8626,9 @@
       },
       "properties": {
         "buildingId": "way/1562038640",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8663,9 +8663,9 @@
       },
       "properties": {
         "buildingId": "way/1562038642",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8700,9 +8700,9 @@
       },
       "properties": {
         "buildingId": "way/1562038643",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8737,9 +8737,9 @@
       },
       "properties": {
         "buildingId": "way/1562038644",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8774,9 +8774,9 @@
       },
       "properties": {
         "buildingId": "way/1562038645",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8811,9 +8811,9 @@
       },
       "properties": {
         "buildingId": "way/1562038646",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8848,9 +8848,9 @@
       },
       "properties": {
         "buildingId": "way/1562038647",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8885,9 +8885,9 @@
       },
       "properties": {
         "buildingId": "way/1562038648",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8922,9 +8922,9 @@
       },
       "properties": {
         "buildingId": "way/1562038649",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8959,9 +8959,9 @@
       },
       "properties": {
         "buildingId": "way/1562038650",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -8996,9 +8996,9 @@
       },
       "properties": {
         "buildingId": "way/1562038651",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9033,9 +9033,9 @@
       },
       "properties": {
         "buildingId": "way/1562038652",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9070,9 +9070,9 @@
       },
       "properties": {
         "buildingId": "way/1562038661",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9107,9 +9107,9 @@
       },
       "properties": {
         "buildingId": "way/1562038662",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9144,9 +9144,9 @@
       },
       "properties": {
         "buildingId": "way/1562038663",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9181,9 +9181,9 @@
       },
       "properties": {
         "buildingId": "way/1562038664",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9218,9 +9218,9 @@
       },
       "properties": {
         "buildingId": "way/1562038666",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9255,9 +9255,9 @@
       },
       "properties": {
         "buildingId": "way/1562038667",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9292,9 +9292,9 @@
       },
       "properties": {
         "buildingId": "way/1562038668",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9329,9 +9329,9 @@
       },
       "properties": {
         "buildingId": "way/1562038669",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9366,9 +9366,9 @@
       },
       "properties": {
         "buildingId": "way/1562038670",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9403,9 +9403,9 @@
       },
       "properties": {
         "buildingId": "way/1562038671",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9477,9 +9477,9 @@
       },
       "properties": {
         "buildingId": "way/1562038673",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9514,9 +9514,9 @@
       },
       "properties": {
         "buildingId": "way/1562038674",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9551,9 +9551,9 @@
       },
       "properties": {
         "buildingId": "way/1562038688",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9588,9 +9588,9 @@
       },
       "properties": {
         "buildingId": "way/1562038689",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9625,9 +9625,9 @@
       },
       "properties": {
         "buildingId": "way/1562038690",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9662,9 +9662,9 @@
       },
       "properties": {
         "buildingId": "way/1562038691",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9699,9 +9699,9 @@
       },
       "properties": {
         "buildingId": "way/1562038692",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9736,9 +9736,9 @@
       },
       "properties": {
         "buildingId": "way/1562038693",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9773,9 +9773,9 @@
       },
       "properties": {
         "buildingId": "way/1562038694",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9810,9 +9810,9 @@
       },
       "properties": {
         "buildingId": "way/1562038695",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9847,9 +9847,9 @@
       },
       "properties": {
         "buildingId": "way/1562038696",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.2,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9884,9 +9884,9 @@
       },
       "properties": {
         "buildingId": "way/1562038697",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9958,9 +9958,9 @@
       },
       "properties": {
         "buildingId": "way/1562038713",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -9995,9 +9995,9 @@
       },
       "properties": {
         "buildingId": "way/1562038714",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10032,9 +10032,9 @@
       },
       "properties": {
         "buildingId": "way/1562038715",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10069,9 +10069,9 @@
       },
       "properties": {
         "buildingId": "way/1562038716",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10106,9 +10106,9 @@
       },
       "properties": {
         "buildingId": "way/1562038717",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10143,9 +10143,9 @@
       },
       "properties": {
         "buildingId": "way/1562038718",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10180,9 +10180,9 @@
       },
       "properties": {
         "buildingId": "way/1562038719",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10217,9 +10217,9 @@
       },
       "properties": {
         "buildingId": "way/1562038720",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10254,9 +10254,9 @@
       },
       "properties": {
         "buildingId": "way/343666704",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10291,9 +10291,9 @@
       },
       "properties": {
         "buildingId": "way/343666705",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10328,9 +10328,9 @@
       },
       "properties": {
         "buildingId": "way/343666706",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10365,9 +10365,9 @@
       },
       "properties": {
         "buildingId": "way/343666707",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10402,9 +10402,9 @@
       },
       "properties": {
         "buildingId": "way/343666708",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10439,9 +10439,9 @@
       },
       "properties": {
         "buildingId": "way/343666709",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10476,9 +10476,9 @@
       },
       "properties": {
         "buildingId": "way/343666710",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10513,9 +10513,9 @@
       },
       "properties": {
         "buildingId": "way/343666711",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10550,9 +10550,9 @@
       },
       "properties": {
         "buildingId": "way/343666712",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10595,9 +10595,9 @@
       },
       "properties": {
         "buildingId": "way/343666713",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10632,9 +10632,9 @@
       },
       "properties": {
         "buildingId": "way/343666714",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10669,9 +10669,9 @@
       },
       "properties": {
         "buildingId": "way/343666715",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 14,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10706,9 +10706,9 @@
       },
       "properties": {
         "buildingId": "way/343666716",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10743,9 +10743,9 @@
       },
       "properties": {
         "buildingId": "way/343666717",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10780,9 +10780,9 @@
       },
       "properties": {
         "buildingId": "way/343666718",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10829,9 +10829,9 @@
       },
       "properties": {
         "buildingId": "way/343670278",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10866,9 +10866,9 @@
       },
       "properties": {
         "buildingId": "way/343670279",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10903,9 +10903,9 @@
       },
       "properties": {
         "buildingId": "way/343671036",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10940,9 +10940,9 @@
       },
       "properties": {
         "buildingId": "way/343671037",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -10997,9 +10997,9 @@
       },
       "properties": {
         "buildingId": "way/343671040",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11034,9 +11034,9 @@
       },
       "properties": {
         "buildingId": "way/343671042",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11071,9 +11071,9 @@
       },
       "properties": {
         "buildingId": "way/343671043",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11182,9 +11182,9 @@
       },
       "properties": {
         "buildingId": "way/343671046",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11219,9 +11219,9 @@
       },
       "properties": {
         "buildingId": "way/343671047",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11256,9 +11256,9 @@
       },
       "properties": {
         "buildingId": "way/343671048",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11293,9 +11293,9 @@
       },
       "properties": {
         "buildingId": "way/343671049",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 3.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11330,9 +11330,9 @@
       },
       "properties": {
         "buildingId": "way/343671050",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 3,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11441,9 +11441,9 @@
       },
       "properties": {
         "buildingId": "way/343671247",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11478,9 +11478,9 @@
       },
       "properties": {
         "buildingId": "way/343671250",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11515,9 +11515,9 @@
       },
       "properties": {
         "buildingId": "way/343671251",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11589,9 +11589,9 @@
       },
       "properties": {
         "buildingId": "way/343671253",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11626,9 +11626,9 @@
       },
       "properties": {
         "buildingId": "way/343671254",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11663,9 +11663,9 @@
       },
       "properties": {
         "buildingId": "way/343671255",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11700,9 +11700,9 @@
       },
       "properties": {
         "buildingId": "way/343674140",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11737,9 +11737,9 @@
       },
       "properties": {
         "buildingId": "way/343674143",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11774,9 +11774,9 @@
       },
       "properties": {
         "buildingId": "way/343675214",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11811,9 +11811,9 @@
       },
       "properties": {
         "buildingId": "way/343676103",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11848,9 +11848,9 @@
       },
       "properties": {
         "buildingId": "way/343676104",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11885,9 +11885,9 @@
       },
       "properties": {
         "buildingId": "way/343676105",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -11922,9 +11922,9 @@
       },
       "properties": {
         "buildingId": "way/343676106",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12034,9 +12034,9 @@
       },
       "properties": {
         "buildingId": "way/343676109",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12071,9 +12071,9 @@
       },
       "properties": {
         "buildingId": "way/343677952",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12108,9 +12108,9 @@
       },
       "properties": {
         "buildingId": "way/343677953",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12145,9 +12145,9 @@
       },
       "properties": {
         "buildingId": "way/343677954",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12182,9 +12182,9 @@
       },
       "properties": {
         "buildingId": "way/343678674",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12219,9 +12219,9 @@
       },
       "properties": {
         "buildingId": "way/343678675",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12256,9 +12256,9 @@
       },
       "properties": {
         "buildingId": "way/343678676",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12293,9 +12293,9 @@
       },
       "properties": {
         "buildingId": "way/343678677",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12330,9 +12330,9 @@
       },
       "properties": {
         "buildingId": "way/343678679",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12367,9 +12367,9 @@
       },
       "properties": {
         "buildingId": "way/343678680",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12404,9 +12404,9 @@
       },
       "properties": {
         "buildingId": "way/343678681",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12441,9 +12441,9 @@
       },
       "properties": {
         "buildingId": "way/343678682",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12478,9 +12478,9 @@
       },
       "properties": {
         "buildingId": "way/343678684",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12515,9 +12515,9 @@
       },
       "properties": {
         "buildingId": "way/343679058",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12552,9 +12552,9 @@
       },
       "properties": {
         "buildingId": "way/343679059",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12589,9 +12589,9 @@
       },
       "properties": {
         "buildingId": "way/343679060",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12626,9 +12626,9 @@
       },
       "properties": {
         "buildingId": "way/343679061",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12663,9 +12663,9 @@
       },
       "properties": {
         "buildingId": "way/343679063",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12700,9 +12700,9 @@
       },
       "properties": {
         "buildingId": "way/343679064",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12737,9 +12737,9 @@
       },
       "properties": {
         "buildingId": "way/343679065",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 14,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12774,9 +12774,9 @@
       },
       "properties": {
         "buildingId": "way/343679066",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12811,9 +12811,9 @@
       },
       "properties": {
         "buildingId": "way/343679068",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12848,9 +12848,9 @@
       },
       "properties": {
         "buildingId": "way/343679069",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12885,9 +12885,9 @@
       },
       "properties": {
         "buildingId": "way/343679070",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12922,9 +12922,9 @@
       },
       "properties": {
         "buildingId": "way/343683204",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12959,9 +12959,9 @@
       },
       "properties": {
         "buildingId": "way/343683206",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -12996,9 +12996,9 @@
       },
       "properties": {
         "buildingId": "way/343683207",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13033,9 +13033,9 @@
       },
       "properties": {
         "buildingId": "way/343683209",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13070,9 +13070,9 @@
       },
       "properties": {
         "buildingId": "way/343683210",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13123,9 +13123,9 @@
       },
       "properties": {
         "buildingId": "way/343683211",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13160,9 +13160,9 @@
       },
       "properties": {
         "buildingId": "way/343683212",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13197,9 +13197,9 @@
       },
       "properties": {
         "buildingId": "way/343683213",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13234,9 +13234,9 @@
       },
       "properties": {
         "buildingId": "way/343683214",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13271,9 +13271,9 @@
       },
       "properties": {
         "buildingId": "way/343683215",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13308,9 +13308,9 @@
       },
       "properties": {
         "buildingId": "way/343683216",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13345,9 +13345,9 @@
       },
       "properties": {
         "buildingId": "way/343683217",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13382,9 +13382,9 @@
       },
       "properties": {
         "buildingId": "way/343683219",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13419,9 +13419,9 @@
       },
       "properties": {
         "buildingId": "way/343683222",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13501,9 +13501,9 @@
       },
       "properties": {
         "buildingId": "way/343683226",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13538,9 +13538,9 @@
       },
       "properties": {
         "buildingId": "way/343683228",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 3.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13575,9 +13575,9 @@
       },
       "properties": {
         "buildingId": "way/343684564",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 15,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13612,9 +13612,9 @@
       },
       "properties": {
         "buildingId": "way/343684566",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 16,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13649,9 +13649,9 @@
       },
       "properties": {
         "buildingId": "way/343684573",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13686,9 +13686,9 @@
       },
       "properties": {
         "buildingId": "way/343684574",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13723,9 +13723,9 @@
       },
       "properties": {
         "buildingId": "way/343684575",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.2,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13760,9 +13760,9 @@
       },
       "properties": {
         "buildingId": "way/343684576",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13797,9 +13797,9 @@
       },
       "properties": {
         "buildingId": "way/343686489",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 15,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13834,9 +13834,9 @@
       },
       "properties": {
         "buildingId": "way/347435382",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5.2,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13871,9 +13871,9 @@
       },
       "properties": {
         "buildingId": "way/347435672",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 15.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13908,9 +13908,9 @@
       },
       "properties": {
         "buildingId": "way/347435687",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13945,9 +13945,9 @@
       },
       "properties": {
         "buildingId": "way/347435918",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -13982,9 +13982,9 @@
       },
       "properties": {
         "buildingId": "way/347435996",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14019,9 +14019,9 @@
       },
       "properties": {
         "buildingId": "way/347436700",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14056,9 +14056,9 @@
       },
       "properties": {
         "buildingId": "way/347437262",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed",
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite",
         "name": "Janani"
       }
     },
@@ -14094,9 +14094,9 @@
       },
       "properties": {
         "buildingId": "way/347437268",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14131,9 +14131,9 @@
       },
       "properties": {
         "buildingId": "way/347538328",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14168,9 +14168,9 @@
       },
       "properties": {
         "buildingId": "way/347538342",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 6.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14205,9 +14205,9 @@
       },
       "properties": {
         "buildingId": "way/347538364",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14242,9 +14242,9 @@
       },
       "properties": {
         "buildingId": "way/347538373",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14279,9 +14279,9 @@
       },
       "properties": {
         "buildingId": "way/347538411",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14316,9 +14316,9 @@
       },
       "properties": {
         "buildingId": "way/347538426",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14353,9 +14353,9 @@
       },
       "properties": {
         "buildingId": "way/347538459",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14390,9 +14390,9 @@
       },
       "properties": {
         "buildingId": "way/347538464",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14427,9 +14427,9 @@
       },
       "properties": {
         "buildingId": "way/347538472",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14464,9 +14464,9 @@
       },
       "properties": {
         "buildingId": "way/347538519",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14501,9 +14501,9 @@
       },
       "properties": {
         "buildingId": "way/347538577",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed",
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite",
         "name": "Kumara Krupa"
       }
     },
@@ -14539,9 +14539,9 @@
       },
       "properties": {
         "buildingId": "way/347538768",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14576,9 +14576,9 @@
       },
       "properties": {
         "buildingId": "way/347538801",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14613,9 +14613,9 @@
       },
       "properties": {
         "buildingId": "way/347538815",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14650,9 +14650,9 @@
       },
       "properties": {
         "buildingId": "way/347538822",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 14.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14687,9 +14687,9 @@
       },
       "properties": {
         "buildingId": "way/347538844",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14724,9 +14724,9 @@
       },
       "properties": {
         "buildingId": "way/347538872",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14761,9 +14761,9 @@
       },
       "properties": {
         "buildingId": "way/347538882",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14798,9 +14798,9 @@
       },
       "properties": {
         "buildingId": "way/347538900",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14835,9 +14835,9 @@
       },
       "properties": {
         "buildingId": "way/347539006",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14872,9 +14872,9 @@
       },
       "properties": {
         "buildingId": "way/347539036",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14909,9 +14909,9 @@
       },
       "properties": {
         "buildingId": "way/347539087",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed",
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite",
         "name": "Skanda"
       }
     },
@@ -14947,9 +14947,9 @@
       },
       "properties": {
         "buildingId": "way/347539091",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -14984,9 +14984,9 @@
       },
       "properties": {
         "buildingId": "way/347539254",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15021,9 +15021,9 @@
       },
       "properties": {
         "buildingId": "way/347539281",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15058,9 +15058,9 @@
       },
       "properties": {
         "buildingId": "way/347539317",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15095,9 +15095,9 @@
       },
       "properties": {
         "buildingId": "way/347539347",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15132,9 +15132,9 @@
       },
       "properties": {
         "buildingId": "way/347539357",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15169,9 +15169,9 @@
       },
       "properties": {
         "buildingId": "way/347539396",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15206,9 +15206,9 @@
       },
       "properties": {
         "buildingId": "way/347539402",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15243,9 +15243,9 @@
       },
       "properties": {
         "buildingId": "way/347539517",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15280,9 +15280,9 @@
       },
       "properties": {
         "buildingId": "way/347539578",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 4.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15317,9 +15317,9 @@
       },
       "properties": {
         "buildingId": "way/347539640",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15354,9 +15354,9 @@
       },
       "properties": {
         "buildingId": "way/347539656",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15391,9 +15391,9 @@
       },
       "properties": {
         "buildingId": "way/347539683",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 12,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15428,9 +15428,9 @@
       },
       "properties": {
         "buildingId": "way/347539769",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 11,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15465,9 +15465,9 @@
       },
       "properties": {
         "buildingId": "way/347539810",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 8,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15502,9 +15502,9 @@
       },
       "properties": {
         "buildingId": "way/347539826",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 13,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15539,9 +15539,9 @@
       },
       "properties": {
         "buildingId": "way/347539849",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 9.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15584,9 +15584,9 @@
       },
       "properties": {
         "buildingId": "way/348947573",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 23.5,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15621,9 +15621,9 @@
       },
       "properties": {
         "buildingId": "way/969889740",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 10,
+        "heightSource": "satellite"
       }
     },
     {
@@ -15658,9 +15658,9 @@
       },
       "properties": {
         "buildingId": "way/970140587",
-        "floors": 3,
-        "heightM": 9.9,
-        "heightSource": "assumed"
+        "floors": null,
+        "heightM": 7.5,
+        "heightSource": "satellite"
       }
     },
     {

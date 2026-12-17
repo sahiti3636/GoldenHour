@@ -11,6 +11,8 @@ import {
   resolveHeight,
   ringSelfIntersects,
   type HeightCsvRow,
+  parseSatelliteHeights,
+  satelliteHeight,
 } from "../scripts/lib";
 import type { Position } from "../types";
 
@@ -107,5 +109,25 @@ describe("assumeHeight (only used with --assume-floors)", () => {
   it("everything else gets the stated default", () => {
     expect(assumeHeight({ building: "yes", "addr:housenumber": "1137" }, 3)).toMatchObject({ heightM: 9.9, floors: 3, heightSource: "assumed" });
     expect(assumeHeight({ building: "house" }, 4)).toMatchObject({ heightM: 13.2, floors: 4 });
+  });
+});
+
+describe("satellite heights (between OSM/heights.csv and --assume-floors)", () => {
+  it("parses satellite-heights.csv and rejects bad rows", () => {
+    const m = parseSatelliteHeights("buildingId,heightM,source\nway/1,9.5,ob-2023\nway/2,14,ob-2023\n");
+    expect([...m]).toEqual([["way/1", 9.5], ["way/2", 14]]);
+    expect(parseSatelliteHeights("").size).toBe(0);
+    expect(() => parseSatelliteHeights("buildingId,heightM,source\nway/1,,ob-2023\n")).toThrow(/heightM/);
+    expect(() => parseSatelliteHeights("buildingId,heightM,source\nway/1,3,x\nway/1,4,x\n")).toThrow(/duplicate/);
+    expect(() => parseSatelliteHeights("id,h\nway/1,3\n")).toThrow(/header/);
+  });
+  it("gives a satellite height, never for open shelters", () => {
+    expect(satelliteHeight({ building: "yes" }, 8.5)).toMatchObject({ heightM: 8.5, floors: null, heightSource: "satellite" });
+    expect(satelliteHeight({ building: "yes" }, undefined)).toBeNull();
+    expect(satelliteHeight({ amenity: "shelter", building: "yes" }, 6)).toBeNull();
+  });
+  it("a real OSM or heights.csv value beats the satellite (resolveHeight runs first)", () => {
+    expect(resolveHeight(undefined, { "building:levels": "2" })).toMatchObject({ heightSource: "osm" });
+    expect(resolveHeight(row({ floors: "4" }), {})).toMatchObject({ heightSource: "floors" });
   });
 });

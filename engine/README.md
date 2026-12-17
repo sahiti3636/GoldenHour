@@ -48,20 +48,24 @@ With the real site's 419 buildings it is slower: median ~45–50 ms, up to ~115 
   tank on a roof) come out right.
 - Ignored by design: trees, slope, cloud, refraction near the horizon.
 
-## Heights: what is real and what is assumed
+## Heights: what is real, estimated and assumed
 
-OpenStreetMap gives a level count for only 5 of the 419 buildings, so the current
-`data/buildings.geojson` assumes **3 floors (9.9 m)** for the other 414, marked
-`heightSource: "assumed"`. The sunny intervals are therefore a model estimate until those are
-replaced. Priority order for any building: measured > heights.csv floors > OSM > assumed.
-`npm run engine:walk-list` ranks the buildings: on 19 Dec, 162 of them shade a bench during
-park hours and the top 54 cause 80% of that shade, so count those first.
+OpenStreetMap gives a level count for only 5 of the 419 buildings. For 399 others the height is a
+**satellite estimate** from Google Open Buildings 2.5D Temporal (2023), taken from Person 3's 3D-view
+export (`engine:import-satellite`), marked `heightSource: "satellite"`; such estimates are roughly
+±2-3 m and are not verified. The last 15 have no data and are **assumed**
+(`heightSource: "assumed"`): 3 floors (9.9 m), except the 4 park shelters (a roof from 2.4 to 3.5 m)
+and a toilet block (1 floor). The sunny intervals are therefore a model estimate.
+Priority for any building: measured > heights.csv floors > OSM > satellite > assumed.
+`npm run engine:walk-list` ranks the buildings: on 19 Dec, 154 of them shade a bench during park
+hours and the top 51 cause 80% of that shade, so count those first.
 
 ## Data files
 
 | File | Written by | Notes |
 |---|---|---|
 | `data/raw/osm-buildings.geojson` | `engine:osm` from Person 2's `data/raw/hsr_sector3.osm` | The 419 buildings whose shadow could reach a bench during park hours if 25 m tall. © OpenStreetMap contributors, ODbL 1.0 |
+| `data/raw/satellite-heights.csv` | `engine:import-satellite` from Person 3's `hsr.json` | `buildingId,heightM,source`: 7,520 satellite heights within ~1 km. Open Buildings 2.5D Temporal, CC BY 4.0 |
 | `data/heights.csv` | Person 1 (by hand) | `buildingId,floors,heightM,heightSource`; `heightSource` is `osm`, `floors` or `measured`. Blank rows are buildings not counted yet. |
 | `data/buildings.geojson` | `engine:build-buildings` | Contract `Building` features |
 | `data/sunIntervals.json` | `engine:intervals` | Contract `SunInterval[]`, sorted by date then spotId |
@@ -72,7 +76,8 @@ park hours and the top 54 cause 80% of that shade, so count those first.
 | Command | Purpose |
 |---|---|
 | `npm run engine:test` / `engine:test:tz` | All tests / the same under UTC and Los Angeles |
-| `npm run engine:build-buildings -- --assume-floors 3` | OSM export + heights.csv → buildings.geojson. Without the flag, buildings with no height are left out and listed loudly; with it they get 3 floors, `heightSource: "assumed"`. |
+| `npm run engine:import-satellite -- --from /path/to/hsr.json` | Person 3's export → `data/raw/satellite-heights.csv` (only its `ob-2023` rows) |
+| `npm run engine:build-buildings -- --assume-floors 3` | OSM export + heights.csv + satellite heights → buildings.geojson. Without the flag, buildings with no height are left out and listed loudly; with it they get 3 floors, `heightSource: "assumed"`. |
 | `npm run engine:intervals -- --dates 2026-12-17,2026-12-18` | sunIntervals.json + summary table |
 | `npm run engine:export -- --date 2026-12-17 --time 16:40` | One GeoJSON for geojson.io: shadows, buildings, spots |
 | `npm run engine:transitions -- --date D [--windows 08:00-09:00,16:30-17:00]` | Field list: sun/shade changes with the casting building |
@@ -87,4 +92,5 @@ demo buildings, print a DEMO banner, and write only to `engine/out/` (git-ignore
 
 Credits: [SunCalc](https://github.com/mourner/suncalc) (BSD-2-Clause),
 [polygon-clipping](https://github.com/mfogel/polygon-clipping) (MIT), building data
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL 1.0).
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL 1.0), building heights
+from [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/) (CC BY 4.0).

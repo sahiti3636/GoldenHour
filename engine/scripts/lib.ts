@@ -21,6 +21,7 @@ export const DEMO_OUT_DIR = join(ENGINE_DIR, "out", "demo");
 export const PATHS = {
   osmBuildings: join(DATA_DIR, "raw", "osm-buildings.geojson"),
   heightsCsv: join(DATA_DIR, "heights.csv"),
+  satelliteHeights: join(DATA_DIR, "raw", "satellite-heights.csv"),
   buildings: join(DATA_DIR, "buildings.geojson"),
   spots: join(DATA_DIR, "spots.geojson"),
   sunIntervals: join(DATA_DIR, "sunIntervals.json"),
@@ -209,6 +210,35 @@ export function resolveHeight(csv: HeightCsvRow | undefined, osmProps: Record<st
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Header of data/raw/satellite-heights.csv (written by engine:import-satellite). */
+export const SATELLITE_CSV_HEADER = "buildingId,heightM,source";
+
+/** buildingId -> height in metres, from satellite-heights.csv text. Rejects bad rows. */
+export function parseSatelliteHeights(text: string): Map<string, number> {
+  const { header, rows } = parseCsv(text);
+  if (header.length && header.join(",") !== SATELLITE_CSV_HEADER) {
+    throw new Error(`satellite-heights.csv: header must be "${SATELLITE_CSV_HEADER}", got "${header.join(",")}"`);
+  }
+  const out = new Map<string, number>();
+  for (const r of rows) {
+    const h = posNum(r.heightM);
+    if (h === null) throw new Error(`satellite-heights.csv: bad heightM "${r.heightM}" for ${r.buildingId}`);
+    if (out.has(r.buildingId)) throw new Error(`satellite-heights.csv: duplicate row for ${r.buildingId}`);
+    out.set(r.buildingId, h);
+  }
+  return out;
+}
+
+/**
+ * Satellite estimate for a building with no OSM or heights.csv data. Not for open
+ * shelters: a satellite sees the roof top, and a solid block that tall would shade
+ * benches under a gazebo, so shelters keep the raised-roof rule (assumeHeight).
+ */
+export function satelliteHeight(p: Record<string, unknown>, heightM: number | undefined): ResolvedHeight | null {
+  if (heightM === undefined || isOpenShelter(p)) return null;
+  return { heightM: round2(heightM), floors: null, heightSource: "satellite", via: "SATELLITE estimate (Open Buildings 2.5D 2023)" };
+}
 
 /** Open-sided roofs (gazebos, park shelters): the roof casts the shadow, the space below is open. */
 export const OPEN_SHELTER_ROOF = { minHeightM: 2.4, heightM: 3.5 };

@@ -23,10 +23,12 @@ export type { Confidence, Spot, SunInterval };
 export const SITE_ORIGIN = { lat: 12.9095, lon: 77.6405 } as const;
 
 /**
- * Where a building's height came from. Priority: measured > floors (walked count) > osm > assumed.
+ * Where a building's height came from. Priority: measured > floors (counted) > osm > satellite > assumed.
+ * "satellite" = a satellite height estimate (Google Open Buildings 2.5D Temporal, 2023), roughly
+ *   +-2-3 m; never a verified measurement.
  * "assumed" = no data at all; a stated default floor count was used (--assume-floors).
  */
-export type HeightSource = "osm" | "floors" | "measured" | "assumed";
+export type HeightSource = "osm" | "floors" | "measured" | "satellite" | "assumed";
 
 /**
  * The only Spot fields the engine reads. A full contract Spot fits; so does a test fixture.
