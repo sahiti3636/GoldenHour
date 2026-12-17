@@ -1,8 +1,8 @@
 /**
- * Local-metre projection around the fixed campus origin, plus point-in-polygon.
+ * Local-metre projection around the fixed site origin, plus point-in-polygon.
  * Pure functions: no Node APIs, safe for the browser, Lambda and Vitest.
  */
-import { CAMPUS_ORIGIN } from "./types";
+import { SITE_ORIGIN } from "./types";
 
 /** Mean Earth radius in metres (IUGG). */
 export const EARTH_RADIUS_M = 6371008.8;
@@ -20,14 +20,14 @@ export type LocalRing = [number, number][];
 export type LocalPolygon = LocalRing[];
 
 /**
- * Equirectangular projection around the campus origin. Over a ~1 km campus
+ * Equirectangular projection around the site origin. Over the ~1 km site
  * the error against a true geodesic is well under 1 cm.
  */
 export function toLocal(
   lon: number,
   lat: number,
-  lat0: number = CAMPUS_ORIGIN.lat,
-  lon0: number = CAMPUS_ORIGIN.lon,
+  lat0: number = SITE_ORIGIN.lat,
+  lon0: number = SITE_ORIGIN.lon,
 ): XY {
   return {
     x: EARTH_RADIUS_M * (lon - lon0) * DEG * Math.cos(lat0 * DEG),
@@ -39,8 +39,8 @@ export function toLocal(
 export function fromLocal(
   x: number,
   y: number,
-  lat0: number = CAMPUS_ORIGIN.lat,
-  lon0: number = CAMPUS_ORIGIN.lon,
+  lat0: number = SITE_ORIGIN.lat,
+  lon0: number = SITE_ORIGIN.lon,
 ): [number, number] {
   const lon = lon0 + x / (EARTH_RADIUS_M * Math.cos(lat0 * DEG) * DEG);
   const lat = lat0 + y / (EARTH_RADIUS_M * DEG);

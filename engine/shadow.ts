@@ -23,7 +23,7 @@ import type {
   OutFeature,
   OutFeatureCollection,
   Position,
-  Spot,
+  SpotLike,
   SunInterval,
   Transition,
 } from "./types";
@@ -266,7 +266,7 @@ export function shadowPolygons(
 
 type P2 = [number, number];
 
-function spotLocal(spot: Pick<Spot, "lon" | "lat">): P2 {
+function spotLocal(spot: Pick<SpotLike, "lon" | "lat">): P2 {
   const p = toLocal(spot.lon, spot.lat);
   return [p.x, p.y];
 }
@@ -316,7 +316,7 @@ function stateAt(locals: LocalBuilding[], p: P2, date: string, minute: number, w
  * true only if the sun is at least 5 degrees up, the spot is not inside or on the edge
  * of any footprint (under a roof is never sunlit), and no building's shadow covers it.
  */
-export function isSunlit(spot: Pick<Spot, "lon" | "lat">, buildings: Building[], date: string, minute: number): boolean {
+export function isSunlit(spot: Pick<SpotLike, "lon" | "lat">, buildings: Building[], date: string, minute: number): boolean {
   const p = spotLocal(spot);
   const locals = buildings.map(localBuilding);
   if (locals.some((lb) => inFootprint(lb, p))) return false;
@@ -325,7 +325,7 @@ export function isSunlit(spot: Pick<Spot, "lon" | "lat">, buildings: Building[],
 
 /** buildingIds whose shadow covers the spot at that minute (debugging and field work). */
 export function shadingBuildings(
-  spot: Pick<Spot, "lon" | "lat">,
+  spot: Pick<SpotLike, "lon" | "lat">,
   buildings: Building[],
   date: string,
   minute: number,
@@ -354,15 +354,15 @@ export function mergeRuns(flags: boolean[]): MinuteRange[] {
   return runs;
 }
 
-function spotConfidence(spot: Spot): SunInterval["confidence"] {
-  return spot.nearTrees ? "low" : spot.confidence;
+function spotConfidence(spot: SpotLike): SunInterval["confidence"] {
+  return spot.nearTrees === true ? "low" : spot.confidence;
 }
 
 /**
  * Sunny intervals for one spot on one date. Every minute 0..1439 is sampled at HH:MM:00 IST.
  * endMin is exclusive (first shaded minute), so available minutes = endMin - startMin.
  */
-export function intervalsForSpot(spot: Spot, buildings: Building[], date: string): SunInterval {
+export function intervalsForSpot(spot: SpotLike, buildings: Building[], date: string): SunInterval {
   const p = spotLocal(spot);
   const locals = buildings.map(localBuilding);
   const confidence = spotConfidence(spot);
@@ -377,7 +377,7 @@ export function intervalsForSpot(spot: Spot, buildings: Building[], date: string
  * buildingIds are the buildings shading the spot on the shaded side; an empty list
  * means the change is the sun crossing the 5 degree cutoff, not a building.
  */
-export function transitionsForSpot(spot: Spot, buildings: Building[], date: string): Transition[] {
+export function transitionsForSpot(spot: SpotLike, buildings: Building[], date: string): Transition[] {
   const p = spotLocal(spot);
   const locals = buildings.map(localBuilding);
   if (locals.some((lb) => inFootprint(lb, p))) return [];

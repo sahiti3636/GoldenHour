@@ -17,6 +17,7 @@ export type {
   OutFeatureCollection,
   ShadeReport,
   Spot,
+  SpotLike,
   SunInterval,
   SunPosition,
   Transition,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { instantIST, MIN_SUN_ALT_DEG, norm360, shadowVector, sunAt } from "../sun";
 import { refSun } from "./refSun";
-import { CAMPUS_ORIGIN } from "../types";
+import { SITE_ORIGIN } from "../types";
 
 const DATE = "2026-12-19";
 const hm = (s: string) => {
@@ -113,7 +113,7 @@ describe("SunCalc vs refSun (test 5)", () => {
   it("agree within 1 deg altitude and 2 deg bearing every 15 min, 07:00-17:45", () => {
     for (let m = hm("07:00"); m <= hm("17:45"); m += 15) {
       const s = sunAt(DATE, m);
-      const r = refSun(instantIST(DATE, m), CAMPUS_ORIGIN.lat, CAMPUS_ORIGIN.lon);
+      const r = refSun(instantIST(DATE, m), SITE_ORIGIN.lat, SITE_ORIGIN.lon);
       expect(Math.abs(s.altitudeDeg - r.altitudeDeg), `alt at ${m}`).toBeLessThanOrEqual(1);
       expect(angDiff(s.bearingDeg, r.bearingDeg), `bearing at ${m}`).toBeLessThanOrEqual(2);
     }

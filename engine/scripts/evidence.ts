@@ -67,7 +67,7 @@ function main() {
   const tunedRows = rows.filter((r) => r.tuned);
   const md = `# Shadow model: predicted versus observed
 
-${demo ? "> **DEMO DATA: these spots and buildings are synthetic fixtures, not the campus.**\n\n" : ""}Times are IST. Difference = observed - predicted (positive: the edge arrived later than predicted).
+${demo ? "> **DEMO DATA: these spots and buildings are synthetic fixtures, not the real site.**\n\n" : ""}Times are IST. Difference = observed - predicted (positive: the edge arrived later than predicted).
 The predicted time is the one written down **before** going out; it's never recomputed.
 
 ## Independent checks (not used for tuning)

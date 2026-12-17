@@ -87,8 +87,9 @@ describe("CSV, times and spots", () => {
         { type: "Feature", geometry: { type: "LineString", coordinates: [] }, properties: {} },
       ],
     };
-    expect(parseSpots(fc)).toEqual([{ spotId: "s1", name: "A", lon: 77.66, lat: 12.84, kind: "bench", seats: true, nearTrees: true, confidence: "checked" }]);
-    expect(parseSpots([{ spotId: "s2", name: "B", lon: 1, lat: 2, kind: "lawn", seats: 3, nearTrees: false, confidence: "low" }])[0]).toMatchObject({ spotId: "s2", seats: 3, confidence: "low" });
+    expect(parseSpots(fc)).toEqual([{ spotId: "s1", name: "A", lon: 77.66, lat: 12.84, nearTrees: true, confidence: "checked" }]);
+    expect(parseSpots([{ spotId: "s2", name: "B", lon: 1, lat: 2, kind: "bench", seats: 3, nearTrees: false, confidence: "low" }])[0]).toMatchObject({ spotId: "s2", nearTrees: false, confidence: "low" });
+    expect(parseSpots([{ spotId: "s4", lon: 1, lat: 2, nearTrees: null, confidence: "low", park: "P" }])[0]).toEqual({ spotId: "s4", name: "s4", park: "P", lon: 1, lat: 2, nearTrees: null, confidence: "low" });
     expect(() => parseSpots([{ spotId: "s3", lon: 1, lat: 2, confidence: "maybe" }])).toThrow(/confidence/);
   });
 });

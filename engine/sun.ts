@@ -1,9 +1,9 @@
 /**
- * Sun position for the campus, built ONLY from IST wall-clock strings.
+ * Sun position for the demo site, built ONLY from IST wall-clock strings.
  * Pure functions: no Node APIs, safe for the browser, Lambda and Vitest.
  */
 import SunCalc from "suncalc";
-import { CAMPUS_ORIGIN, type SunPosition } from "./types";
+import { SITE_ORIGIN, type SunPosition } from "./types";
 
 /** Below this sun altitude everything counts as shade (shadows over 11x height). */
 export const MIN_SUN_ALT_DEG = 5;
@@ -38,8 +38,8 @@ export function norm360(deg: number): number {
 export function sunAt(
   date: string,
   minute: number,
-  lat0: number = CAMPUS_ORIGIN.lat,
-  lon0: number = CAMPUS_ORIGIN.lon,
+  lat0: number = SITE_ORIGIN.lat,
+  lon0: number = SITE_ORIGIN.lon,
 ): SunPosition {
   const pos = SunCalc.getPosition(instantIST(date, minute), lat0, lon0);
   const altitudeDeg = pos.altitude * RAD;
@@ -64,8 +64,8 @@ export function shadowVector(
   date: string,
   minute: number,
   heightM: number,
-  lat0: number = CAMPUS_ORIGIN.lat,
-  lon0: number = CAMPUS_ORIGIN.lon,
+  lat0: number = SITE_ORIGIN.lat,
+  lon0: number = SITE_ORIGIN.lon,
 ): { dx: number; dy: number } | null {
   const s = sunAt(date, minute, lat0, lon0);
   if (s.altitudeDeg < MIN_SUN_ALT_DEG) return null;

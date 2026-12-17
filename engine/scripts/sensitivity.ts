@@ -32,7 +32,7 @@ function main() {
         widthMin: r.range,
         filmable: r.filmable ? "yes" : "NO",
         castBy: r.buildingIds.map((id) => `${id} (${byId.get(id)?.heightSource})`).join("; "),
-        confidence: spot.nearTrees ? "low (trees)" : spot.confidence,
+        confidence: spot.nearTrees === true ? "low (trees)" : spot.confidence,
         note: r.note,
       });
     }

@@ -1,37 +1,38 @@
 /**
- * Shared types for the Dhoop shadow engine.
+ * Types for the Dhoop shadow engine.
  *
- * SOURCE: the "Data contract" table in the team build plan (Dec 17, 2026).
- * /contract/contract.md did not exist when this file was written. Once it is
- * pushed, re-check every field here against it. contract.md wins; this file
- * must then follow it (or re-export its types).
+ * Spot, SunInterval and Confidence come from the team contract (/contract/types.ts)
+ * and are re-exported unchanged. Building is defined here: the contract leaves
+ * buildings to the engine.
  *
- * Conventions:
+ * Conventions (same as the contract):
  * - Times of day are whole minutes after LOCAL (IST, +05:30) midnight. 8:17 am = 497.
  * - Dates are "YYYY-MM-DD".
  * - Files store coordinates as [lon, lat] (GeoJSON order).
+ * - Every { startMin, endMin } range is half-open: endMin is the first minute outside it.
  */
+import type { Confidence, Spot, SunInterval } from "../contract/types";
 
-/** Fixed campus origin for the local-metre projection (contract.md must confirm). */
-export const CAMPUS_ORIGIN = { lat: 12.8447, lon: 77.6632 } as const;
+export type { Confidence, Spot, SunInterval };
 
-export type Confidence = "checked" | "low";
+/**
+ * Fixed origin for the local-metre projection: the centre of the demo site's OSM
+ * extract (HSR Layout Sector 3, Bengaluru; data/raw/hsr_sector3.osm, bbox
+ * S12.906 W77.6375 N12.913 E77.6435). Also where the sun is computed.
+ */
+export const SITE_ORIGIN = { lat: 12.9095, lon: 77.6405 } as const;
 
-/** Where a building's height came from. Priority: measured > floors (walked count) > osm. */
-export type HeightSource = "osm" | "floors" | "measured";
+/**
+ * Where a building's height came from. Priority: measured > floors (walked count) > osm > assumed.
+ * "assumed" = no data at all; a stated default floor count was used (--assume-floors).
+ */
+export type HeightSource = "osm" | "floors" | "measured" | "assumed";
 
-/** A sitting spot (from Person 2's /data/spots.geojson). */
-export interface Spot {
-  spotId: string;
-  name: string;
-  lon: number;
-  lat: number;
-  kind: string;
-  /** Whether three people can sit. The contract table doesn't give a type, so both forms are accepted. */
-  seats: number | boolean;
-  nearTrees: boolean;
-  confidence: Confidence;
-}
+/**
+ * The only Spot fields the engine reads. A full contract Spot fits; so does a test fixture.
+ * nearTrees: true forces confidence "low"; null (not checked yet) leaves confidence as it is.
+ */
+export type SpotLike = Pick<Spot, "spotId" | "lon" | "lat" | "nearTrees" | "confidence">;
 
 export interface BuildingProperties {
   buildingId: string;
@@ -71,18 +72,12 @@ export interface BuildingCollection {
   features: Building[];
 }
 
-/** Half-open run of sunny minutes: startMin is the first sunny minute, endMin the first shaded one. */
+/** Half-open run of sunny minutes: startMin is the first sunny minute, endMin the first shaded one (same shape as the contract's ranges). */
 export interface MinuteRange {
   startMin: number;
   endMin: number;
 }
 
-export interface SunInterval {
-  spotId: string;
-  date: string;
-  intervals: MinuteRange[];
-  confidence: Confidence;
-}
 
 /** Person 3 writes these. Person 1 only reads them for evidence. */
 export interface ShadeReport {

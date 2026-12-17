@@ -52,7 +52,7 @@ function main() {
         name: s.name,
         sunlit: lit,
         shadedBy: shadingBuildings(s, buildings, date, minute).join(" ") || null,
-        confidence: s.nearTrees ? "low" : s.confidence,
+        confidence: s.nearTrees === true ? "low" : s.confidence,
         "marker-color": lit ? "#ffcc00" : "#777777",
         "marker-symbol": lit ? "star" : "circle",
       },

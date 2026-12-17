@@ -1,9 +1,10 @@
 /**
  * TEST FIXTURES ONLY: synthetic buildings and spots in local metres around the
- * campus origin. Not real campus data.
+ * site origin. Not real site data.
  */
 import { fromLocal, toLocal } from "../../geo";
-import type { Building, Spot } from "../../types";
+import type { Building } from "../../types";
+import type { SiteSpot } from "../../scripts/lib";
 
 type XYRing = [number, number][];
 
@@ -32,9 +33,9 @@ export function makeBuilding(
   };
 }
 
-export function makeSpot(spotId: string, x: number, y: number, extra: Partial<Spot> = {}): Spot {
+export function makeSpot(spotId: string, x: number, y: number, extra: Partial<SiteSpot> = {}): SiteSpot {
   const [lon, lat] = fromLocal(x, y);
-  return { spotId, name: spotId, lon, lat, kind: "bench", seats: 3, nearTrees: false, confidence: "checked", ...extra };
+  return { spotId, name: spotId, lon, lat, nearTrees: false, confidence: "checked", ...extra };
 }
 
 /** Feature coordinates back to local metres: [poly][ring][pt] -> [x, y]. */

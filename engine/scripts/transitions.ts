@@ -31,7 +31,7 @@ function main() {
         castBy: t.buildingIds.length
           ? t.buildingIds.map((id) => `${id} (${byId.get(id)?.heightM} m, ${byId.get(id)?.heightSource})`).join("; ")
           : "sun crosses 5 deg",
-        confidence: spot.nearTrees ? "low (trees)" : spot.confidence,
+        confidence: spot.nearTrees === true ? "low (trees)" : spot.confidence,
       });
     }
   }

@@ -8,7 +8,9 @@
  *   else the OSM id "way/123" / "relation/456" (overpass-turbo's "@id" or feature id).
  * - Height priority: heights.csv measured > heights.csv heightM > OSM height >
  *   floors x 3.3 (floors from heights.csv, else building:levels).
- * - Buildings with NO height data are left OUT and listed loudly. Never defaulted.
+ * - Buildings with NO height data are left OUT and listed loudly, unless you pass
+ *   --assume-floors N: then they get N floors x 3.3 m with heightSource "assumed",
+ *   and the count is printed loudly. Any real value (csv or OSM) always wins.
  * - Appends blank rows to heights.csv for buildings it doesn't list yet; never
  *   changes rows you've entered.
  */
@@ -18,6 +20,7 @@ import {
   DEMO_OUT_DIR,
   demoBanner,
   existsSync,
+  FLOOR_HEIGHT_M,
   join,
   normalisePolygon,
   parseArgs,
@@ -46,6 +49,11 @@ const CSV_HEADER = "buildingId,floors,heightM,heightSource";
 function main() {
   const args = parseArgs();
   const demo = args.demo === true || !existsSync(PATHS.osmBuildings);
+  const assumeArg = args["assume-floors"];
+  const assumeFloors = typeof assumeArg === "string" ? Number(assumeArg) : null;
+  if (assumeArg !== undefined && !(assumeFloors !== null && Number.isInteger(assumeFloors) && assumeFloors > 0)) {
+    throw new Error("--assume-floors needs a whole number of floors, e.g. --assume-floors 3");
+  }
   const osmPath = demo ? PATHS.demoOsm : PATHS.osmBuildings;
   const heightsIn = demo ? (existsSync(join(DEMO_OUT_DIR, "heights.csv")) ? join(DEMO_OUT_DIR, "heights.csv") : PATHS.demoHeights) : PATHS.heightsCsv;
   const heightsOut = demo ? join(DEMO_OUT_DIR, "heights.csv") : PATHS.heightsCsv;
@@ -95,7 +103,10 @@ function main() {
     }
 
     const name = String(props.name ?? "");
-    const h = resolveHeight(csvById.get(id), props);
+    let h = resolveHeight(csvById.get(id), props);
+    if (!h && assumeFloors !== null) {
+      h = { heightM: Math.round(assumeFloors * FLOOR_HEIGHT_M * 100) / 100, floors: assumeFloors, heightSource: "assumed", via: `ASSUMED ${assumeFloors} floors` };
+    }
     if (!h) {
       noHeight.push({ id, name });
       continue;
@@ -131,13 +142,25 @@ function main() {
 
   console.log(`Input:  ${rel(osmPath)} (${raw.length} features), ${rel(heightsIn)} (${csv.rows.length} rows)`);
   console.log(`Output: ${rel(out)} (${built.length} buildings)\n`);
-  printTable(table, ["buildingId", "name", "floors", "heightM", "heightSource", "via", "raised"]);
+  const bySource = new Map<string, number>();
+  for (const b of built) bySource.set(b.properties.heightSource, (bySource.get(b.properties.heightSource) ?? 0) + 1);
+  console.log(`Heights by source: ${[...bySource].sort().map(([k, n]) => `${k} ${n}`).join(", ")}\n`);
+  const realRows = table.filter((r) => r.heightSource !== "assumed");
+  printTable(realRows, ["buildingId", "name", "floors", "heightM", "heightSource", "via", "raised"]);
 
   if (skipped.length) console.log(`\nSkipped ${skipped.length} non-polygon feature(s): ${skipped.join(", ")}`);
   if (geomFixed.length) console.log(`\nAuto-fixed (no action needed):\n  ${geomFixed.join("\n  ")}`);
-  if (missingRows.length) console.log(`\nAdded ${missingRows.length} blank row(s) to ${rel(heightsOut)}: fill in floors on your campus walk.`);
+  if (missingRows.length) console.log(`\nAdded ${missingRows.length} blank row(s) to ${rel(heightsOut)}: fill in floors on your walk.`);
   if (geomErrors.length) {
     banner(["GEOMETRY ERRORS: fix these footprints in geojson.io, then re-run", ...geomErrors]);
+  }
+  const assumedN = bySource.get("assumed") ?? 0;
+  if (assumedN) {
+    banner([
+      `${assumedN} of ${built.length} BUILDINGS USE AN ASSUMED HEIGHT: ${assumeFloors} floors (${(assumeFloors! * FLOOR_HEIGHT_M).toFixed(1)} m).`,
+      "Their shadows are a guess. They are not in the table above.",
+      `Replace them with real floor counts in ${rel(heightsOut)}; see engine:walk-list for which matter most.`,
+    ]);
   }
   if (noHeight.length) {
     banner([

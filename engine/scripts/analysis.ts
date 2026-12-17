@@ -4,7 +4,7 @@
  * Pure (no file I/O), so it is unit-tested.
  */
 import { isSunlit, shadingBuildings, transitionsForSpot } from "../shadow";
-import type { Building, Spot, Transition } from "../types";
+import type { Building, SpotLike, Transition } from "../types";
 import { FLOOR_HEIGHT_M } from "./lib";
 
 export const NOT_FILMABLE_RANGE_MIN = 4;
@@ -73,7 +73,7 @@ export interface SensitivityRow {
  * at -floors and +floors (x 3.3 m) and report the predicted range.
  */
 export function sensitivityForSpot(
-  spot: Spot,
+  spot: SpotLike,
   buildings: Building[],
   date: string,
   windows: [number, number][] | null,
@@ -112,7 +112,7 @@ export function sensitivityForSpot(
  * Transitions between minutes `from` and `to` only (same semantics as transitionsForSpot).
  * Used by fitHeight, which re-evaluates hundreds of heights.
  */
-export function transitionsInRange(spot: Spot, buildings: Building[], date: string, from: number, to: number): Transition[] {
+export function transitionsInRange(spot: SpotLike, buildings: Building[], date: string, from: number, to: number): Transition[] {
   const lo = Math.max(0, from);
   const hi = Math.min(1439, to);
   const out: Transition[] = [];
@@ -154,7 +154,7 @@ export interface FitResult {
  * if none hit it, the height with the smallest miss (closest to the old height on ties).
  */
 export function fitHeight(
-  spot: Spot,
+  spot: SpotLike,
   buildings: Building[],
   date: string,
   observed: number,

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { fromLocal, pointInPolygon, toLocal, type LocalPolygon } from "../geo";
-import { CAMPUS_ORIGIN } from "../types";
+import { SITE_ORIGIN } from "../types";
 
 // Test 13: geo round trip within 1 mm; pointInPolygon on an edge counts as inside.
 describe("geo (test 13)", () => {
   it("origin maps to (0, 0)", () => {
-    const p = toLocal(CAMPUS_ORIGIN.lon, CAMPUS_ORIGIN.lat);
+    const p = toLocal(SITE_ORIGIN.lon, SITE_ORIGIN.lat);
     expect(Math.abs(p.x)).toBeLessThan(1e-9);
     expect(Math.abs(p.y)).toBeLessThan(1e-9);
   });
@@ -21,7 +21,7 @@ describe("geo (test 13)", () => {
   });
 
   it("one degree of latitude is ~111.2 km north", () => {
-    const p = toLocal(CAMPUS_ORIGIN.lon, CAMPUS_ORIGIN.lat + 0.001);
+    const p = toLocal(SITE_ORIGIN.lon, SITE_ORIGIN.lat + 0.001);
     expect(p.y).toBeCloseTo(111.195, 2);
     expect(Math.abs(p.x)).toBeLessThan(1e-9);
   });

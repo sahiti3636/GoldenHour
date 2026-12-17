@@ -16,7 +16,8 @@
     "engine:sensitivity": "tsx scripts/sensitivity.ts",
     "engine:fit": "tsx scripts/fitHeight.ts",
     "engine:evidence": "tsx scripts/evidence.ts",
-    "engine:osm": "tsx scripts/osmToGeojson.ts"
+    "engine:osm": "tsx scripts/osmToGeojson.ts",
+    "engine:walk-list": "tsx scripts/walkList.ts"
   },
   "dependencies": {
     "polygon-clipping": "^0.15.7",

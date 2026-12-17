@@ -1,6 +1,6 @@
 # /engine: shadow engine (Person 1)
 
-Works out where building shadows fall on campus at any minute, and when each spot is in sun.
+Works out where building shadows fall around the demo parks (HSR Layout Sector 3, Bengaluru) at any minute, and when each bench is in sun.
 The same TypeScript runs in the browser (Vite), in AWS Lambda (Node 20, Amplify Gen 2 esbuild)
 and in Vitest. The core files (`index.ts`, `geo.ts`, `sun.ts`, `shadow.ts`, `types.ts`) use no
 Node APIs, no path aliases and no top-level await. Dependencies are `suncalc` and `polygon-clipping`.
@@ -15,7 +15,7 @@ Node APIs, no path aliases and no top-level await. Dependencies are `suncalc` an
 | `transitionsForSpot(spot, buildings, date)` | Every sun/shade change: `{minute, kind, buildingIds}`. Empty `buildingIds` means the sun crossed 5°. |
 | `shadingBuildings(spot, buildings, date, minute)` | buildingIds whose shadow covers the spot. |
 | `sunAt(date, minute)` | `{altitudeDeg, bearingDeg, shadowBearingDeg, shadowRatio}`; bearings are compass degrees. |
-| `toLocal(lon, lat)` / `fromLocal(x, y)` | Metres east/north of the campus origin, and back. |
+| `toLocal(lon, lat)` / `fromLocal(x, y)` | Metres east/north of the site origin, and back. |
 | `MIN_SUN_ALT_DEG` | `5` |
 | types | `Building`, `Spot`, `SunInterval`, `MinuteRange`, `Transition`, `ShadeReport`, … |
 
@@ -30,6 +30,7 @@ const fc = shadowPolygons(JSON.parse(buildings).features, "2026-12-19", minute);
 ```
 
 Speed with 100 buildings: about 9–13 ms per call (median, Node), so calling it on every slider move is fine.
+With the real site's 419 buildings it is slower: median ~45–50 ms, up to ~115 ms at low sun (measured in Node on a laptop; phones will be slower). Throttle the slider to one call per animation frame, or recompute on slider release. If it still feels slow on phones, tell Person 1: the engine can drop buildings that never shade a bench at the current minute.
 
 ## Conventions
 
@@ -39,7 +40,7 @@ Speed with 100 buildings: about 9–13 ms per call (median, Node), so calling it
 - **Intervals are half-open:** `startMin` is the first sunny minute and `endMin` the **first shaded
   minute**, so available minutes = `endMin - startMin`. Courtyard sunny 8:17–8:33 → `{497, 513}`.
 - **Coordinates** in files are `[lon, lat]`. Geometry is computed in local metres around the
-  campus origin **12.8447 N, 77.6632 E**.
+  site origin **12.9095 N, 77.6405 E** (centre of `data/raw/hsr_sector3.osm`), which is also where the sun is computed.
 - **The 5° rule:** below 5° of sun height everything counts as shade (shadows are over 11× the
   building height there and small errors dominate). On 19 Dec that is before ~07:03 and after ~17:31.
 - **Shadows are a sweep, not a convex hull:** footprint ∪ shifted footprint ∪ the strips between
@@ -47,12 +48,21 @@ Speed with 100 buildings: about 9–13 ms per call (median, Node), so calling it
   tank on a roof) come out right.
 - Ignored by design: trees, slope, cloud, refraction near the horizon.
 
+## Heights: what is real and what is assumed
+
+OpenStreetMap gives a level count for only 5 of the 419 buildings, so the current
+`data/buildings.geojson` assumes **3 floors (9.9 m)** for the other 414, marked
+`heightSource: "assumed"`. The sunny intervals are therefore a model estimate until those are
+replaced. Priority order for any building: measured > heights.csv floors > OSM > assumed.
+`npm run engine:walk-list` ranks the buildings: on 19 Dec, 162 of them shade a bench during
+park hours and the top 54 cause 80% of that shade, so count those first.
+
 ## Data files
 
 | File | Written by | Notes |
 |---|---|---|
-| `data/raw/osm-buildings.geojson` | `engine:osm` from an OSM download | Campus buildings plus outside buildings whose shadow can reach campus. © OpenStreetMap contributors, ODbL 1.0 |
-| `data/heights.csv` | Person 1 (by hand) | `buildingId,floors,heightM,heightSource`; `heightSource` is `osm`, `floors` or `measured` |
+| `data/raw/osm-buildings.geojson` | `engine:osm` from Person 2's `data/raw/hsr_sector3.osm` | The 419 buildings whose shadow could reach a bench during park hours if 25 m tall. © OpenStreetMap contributors, ODbL 1.0 |
+| `data/heights.csv` | Person 1 (by hand) | `buildingId,floors,heightM,heightSource`; `heightSource` is `osm`, `floors` or `measured`. Blank rows are buildings not counted yet. |
 | `data/buildings.geojson` | `engine:build-buildings` | Contract `Building` features |
 | `data/sunIntervals.json` | `engine:intervals` | Contract `SunInterval[]`, sorted by date then spotId |
 | `engine/evidence/observations.csv` | Person 1 (field work) | `spotId,date,kind,predicted,observed,tuned,photo,notes` |
@@ -62,14 +72,15 @@ Speed with 100 buildings: about 9–13 ms per call (median, Node), so calling it
 | Command | Purpose |
 |---|---|
 | `npm run engine:test` / `engine:test:tz` | All tests / the same under UTC and Los Angeles |
-| `npm run engine:build-buildings` | OSM export + heights.csv → buildings.geojson. Buildings with no height are left out and listed loudly. |
+| `npm run engine:build-buildings -- --assume-floors 3` | OSM export + heights.csv → buildings.geojson. Without the flag, buildings with no height are left out and listed loudly; with it they get 3 floors, `heightSource: "assumed"`. |
 | `npm run engine:intervals -- --dates 2026-12-17,2026-12-18` | sunIntervals.json + summary table |
 | `npm run engine:export -- --date 2026-12-17 --time 16:40` | One GeoJSON for geojson.io: shadows, buildings, spots |
 | `npm run engine:transitions -- --date D [--windows 08:00-09:00,16:30-17:00]` | Field list: sun/shade changes with the casting building |
 | `npm run engine:sensitivity -- --date D [--floors 1]` | How far each change moves at ±1 floor; over 4 min = not filmable |
 | `npm run engine:fit -- --spot S --date D --observed HH:MM [--building ID]` | Height that matches an observed edge (writes nothing) |
 | `npm run engine:evidence` | observations.csv → evidence/EVIDENCE.md |
-| `npm run engine:osm -- <map.json> ../data/raw/osm-buildings.geojson` | Rebuild the OSM export from an `api/0.6/map.json` download |
+| `npm run engine:osm` | Rebuild `osm-buildings.geojson` from Person 2's extract and spots |
+| `npm run engine:walk-list` | Rank buildings by bench-minutes they shade: which floor counts matter most |
 
 Until `data/spots.geojson` exists, the scripts use the demo fixtures in `engine/test/fixtures/` with
 demo buildings, print a DEMO banner, and write only to `engine/out/` (git-ignored).

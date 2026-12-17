@@ -5,7 +5,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Building, BuildingCollection, HeightSource, Position, Spot } from "../types";
+import type { Building, BuildingCollection, HeightSource, Position, SpotLike } from "../types";
+
+/** What the scripts keep from a spot: the fields the engine reads, plus labels for printing. */
+export type SiteSpot = SpotLike & { name: string; park?: string; openIntervals?: { startMin: number; endMin: number }[] };
 
 // ---------------------------------------------------------------- paths
 
@@ -49,7 +52,7 @@ export function banner(lines: string[]): void {
 export function demoBanner(what: string): void {
   banner([
     `DEMO DATA: ${what}`,
-    "These are synthetic fixtures, NOT the real campus.",
+    "These are synthetic fixtures, NOT the real site.",
     `Outputs go to ${rel(DEMO_OUT_DIR)}/ (git-ignored), never to /data.`,
   ]);
 }
@@ -137,6 +140,7 @@ export function parseCsv(text: string): CsvTable {
 // ---------------------------------------------------------------- heights
 
 export const FLOOR_HEIGHT_M = 3.3;
+/** Values allowed in heights.csv. "assumed" is never typed by hand: only --assume-floors sets it. */
 export const HEIGHT_SOURCES: HeightSource[] = ["osm", "floors", "measured"];
 
 export interface HeightCsvRow {
@@ -282,16 +286,17 @@ interface GeoPointFeature {
 const truthy = (v: unknown) => v === true || v === "true" || v === "yes" || v === 1 || v === "1";
 
 /**
- * Spots from a GeoJSON FeatureCollection of Points (properties carry the Spot fields)
- * or from a plain array of Spot objects with lon/lat. Throws on anything missing.
+ * Spots from a GeoJSON FeatureCollection of Points (properties carry the contract Spot
+ * fields, as in Person 2's data/spots.geojson) or a plain array of Spot objects.
+ * nearTrees may be true, false or null (not checked yet). Throws on anything missing.
  */
-export function parseSpots(json: unknown): Spot[] {
+export function parseSpots(json: unknown): SiteSpot[] {
   const items: unknown[] = Array.isArray(json)
     ? json
     : (json as { features?: unknown[] })?.features ?? [];
-  const spots: Spot[] = [];
+  const spots: SiteSpot[] = [];
   for (const it of items) {
-    const f = it as GeoPointFeature & Partial<Spot>;
+    const f = it as GeoPointFeature;
     let props: Record<string, unknown>;
     let lon: number;
     let lat: number;
@@ -304,19 +309,20 @@ export function parseSpots(json: unknown): Spot[] {
       lon = Number(props.lon);
       lat = Number(props.lat);
     }
-    const spotId = String(props.spotId ?? (f as GeoPointFeature).id ?? "");
+    const spotId = String(props.spotId ?? f.id ?? "");
     if (!spotId) throw new Error(`spot without spotId: ${JSON.stringify(props)}`);
     if (!Number.isFinite(lon) || !Number.isFinite(lat)) throw new Error(`spot ${spotId}: bad coordinates`);
     const confidence = props.confidence === "low" ? "low" : props.confidence === "checked" ? "checked" : null;
     if (!confidence) throw new Error(`spot ${spotId}: confidence must be "checked" or "low", got ${JSON.stringify(props.confidence)}`);
+    const nt = props.nearTrees;
     spots.push({
       spotId,
       name: String(props.name ?? spotId),
+      ...(props.park !== undefined ? { park: String(props.park) } : {}),
+      ...(Array.isArray(props.openIntervals) ? { openIntervals: props.openIntervals as { startMin: number; endMin: number }[] } : {}),
       lon,
       lat,
-      kind: String(props.kind ?? ""),
-      seats: typeof props.seats === "number" ? props.seats : truthy(props.seats),
-      nearTrees: truthy(props.nearTrees),
+      nearTrees: nt === null || nt === undefined ? null : truthy(nt),
       confidence,
     });
   }
@@ -324,7 +330,7 @@ export function parseSpots(json: unknown): Spot[] {
 }
 
 /** Real spots if present, else /contract/mock, else demo fixtures (with a loud banner). */
-export function loadSpots(): { spots: Spot[]; source: string; demo: boolean } {
+export function loadSpots(): { spots: SiteSpot[]; source: string; demo: boolean } {
   if (existsSync(PATHS.spots)) {
     return { spots: parseSpots(readJson(PATHS.spots)), source: rel(PATHS.spots), demo: false };
   }
@@ -342,7 +348,7 @@ export function loadSpots(): { spots: Spot[]; source: string; demo: boolean } {
 /**
  * Real /data/buildings.geojson if present, else the demo build output.
  * Pass forceDemo when the spots are demo fixtures: demo spots only make sense
- * next to demo buildings, never mixed with the real campus.
+ * next to demo buildings, never mixed with the real site.
  */
 export function loadBuildings(forceDemo = false): { buildings: Building[]; source: string; demo: boolean } {
   if (!forceDemo && existsSync(PATHS.buildings)) {

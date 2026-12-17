@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { intervalsForSpot, shadowPolygons } from "../shadow";
 import { makeBuilding, makeSpot, rect } from "./fixtures/build";
 
-function campus100() {
+function site100() {
   const bs = [];
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -28,7 +28,7 @@ function campus100() {
 
 describe("benchmark (logs only)", () => {
   it("shadowPolygons, 100 buildings", () => {
-    const bs = campus100();
+    const bs = site100();
     shadowPolygons(bs, "2026-12-19", 500); // warm-up, fills the local-metre cache
     const minutes = [440, 480, 500, 540, 600, 735, 900, 990, 1020, 1040];
     const times: Record<string, number[]> = { merged: [], perBuilding: [] };
@@ -50,7 +50,7 @@ describe("benchmark (logs only)", () => {
   });
 
   it("intervalsForSpot, 100 buildings, one spot, one day", () => {
-    const bs = campus100();
+    const bs = site100();
     const t = performance.now();
     const si = intervalsForSpot(makeSpot("s", 50, 50), bs, "2026-12-19"); // in a gap between buildings
     expect(si.intervals.length).toBeGreaterThan(0);
