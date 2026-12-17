@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GoldenHour · Swabhiman Park</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#171d27;color:#fcdfba;font:14px system-ui}
+main{display:grid;place-items:center;position:fixed;inset:0;letter-spacing:.08em}
+canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+body:after{position:fixed;inset:0;content:'';background:radial-gradient(ellipse at center,transparent 50%,rgba(5,9,21,.23));pointer-events:none}
+footer{position:fixed;bottom:max(7px,env(safe-area-inset-bottom));right:11px;font-size:10px;color:#ffffffc4;text-shadow:0 1px 4px #000,0 1px 3px #000;z-index:2}
+a{color:inherit;text-decoration:none}footer button{border:0;padding:3px;color:inherit;font:inherit;background:none;text-shadow:inherit;cursor:pointer}
+dialog{width:min(90vw,500px);border:none;background:#101822ed;color:white;border-radius:16px;padding:26px}
+dialog::backdrop{background:#070d17aa}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:64vh;overflow:auto;font:13px/1.55 system-ui}
+dialog button{padding:8px 18px;border-radius:18px;border:none;cursor:pointer}
+[hidden]{display:none!important}
+nav{position:fixed;top:max(env(safe-area-inset-top),16px);right:16px;display:flex;gap:7px;z-index:2}
+nav button,#explore a,#explore button{color:#fff;background:#122029ad;border:1px solid #fff4;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:0 14px;height:41px;gap:7px;cursor:pointer;box-shadow:0 2px 14px #1113;backdrop-filter:blur(20px);font:550 13px system-ui}
+nav button:hover,#explore a:hover,#explore button:hover{background:#101c29ea}
+nav svg,#explore svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+nav .round,#explore .round{width:41px;padding:0}
+#weather[aria-pressed=true]{background:#faf7eced;color:#26313e}
+#explore{position:fixed;bottom:max(36px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;z-index:2;white-space:nowrap}
+#road{position:absolute;left:50%;bottom:51px;transform:translateX(-50%);max-width:86vw;overflow:hidden;text-overflow:ellipsis;color:white;text-shadow:0 1px 5px #000,0 1px 8px #000;font-weight:600}
+#explore a{background:#fffcf1f0;color:#1a2634}
+#explore a:hover{background:white}
+@media(max-width:375px){#explore button,#explore a{padding:0 9px;font-size:12px}}
+</style></head>
+<body><main id="load">Swabhiman Park</main>
+<canvas id="screen" tabindex="0" aria-label="Swabhiman Park. Tap to explore, Space pauses, drag to look around, pinch to change height, double tap for daylight."></canvas>
+<nav aria-label="Scene controls">
+<button id="street" title="Go to the nearest street. You can also click anywhere in the scene."><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M8 11q4-4 8 0l-1 5h-2l-1 4-1-4H9zM5 16c-6 3 0 6 7 6s13-3 7-6"/></svg>Street</button>
+<button id="weather" class="round" aria-label="Winter fog" title="Winter fog (F)" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 11a4 4 0 0 1 2-7 5 5 0 0 1 9 2 4 4 0 0 1 4 5M3 14h13m3 0h2M6 18h15M3 22h10"/></svg></button>
+<button id="play" class="round" aria-label="Pause walk" title="Pause walk (Space)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+</nav>
+<div id="explore" hidden><span id="road"></span>
+<button id="return">← Back</button><button class="round" id="prev" aria-label="Step back"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button class="round" id="next" aria-label="Step forward"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+<a id="photos" target="_blank" rel="noopener noreferrer">Google Street View ↗</a></div>
+<footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <button onclick="document.querySelector('dialog').showModal()">Credits</button></footer>
+<dialog><pre><!--notices--></pre><form method="dialog"><button>Close</button></form></dialog>
+<script>/*bundle*/</script></body></html>
