@@ -1,0 +1,53 @@
+{
+  "description": "Worked example from the Dhoop brief, section 12. A star graph: three homes, two spots, every home joined straight to both spots. Pace is 60 m/min, so metres divide evenly into minutes. Coordinates are schematic; edge lengths are authoritative.",
+  "source": "mock: hand-made worked example, not OpenStreetMap data",
+  "request": {
+    "groupId": "example",
+    "date": "2026-12-19",
+    "breakMin": 10,
+    "currentSpotId": null,
+    "friends": [
+      { "name": "Asha",  "startNodeId": "home:asha",  "departMin": 496, "delayMin": 0, "deadlineMin": 528, "paceMPerMin": 60, "stepFree": false },
+      { "name": "Tara",  "startNodeId": "home:tara",  "departMin": 498, "delayMin": 0, "deadlineMin": 528, "paceMPerMin": 60, "stepFree": true },
+      { "name": "Kabir", "startNodeId": "home:kabir", "departMin": 495, "delayMin": 0, "deadlineMin": 528, "paceMPerMin": 60, "stepFree": false }
+    ]
+  },
+  "graph": {
+    "source": "mock: hand-made worked example, not OpenStreetMap data",
+    "nodes": [
+      { "nodeId": "home:asha",      "lon": 77.6390, "lat": 12.9110, "kind": "home", "label": "Asha's home" },
+      { "nodeId": "home:tara",      "lon": 77.6400, "lat": 12.9090, "kind": "home", "label": "Tara's home" },
+      { "nodeId": "home:kabir",     "lon": 77.6420, "lat": 12.9080, "kind": "home", "label": "Kabir's home" },
+      { "nodeId": "spot:courtyard", "lon": 77.6400, "lat": 12.9100, "kind": "spot", "label": "the courtyard" },
+      { "nodeId": "spot:garden",    "lon": 77.6415, "lat": 12.9095, "kind": "spot", "label": "the garden" }
+    ],
+    "edges": [
+      { "from": "home:asha",  "to": "spot:courtyard", "lengthM": 240, "stairs": false, "stepFree": "yes", "wayId": "mock:asha-courtyard" },
+      { "from": "home:tara",  "to": "spot:courtyard", "lengthM": 120, "stairs": false, "stepFree": "yes", "wayId": "mock:tara-courtyard" },
+      { "from": "home:kabir", "to": "spot:courtyard", "lengthM": 300, "stairs": false, "stepFree": "yes", "wayId": "mock:kabir-courtyard" },
+      { "from": "home:asha",  "to": "spot:garden",    "lengthM": 480, "stairs": false, "stepFree": "yes", "wayId": "mock:asha-garden" },
+      { "from": "home:tara",  "to": "spot:garden",    "lengthM": 420, "stairs": false, "stepFree": "yes", "wayId": "mock:tara-garden" },
+      { "from": "home:kabir", "to": "spot:garden",    "lengthM": 360, "stairs": false, "stepFree": "yes", "wayId": "mock:kabir-garden" }
+    ]
+  },
+  "spots": [
+    {
+      "spotId": "mock:courtyard", "name": "the courtyard", "park": "Example block",
+      "lon": 77.6400, "lat": 12.9100, "kind": "bench", "seats": 3,
+      "nearTrees": null, "confidence": "checked",
+      "openIntervals": [ { "startMin": 300, "endMin": 720 } ],
+      "nodeId": "spot:courtyard"
+    },
+    {
+      "spotId": "mock:garden", "name": "the garden", "park": "Example block",
+      "lon": 77.6415, "lat": 12.9095, "kind": "bench", "seats": 3,
+      "nearTrees": null, "confidence": "checked",
+      "openIntervals": [ { "startMin": 300, "endMin": 720 } ],
+      "nodeId": "spot:garden"
+    }
+  ],
+  "intervals": [
+    { "spotId": "mock:courtyard", "date": "2026-12-19", "intervals": [ { "startMin": 497, "endMin": 513 } ], "confidence": "checked" },
+    { "spotId": "mock:garden",    "date": "2026-12-19", "intervals": [ { "startMin": 505, "endMin": 522 } ], "confidence": "checked" }
+  ]
+}

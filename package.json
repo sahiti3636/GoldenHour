@@ -1,0 +1,22 @@
+{
+  "name": "dhoop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dhoop: find a sunny bench and a time a small group of older friends can all walk to. Root package for /contract, /data and /planner (Person 2).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:data": "tsx data/build.ts",
+    "scenarios": "tsx planner/scenarios.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
