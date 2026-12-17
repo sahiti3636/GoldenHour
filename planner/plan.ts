@@ -19,6 +19,14 @@
  *   spare      = available - breakMin
  *
  * Sunny intervals are never added together across a shaded gap.
+ *
+ * Choosing among feasible options:
+ *  1. The current spot (request.currentSpotId), if it still fits.
+ *  2. Otherwise the "checked" tier (Spot and SunInterval both checked), then
+ *     the low-confidence tier, each ordered by earliest start, then most
+ *     spare minutes, then spotId ascending.
+ * Spots are dropped when any friend has no allowed route, when known seats
+ * are fewer than the group, or when there is no sun record for the date.
  */
 import type { FriendPlan, Graph, Plan, PlanRequest, Spot, SunInterval } from "../contract/types.js";
 import { buildIndex, pathTo, travelFrom, type Reach } from "./route.js";
@@ -94,6 +102,8 @@ export function evaluateOptions(request: PlanRequest, reaches: Map<string, Reach
     // Drop the spot if any friend has no allowed route to it.
     const minutes = reaches.map((r) => r.get(spot.nodeId)?.minutes);
     if (minutes.some((m) => m === undefined)) continue;
+    // Too few seats for the group. Unknown seats (null) are kept.
+    if (spot.seats !== null && spot.seats < request.friends.length) continue;
     const record = sun.get(spot.spotId);
     if (!record) continue;
 
@@ -179,7 +189,14 @@ export function plan(request: PlanRequest, intervals: SunInterval[], graph: Grap
   const options = evaluateOptions(request, reaches, intervals, spots);
 
   const feasible = options.filter((o) => o.feasible).sort(compareOptions);
-  if (feasible.length > 0) return okPlan(request, reaches, feasible[0]);
+  if (feasible.length > 0) {
+    // Keep the current spot while it still fits, even if another now ranks higher.
+    const current = feasible.find((o) => o.spot.spotId === request.currentSpotId);
+    if (current) return okPlan(request, reaches, current);
+    // Prefer spots whose Spot and SunInterval are both checked; fall back to low confidence.
+    const checked = feasible.filter((o) => o.checked);
+    return okPlan(request, reaches, checked.length > 0 ? checked[0] : feasible[0]);
+  }
 
   return {
     status: "shortfall",

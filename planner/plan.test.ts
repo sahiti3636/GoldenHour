@@ -73,3 +73,105 @@ describe("plan.ts core", () => {
     expect(formatTime(1005)).toBe("4:45 pm");
   });
 });
+
+describe("plan.ts rules", () => {
+  it("test 5: step-free: a spot Tara can only reach over unchecked edges is dropped", () => {
+    const s = example();
+    // Every way into the courtyard is unchecked, so Tara (step-free) has no allowed route there.
+    for (const e of s.graph.edges) if (e.to === "spot:courtyard") e.stepFree = "unchecked";
+    expect(run(s)).toMatchObject({ status: "ok", spotId: GARDEN, meetMin: 505, leaveByMin: 520, spareMin: 5 });
+    // The same graph without the step-free need: the courtyard is back.
+    s.request.friends[1].stepFree = false;
+    expect(run(s)).toMatchObject({ status: "ok", spotId: COURTYARD });
+  });
+
+  it("test 7: keep current: a spot that still fits is kept even when another ranks higher", () => {
+    const s = example();
+    s.request.currentSpotId = GARDEN; // courtyard starts earlier (8:20) and would win a fresh plan
+    expect(run(s)).toMatchObject({ status: "ok", spotId: GARDEN, meetMin: 505, leaveByMin: 520, spareMin: 5, changed: false });
+    // Kept even when it is low confidence and a checked spot fits.
+    s.spots.find((x) => x.spotId === GARDEN)!.confidence = "low";
+    expect(run(s)).toMatchObject({ spotId: GARDEN, changed: false, lowConfidence: true });
+  });
+
+  it("switches away from a current spot that no longer fits, and says it changed", () => {
+    const s = example();
+    s.request.currentSpotId = COURTYARD;
+    s.request.breakMin = 14; // the courtyard has only 13 minutes
+    expect(run(s)).toMatchObject({ status: "ok", spotId: GARDEN, changed: true });
+  });
+
+  it("test 8: park closing: sunny until 10:20 but the park shuts at 10:00", () => {
+    const s = example();
+    for (const f of s.request.friends) { f.departMin = 570; f.deadlineMin = 660; }
+    setSun(s, COURTYARD, [[580, 620]]);                     // 9:40 to 10:20
+    s.spots.find((x) => x.spotId === COURTYARD)!.openIntervals = [{ startMin: 300, endMin: 600 }];
+    dropSun(s, GARDEN);
+    expect(run(s)).toMatchObject({ status: "ok", spotId: COURTYARD, meetMin: 580, leaveByMin: 600, spareMin: 10, limit: { kind: "closing" } });
+  });
+
+  it("never joins sun across the hours the park is shut", () => {
+    const s = example();
+    for (const f of s.request.friends) { f.departMin = 570; f.deadlineMin = 1100; }
+    setSun(s, COURTYARD, [[595, 965]]); // sunny 9:55 am to 4:05 pm, but shut 10:00 am to 4:00 pm
+    s.spots.find((x) => x.spotId === COURTYARD)!.openIntervals = [{ startMin: 300, endMin: 600 }, { startMin: 960, endMin: 1200 }];
+    dropSun(s, GARDEN);
+    expect(run(s).status).toBe("shortfall"); // 5 + 5 minutes, never 10
+    s.request.breakMin = 5;
+    expect(run(s)).toMatchObject({ status: "ok", meetMin: 595, leaveByMin: 600, spareMin: 0, limit: { kind: "closing" } });
+  });
+
+  it("on a tie for what ends the break, names the deadline before shade, and shade before closing", () => {
+    const s = example();
+    setSun(s, COURTYARD, [[497, 523]]); // sun ends exactly when Kabir must leave (528 - 5)
+    expect(run(s)).toMatchObject({ spotId: COURTYARD, leaveByMin: 523, limit: { kind: "deadline", friend: "Kabir" } });
+    const t = example();
+    for (const f of t.request.friends) { f.departMin = 570; f.deadlineMin = 660; }
+    setSun(t, COURTYARD, [[580, 600]]);
+    t.spots.find((x) => x.spotId === COURTYARD)!.openIntervals = [{ startMin: 300, endMin: 600 }];
+    dropSun(t, GARDEN);
+    expect(run(t)).toMatchObject({ leaveByMin: 600, limit: { kind: "shade" } });
+  });
+
+  it("test 9: seats: a 2-seat bench is dropped for three friends; unknown seats are kept", () => {
+    const s = example();
+    const courtyard = s.spots.find((x) => x.spotId === COURTYARD)!;
+    courtyard.seats = 2;
+    expect(run(s)).toMatchObject({ status: "ok", spotId: GARDEN });
+    courtyard.seats = null;
+    expect(run(s)).toMatchObject({ status: "ok", spotId: COURTYARD });
+    courtyard.seats = 3;
+    expect(run(s)).toMatchObject({ status: "ok", spotId: COURTYARD });
+  });
+
+  it("test 10: low confidence: only low-confidence spots fit, so the plan says lowConfidence", () => {
+    const s = example();
+    s.spots.find((x) => x.spotId === COURTYARD)!.confidence = "low";
+    s.intervals.find((x) => x.spotId === GARDEN)!.confidence = "low"; // a low sun record counts too
+    expect(run(s)).toMatchObject({ status: "ok", spotId: COURTYARD, meetMin: 500, lowConfidence: true });
+  });
+
+  it("prefers a checked spot over an earlier low-confidence one", () => {
+    const s = example();
+    s.spots.find((x) => x.spotId === COURTYARD)!.confidence = "low";
+    expect(run(s)).toMatchObject({ status: "ok", spotId: GARDEN, lowConfidence: false });
+  });
+
+  it("test 12: determinism: same input gives byte-identical output, and ties go to the smaller spotId", () => {
+    const s = example();
+    // A second bench at the courtyard with identical timings. "mock:bench-twin" sorts before "mock:courtyard".
+    const twin = { ...s.spots.find((x) => x.spotId === COURTYARD)!, spotId: "mock:bench-twin", name: "the twin bench" };
+    s.spots.push(twin);
+    s.intervals.push({ ...s.intervals.find((x) => x.spotId === COURTYARD)!, spotId: "mock:bench-twin" });
+    const before = JSON.stringify(s);
+    const a = JSON.stringify(run(s));
+    const b = JSON.stringify(run(s));
+    expect(a).toBe(b);
+    expect(JSON.stringify(s)).toBe(before); // inputs are not changed
+    expect(JSON.parse(a)).toMatchObject({ spotId: "mock:bench-twin", meetMin: 500, spareMin: 3 });
+    // Input order does not matter either.
+    const shuffled = { ...s, spots: [...s.spots].reverse(), intervals: [...s.intervals].reverse(),
+      graph: { ...s.graph, nodes: [...s.graph.nodes].reverse(), edges: [...s.graph.edges].reverse() } };
+    expect(JSON.stringify(run(shuffled))).toBe(a);
+  });
+});
