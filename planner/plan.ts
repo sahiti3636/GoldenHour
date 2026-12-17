@@ -44,6 +44,9 @@ export interface Option {
   feasible: boolean;
   spare: number;
   limit: Limit;
+  /** End of this sunny interval and of this opening interval, for explanations. */
+  sunEndMin: number;
+  openEndMin: number;
   /** Both the Spot and its SunInterval are "checked". */
   checked: boolean;
   friends: FriendTiming[];
@@ -125,6 +128,7 @@ export function evaluateOptions(request: PlanRequest, reaches: Map<string, Reach
           feasible: available >= request.breakMin,
           spare: available - request.breakMin,
           limit: limitOf(endMin, friends.map((t) => t.leaveByMin), names, s.endMin),
+          sunEndMin: s.endMin, openEndMin: open.endMin,
           checked, friends,
         });
       }
@@ -140,7 +144,7 @@ export function compareOptions(a: Option, b: Option): number {
   return a.spot.spotId < b.spot.spotId ? -1 : a.spot.spotId > b.spot.spotId ? 1 : 0;
 }
 
-// ---------------------------------------------------------------- output
+// ---------------------------------------------------------------- wording
 
 export function formatTime(min: number): string {
   const m = ((Math.round(min) % 1440) + 1440) % 1440;
@@ -148,6 +152,40 @@ export function formatTime(min: number): string {
   const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
   return `${h12}:${String(m % 60).padStart(2, "0")} ${h24 < 12 ? "am" : "pm"}`;
 }
+
+export const minutesWord = (n: number) => `${n} minute${n === 1 ? "" : "s"}`;
+export const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+/** "you", "both of you", "all three of you", "all 12 of you". */
+export function groupWord(n: number): string {
+  if (n === 1) return "you";
+  if (n === 2) return "both of you";
+  return `all ${NUMBER_WORDS[n] ?? n} of you`;
+}
+
+/** "Asha's 8-minute walk home" for the friend that sets a deadline limit. */
+export function walkHomePhrase(o: Option, names: string[]): string {
+  const i = names.indexOf(o.limit.friend!);
+  return `${o.limit.friend}'s ${o.friends[i].walkBackMin}-minute walk home`;
+}
+
+/** Sentence naming what ends an ok break, e.g. "Asha's 8-minute walk home sets that time." */
+function limitSentence(o: Option, names: string[]): string {
+  if (o.limit.kind === "deadline") return `${walkHomePhrase(o, names)} sets that time.`;
+  if (o.limit.kind === "shade") return "That is when shade reaches the bench.";
+  return "That is when the park closes.";
+}
+
+/** "shade at 8:33 am", "Asha's 8-minute walk home, which means leaving at 8:40 am", "the park closing at 10:00 am". */
+function limitPhrase(o: Option, names: string[]): string {
+  if (o.limit.kind === "deadline") return `${walkHomePhrase(o, names)}, which means leaving at ${formatTime(o.endMin)}`;
+  if (o.limit.kind === "shade") return `shade at ${formatTime(o.endMin)}`;
+  return `the park closing at ${formatTime(o.endMin)}`;
+}
+
+// ---------------------------------------------------------------- output
 
 function friendPlans(request: PlanRequest, reaches: Map<string, Reach>[], o: Option): FriendPlan[] {
   return request.friends.map((f, i) => {
@@ -163,7 +201,11 @@ function friendPlans(request: PlanRequest, reaches: Map<string, Reach>[], o: Opt
   });
 }
 
+const changedFrom = (request: PlanRequest, spotId: string | null) =>
+  request.currentSpotId !== null && request.currentSpotId !== spotId;
+
 function okPlan(request: PlanRequest, reaches: Map<string, Reach>[], o: Option): Plan {
+  const names = request.friends.map((f) => f.name);
   return {
     status: "ok",
     spotId: o.spot.spotId,
@@ -173,15 +215,75 @@ function okPlan(request: PlanRequest, reaches: Map<string, Reach>[], o: Option):
     bestBreakMin: null,
     limit: o.limit,
     lowConfidence: !o.checked,
-    changed: request.currentSpotId !== null && request.currentSpotId !== o.spot.spotId,
-    explanation: `Meet at ${o.spot.name} at ${formatTime(o.startMin)}. You can stay until ${formatTime(o.endMin)}.`,
+    changed: changedFrom(request, o.spot.spotId),
+    explanation: `Meet at ${o.spot.name} at ${formatTime(o.startMin)}. You can stay until ${formatTime(o.endMin)}. ${limitSentence(o, names)}`,
     friends: friendPlans(request, reaches, o),
+  };
+}
+
+/** Largest available time first, then earliest start, then spotId. */
+function compareShortfall(a: Option, b: Option): number {
+  if (a.available !== b.available) return b.available - a.available;
+  return compareOptions(a, b);
+}
+
+/** Why no option has any time at all, in one plain sentence. */
+function nothingFitsReason(request: PlanRequest, reaches: Map<string, Reach>[], intervals: SunInterval[], spots: Spot[]): string {
+  const n = request.friends.length;
+  const who = groupWord(n);
+  const stuck = request.friends.filter((_, i) => !spots.some((s) => reaches[i].has(s.nodeId)));
+  if (stuck.length > 0) {
+    const f = stuck[0];
+    return f.stepFree
+      ? `${f.name} needs a step-free route, and no path to a bench has been checked as step-free yet.`
+      : `${f.name} has no walking route to any bench.`;
+  }
+  const together = spots.filter((s) => reaches.every((r) => r.has(s.nodeId)));
+  if (together.length === 0) return `No bench can be reached by ${who} on routes you can use.`;
+  const seated = together.filter((s) => s.seats === null || s.seats >= n);
+  if (seated.length === 0) return `No bench that ${who} can reach has seats for ${NUMBER_WORDS[n] ?? n}.`;
+  const sunny = new Set(intervals.filter((x) => x.date === request.date).map((x) => x.spotId));
+  if (!seated.some((s) => sunny.has(s.spotId))) return `There is no sunlight information for these benches on ${request.date} yet.`;
+  return `No bench has any sunny time that ${who} can share before you need to head home.`;
+}
+
+function shortfallPlan(request: PlanRequest, reaches: Map<string, Reach>[], options: Option[], intervals: SunInterval[], spots: Spot[]): Plan {
+  const names = request.friends.map((f) => f.name);
+  const who = groupWord(names.length);
+  const best = options.filter((o) => o.available > 0).sort(compareShortfall)[0];
+  if (!best) {
+    return {
+      status: "shortfall",
+      spotId: null, meetMin: null, leaveByMin: null, spareMin: null,
+      bestBreakMin: 0, limit: null, lowConfidence: false,
+      changed: changedFrom(request, null),
+      explanation: nothingFitsReason(request, reaches, intervals, spots),
+      friends: [],
+    };
+  }
+  return {
+    status: "shortfall",
+    spotId: best.spot.spotId,
+    // The best window is given so the app can offer it; the requested break is never shortened here.
+    meetMin: best.startMin,
+    leaveByMin: best.endMin,
+    spareMin: null,
+    bestBreakMin: best.available,
+    limit: best.limit,
+    lowConfidence: !best.checked,
+    changed: changedFrom(request, best.spot.spotId),
+    explanation:
+      `No bench gives ${who} ${request.breakMin} sunny minutes. ` +
+      `The best is ${minutesWord(best.available)} at ${best.spot.name}, limited by ${limitPhrase(best, names)}.`,
+    friends: friendPlans(request, reaches, best),
   };
 }
 
 // ---------------------------------------------------------------- plan
 
-export function plan(request: PlanRequest, intervals: SunInterval[], graph: Graph, spots: Spot[]): Plan {
+/** The plan plus the evaluated options, for applyDelay's explanations. */
+export function planDetailed(request: PlanRequest, intervals: SunInterval[], graph: Graph, spots: Spot[]):
+  { plan: Plan; options: Option[] } {
   validate(request, graph);
   const ix = buildIndex(graph);
   // One search per friend, not one per bench.
@@ -192,18 +294,14 @@ export function plan(request: PlanRequest, intervals: SunInterval[], graph: Grap
   if (feasible.length > 0) {
     // Keep the current spot while it still fits, even if another now ranks higher.
     const current = feasible.find((o) => o.spot.spotId === request.currentSpotId);
-    if (current) return okPlan(request, reaches, current);
+    if (current) return { plan: okPlan(request, reaches, current), options };
     // Prefer spots whose Spot and SunInterval are both checked; fall back to low confidence.
     const checked = feasible.filter((o) => o.checked);
-    return okPlan(request, reaches, checked.length > 0 ? checked[0] : feasible[0]);
+    return { plan: okPlan(request, reaches, checked.length > 0 ? checked[0] : feasible[0]), options };
   }
+  return { plan: shortfallPlan(request, reaches, options, intervals, spots), options };
+}
 
-  return {
-    status: "shortfall",
-    spotId: null, meetMin: null, leaveByMin: null, spareMin: null,
-    bestBreakMin: 0, limit: null, lowConfidence: false,
-    changed: request.currentSpotId !== null,
-    explanation: `No bench gives everyone ${request.breakMin} sunny minutes.`,
-    friends: [],
-  };
+export function plan(request: PlanRequest, intervals: SunInterval[], graph: Graph, spots: Spot[]): Plan {
+  return planDetailed(request, intervals, graph, spots).plan;
 }

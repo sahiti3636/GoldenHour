@@ -31,7 +31,7 @@ describe("plan.ts core", () => {
     for (const f of s.request.friends) f.departMin = 480; // everyone there by 8:05
     setSun(s, COURTYARD, [[490, 496], [500, 506]]);       // 8:10-8:16 and 8:20-8:26
     dropSun(s, GARDEN);
-    expect(run(s).status).toBe("shortfall");
+    expect(run(s)).toMatchObject({ status: "shortfall", spotId: COURTYARD, bestBreakMin: 6, limit: { kind: "shade" } });
     // Each piece on its own is a valid 6-minute break.
     s.request.breakMin = 6;
     expect(run(s)).toMatchObject({ status: "ok", spotId: COURTYARD, meetMin: 490, leaveByMin: 496, spareMin: 0, limit: { kind: "shade" } });
@@ -173,5 +173,62 @@ describe("plan.ts rules", () => {
     const shuffled = { ...s, spots: [...s.spots].reverse(), intervals: [...s.intervals].reverse(),
       graph: { ...s.graph, nodes: [...s.graph.nodes].reverse(), edges: [...s.graph.edges].reverse() } };
     expect(JSON.stringify(run(shuffled))).toBe(a);
+  });
+});
+
+describe("plan.ts shortfall and explanations", () => {
+  it("test 6: no feasible spot: shortfall with the longest break, its limit, and deadlines untouched", () => {
+    const s = example();
+    s.request.breakMin = 16; // courtyard has 13 minutes, garden 15
+    const p = run(s);
+    expect(p).toMatchObject({
+      status: "shortfall", spotId: GARDEN, bestBreakMin: 15, spareMin: null,
+      meetMin: 505, leaveByMin: 520, limit: { kind: "deadline", friend: "Asha" }, changed: false,
+    });
+    expect(p.explanation).toBe(
+      "No bench gives all three of you 16 sunny minutes. " +
+      "The best is 15 minutes at the garden, limited by Asha's 8-minute walk home, which means leaving at 8:40 am.");
+    // Deadlines are never relaxed: each friend's leave-by is still deadline minus walk home.
+    expect(s.request.friends.map((f) => f.deadlineMin)).toEqual([528, 528, 528]);
+    expect(p.friends.map((f) => [f.name, f.leaveByMin, f.walkBackMin])).toEqual([["Asha", 520, 8], ["Tara", 521, 7], ["Kabir", 522, 6]]);
+  });
+
+  it("words a shade shortfall like the brief", () => {
+    const s = example();
+    s.request.breakMin = 16;
+    dropSun(s, GARDEN);
+    expect(run(s).explanation).toBe(
+      "No bench gives all three of you 16 sunny minutes. The best is 13 minutes at the courtyard, limited by shade at 8:33 am.");
+  });
+
+  it("returns spotId null and bestBreakMin 0 when nothing has any time, and says why", () => {
+    const s = example();
+    setSun(s, COURTYARD, [[400, 450]]);
+    setSun(s, GARDEN, [[400, 450]]);
+    expect(run(s)).toMatchObject({
+      status: "shortfall", spotId: null, bestBreakMin: 0, limit: null, meetMin: null, leaveByMin: null, friends: [],
+      explanation: "No bench has any sunny time that all three of you can share before you need to head home.",
+    });
+  });
+
+  it("explains a step-free dead end and missing sun data plainly", () => {
+    const s = example();
+    for (const e of s.graph.edges) e.stepFree = "unchecked";
+    expect(run(s)).toMatchObject({
+      spotId: null,
+      explanation: "Tara needs a step-free route, and no path to a bench has been checked as step-free yet.",
+    });
+    const t = example();
+    t.request.date = "2026-12-20";
+    expect(run(t).explanation).toBe("There is no sunlight information for these benches on 2026-12-20 yet.");
+  });
+
+  it("explains an ok plan with the meeting time, the end, and what sets the end", () => {
+    expect(run(example()).explanation).toBe(
+      "Meet at the courtyard at 8:20 am. You can stay until 8:33 am. That is when shade reaches the bench.");
+    const s = example();
+    dropSun(s, COURTYARD);
+    expect(run(s).explanation).toBe(
+      "Meet at the garden at 8:25 am. You can stay until 8:40 am. Asha's 8-minute walk home sets that time.");
   });
 });
