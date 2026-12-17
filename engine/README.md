@@ -68,7 +68,7 @@ hours and the top 51 cause 80% of that shade, so count those first.
 | `data/raw/satellite-heights.csv` | `engine:import-satellite` from Person 3's `hsr.json` | `buildingId,heightM,source`: 7,520 satellite heights within ~1 km. Open Buildings 2.5D Temporal, CC BY 4.0 |
 | `data/heights.csv` | Person 1 (by hand) | `buildingId,floors,heightM,heightSource`; `heightSource` is `osm`, `floors` or `measured`. Blank rows are buildings not counted yet. |
 | `data/buildings.geojson` | `engine:build-buildings` | Contract `Building` features |
-| `data/sunIntervals.json` | `engine:intervals` | Contract `SunInterval[]`, sorted by date then spotId |
+| `data/sunIntervals.json` | `engine:intervals` | Contract `SunInterval[]`, sorted by date then spotId; every day 17 Dec 2026 – 31 Jan 2027 |
 | `engine/evidence/observations.csv` | Person 1 (field work) | `spotId,date,kind,predicted,observed,tuned,photo,notes` |
 
 ## Scripts (run in `engine/`; `npm install` first)
@@ -78,7 +78,7 @@ hours and the top 51 cause 80% of that shade, so count those first.
 | `npm run engine:test` / `engine:test:tz` | All tests / the same under UTC and Los Angeles |
 | `npm run engine:import-satellite -- --from /path/to/hsr.json` | Person 3's export → `data/raw/satellite-heights.csv` (only its `ob-2023` rows) |
 | `npm run engine:build-buildings -- --assume-floors 3` | OSM export + heights.csv + satellite heights → buildings.geojson. Without the flag, buildings with no height are left out and listed loudly; with it they get 3 floors, `heightSource: "assumed"`. |
-| `npm run engine:intervals -- --dates 2026-12-17,2026-12-18` | sunIntervals.json + summary table |
+| `npm run engine:intervals` | sunIntervals.json for every day 17 Dec 2026 – 31 Jan 2027 (97 benches × 46 days, ~40 s). Other dates: `--from 2027-02-01 --to 2027-02-28` or `--dates 2026-12-17,2026-12-18` |
 | `npm run engine:export -- --date 2026-12-17 --time 16:40` | One GeoJSON for geojson.io: shadows, buildings, spots |
 | `npm run engine:transitions -- --date D [--windows 08:00-09:00,16:30-17:00]` | Field list: sun/shade changes with the casting building |
 | `npm run engine:sensitivity -- --date D [--floors 1]` | How far each change moves at ±1 floor; over 4 min = not filmable |

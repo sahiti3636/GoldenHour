@@ -15,6 +15,7 @@ import {
   satelliteHeight,
 } from "../scripts/lib";
 import type { Position } from "../types";
+import { dateRange } from "../scripts/computeIntervals";
 
 const row = (p: Partial<HeightCsvRow>): HeightCsvRow => ({ buildingId: "way/1", floors: "", heightM: "", heightSource: "", ...p });
 
@@ -129,5 +130,18 @@ describe("satellite heights (between OSM/heights.csv and --assume-floors)", () =
   it("a real OSM or heights.csv value beats the satellite (resolveHeight runs first)", () => {
     expect(resolveHeight(undefined, { "building:levels": "2" })).toMatchObject({ heightSource: "osm" });
     expect(resolveHeight(row({ floors: "4" }), {})).toMatchObject({ heightSource: "floors" });
+  });
+});
+
+describe("dateRange (engine:intervals --from/--to)", () => {
+  it("lists every day inclusive, across the year end", () => {
+    expect(dateRange("2026-12-30", "2027-01-02")).toEqual(["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"]);
+    expect(dateRange("2026-12-17", "2027-01-31")).toHaveLength(46);
+    expect(dateRange("2026-12-20", "2026-12-20")).toEqual(["2026-12-20"]);
+  });
+  it("rejects bad or reversed dates", () => {
+    expect(() => dateRange("2026-12-20", "2026-12-17")).toThrow(/before/);
+    expect(() => dateRange("2026-02-30", "2026-03-01")).toThrow(/real date/);
+    expect(() => dateRange("20-12-2026", "2026-12-21")).toThrow(/YYYY-MM-DD/);
   });
 });
