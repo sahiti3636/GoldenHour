@@ -27,6 +27,12 @@ export const shared = {
   ],
 };
 
+/** The deployed backend's settings as JSON, or "null" when there is no backend. */
+const outputs = () => {
+  const file = at('amplify_outputs.json');
+  return existsSync(file) ? JSON.stringify(JSON.parse(read(file, 'utf8'))) : 'null';
+};
+
 export async function bundle() {
   const walk = at('../simulation/dist/GoldenHour-Walk.html');
   const hasWalk = existsSync(walk);
@@ -43,7 +49,9 @@ export async function bundle() {
     target: 'es2022',
     legalComments: 'none',
     define: { WALK: String(hasWalk) },
-    banner: { js: 'const IMAGES=' + JSON.stringify(images) + ';' },
+    // amplify_outputs.json is written by `ampx pipeline-deploy` on Amplify Hosting. Without it (a local
+    // build with no backend) the app runs as before, with no sign-in.
+    banner: { js: 'const IMAGES=' + JSON.stringify(images) + ';const AMPLIFY_OUTPUTS=' + outputs() + ';' },
   });
   const fonts = [
     ['Hanken', 'hanken-grotesk', '100 900'],
@@ -54,7 +62,7 @@ export async function bundle() {
         `@font-face{font-family:${name};font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${b64(at(`node_modules/@fontsource-variable/${pkg}/files/${pkg}-latin-wght-normal.woff2`))}) format("woff2")}`,
     )
     .join('');
-  const licences = ['three', 'suncalc', 'lucide', '@fontsource-variable/hanken-grotesk', '@fontsource-variable/newsreader']
+  const licences = ['three', 'suncalc', 'lucide', '@fontsource-variable/hanken-grotesk', '@fontsource-variable/newsreader', 'aws-amplify']
     .map((n) => n + '\n' + read(at('node_modules', n, 'LICENSE'), 'utf8'))
     .join('\n\n');
   const html = read(at('index.html'), 'utf8')

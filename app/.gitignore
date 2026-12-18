@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .DS_Store
+
+# Amplify Gen 2: generated per deployment, never committed
+amplify_outputs.json
+.amplify/
