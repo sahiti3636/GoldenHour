@@ -1,0 +1,18 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+        - (cd app && npm ci)
+    build:
+      commands:
+        - (cd app && npm run build)
+  artifacts:
+    baseDirectory: app/dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - app/node_modules/**/*
