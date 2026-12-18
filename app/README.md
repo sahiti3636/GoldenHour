@@ -23,11 +23,17 @@ The browser test and stills need Chromium: `npx playwright install chromium`.
 
 ## AWS backend
 
-The backend is defined in [amplify/](amplify/) with AWS Amplify Gen 2 and deployed by Amplify Hosting on every push. `amplify.yml` in the repository root runs `npx ampx pipeline-deploy` here, then builds the website, which embeds the generated `amplify_outputs.json`.
+The backend is defined in [../amplify/](../amplify/) with AWS Amplify Gen 2 and deployed by Amplify Hosting on every push. `amplify.yml` in the repository root runs `npx ampx pipeline-deploy`, then builds this app, which embeds the generated `amplify_outputs.json`.
 
-So far it provides sign-in with Amazon Cognito: email and password, at least 8 characters, with a code emailed to confirm the address. A **Sign in** button appears on the first screen only when the app is built with a backend. A local build has none and works as before. Sign-in with an emailed code instead of a password waits for Amazon SES, which Cognito needs for it.
+With a backend the app adds, for signed-in people:
 
-Planned next: groups and live plan updates (AppSync, DynamoDB), the planner in Lambda, data files in S3, scheduled jobs (EventBridge Scheduler), address search (Location Service), emails (SES) and a CloudWatch dashboard.
+- **Sign in** with an emailed code, or with a password.
+- **Share this group**: an invite link to copy or email. Friends sign in and tap their name. Each person changes only their own details, and every change reaches the others within about a second.
+- **One plan for everyone**: Find our sunny spot and Running late ask the plan Lambda, and every phone shows the same answer.
+- **Address search** for a starting point near the parks.
+- **Emails**: "meeting moved", and "time to leave" at each person's own leave time. Each person can turn these off under Email me in their own details.
+
+A build without a backend has no sign-in button and works as before. How the backend works, how to deploy it and what it costs: [../amplify/README.md](../amplify/README.md).
 
 ## How a plan is made
 
@@ -72,7 +78,7 @@ The palette button switches between Light, Dark and Festive, with Fog as a separ
 
 - Sun times are clear-sky estimates from buildings only and have not been checked on site. Low confidence marks spots where ESA land cover shows trees around the bench.
 - The hostels and other starting points are sample locations in `src/model.ts`. Bench positions and seats come from OpenStreetMap. Spot names are descriptive.
-- Plans, delays and shade reports stay in one browser. Friends do not receive updates.
+- Without a backend, plans and delays stay in one browser. Shade reports always do.
 - Tree shadows in the 3D view are for looks. They do not change sun times.
 - Step-free is not an accessibility survey. Rounds you take alone still use the simulation's map and only avoid ways mapped as steps.
 
