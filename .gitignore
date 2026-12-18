@@ -9,3 +9,11 @@ dist/
 .env
 .env.*
 *.log
+amplify_outputs.json
+.amplify/
+
+# amplify
+amplify_outputs*
+amplifyconfiguration*
+amplify_outputs.json
+.amplify/
