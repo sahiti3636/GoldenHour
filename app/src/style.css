@@ -387,8 +387,8 @@ h3 { font-size: 14.5px; font-weight: 650; margin: 11px 0 5px; }
 .panel header { display: flex; justify-content: space-between; align-items: center; margin: 0 -10px 8px 0; }
 .panel header h2 { font-size: 19px; }
 .panel p { margin-bottom: 10px; }
-:is(#friendForm, #accountForm) > label:not(.toggle), .pair label { display: grid; gap: 5px; margin-bottom: 13px; font-size: 14px; font-weight: 600; }
-:is(#friendForm, #accountForm) :is(input:not([type='radio'], [type='checkbox']), select) { width: 100%; min-width: 0; height: 46px; border: 1px solid #cbbdb4; border-radius: 14px; background: #fffdfa; padding: 0 13px; font-size: 16px; font-weight: 450; }
+:is(#friendForm, #accountForm, #inviteForm) > label:not(.toggle), .pair label, .panel > label { display: grid; gap: 5px; margin-bottom: 13px; font-size: 14px; font-weight: 600; }
+:is(#friendForm, #accountForm, #inviteForm) :is(input:not([type='radio'], [type='checkbox']), select), #inviteLink { width: 100%; min-width: 0; height: 46px; border: 1px solid #cbbdb4; border-radius: 14px; background: #fffdfa; padding: 0 13px; font-size: 16px; font-weight: 450; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 fieldset { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; background: var(--tint); border-radius: 21px; margin-top: 27px; position: relative; }
 legend { position: absolute; top: -25px; font-size: 14px; font-weight: 600; padding: 0; }
@@ -450,3 +450,7 @@ fieldset input:focus-visible + span { outline: 2.5px solid #b87412; outline-offs
 
 /* "Email me a code instead" under the password form */
 .wide { width: 100%; margin-top: 12px; }
+
+/* The invite sheet: link, buttons, then "email it" below them */
+#inviteForm { margin-top: 18px; }
+#inviteForm .soft { width: 100%; }
