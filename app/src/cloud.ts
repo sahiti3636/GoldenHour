@@ -4,7 +4,8 @@
 // amplify_outputs.json, embedded at build time (build.mjs). A build without them, such as a local
 // one, has no backend: `online` is false, no sign-in is offered, and planning works as before.
 import { Amplify } from 'aws-amplify';
-import { autoSignIn, confirmSignUp, fetchUserAttributes, resendSignUpCode, signIn, signOut, signUp } from 'aws-amplify/auth';
+import { autoSignIn, confirmSignUp, fetchUserAttributes, getCurrentUser, resendSignUpCode, signIn, signOut, signUp } from 'aws-amplify/auth';
+import { generateClient } from 'aws-amplify/data';
 
 declare const AMPLIFY_OUTPUTS: Record<string, unknown> | null;
 
@@ -66,7 +67,187 @@ export function problem(e: unknown): string {
       InvalidPasswordException: 'Use at least 8 characters for the password.',
       LimitExceededException: 'Too many tries. Wait a few minutes, then try again.',
       UserAlreadyAuthenticatedException: 'You are already signed in.',
+      Unauthorized: 'Only the person themselves can change their details.',
     }[name] ??
     ((e as Error)?.message || 'Something went wrong. Check your connection and try again.')
   );
+}
+
+/* ------------------------------------------------------------- shared groups */
+// Groups live in AppSync + DynamoDB (../amplify/data/resource.ts). Only the group's members can read
+// them. The app keeps working from its own copy; these calls share that copy and keep it in step.
+
+/** A friend as the backend stores it. `id` is the app's friend id. */
+export type CloudFriend = {
+  id: string;
+  name: string;
+  place: string;
+  from: number;
+  until: number;
+  pace: 'Leisure' | 'Normal' | 'Brisk';
+  stepFree: boolean;
+};
+/** The shared part of a group plan. */
+export type CloudGroup = {
+  name: string;
+  date: string;
+  breakMin: number;
+  mode: 'break' | 'destination' | 'run';
+  runKm: number;
+  friends: CloudFriend[];
+};
+/** What a phone gets when anything in the group changes. `mine` lists the friend ids this person may change. */
+export type Snapshot = CloudGroup & { mine: string[]; inviteCode: string };
+export type JoinMember = { id: string; friendId: string; name: string; claimed: boolean };
+
+type Result<T> = { data: T | null; errors?: { message: string; errorType?: string }[] };
+type Row = Record<string, any>;
+type ModelApi = {
+  create(input: Row): Promise<Result<Row>>;
+  update(input: Row): Promise<Result<Row>>;
+  delete(input: Row): Promise<Result<Row>>;
+  observeQuery(opts: Row): { subscribe(o: { next(v: { items: Row[] }): void; error(e: unknown): void }): { unsubscribe(): void } };
+};
+type Client = {
+  models: Record<'Group' | 'Member', ModelApi>;
+  mutations: Record<'joinGroup' | 'claimMember', (args: Row) => Promise<Result<{ groupId: string; name: string; members: JoinMember[] }>>>;
+};
+let client: Client | null = null;
+const api = () => (client ??= generateClient() as unknown as Client);
+
+/** Throws the first error, in a form problem() can word. */
+function ok<T>(r: Result<T>): T {
+  if (r.errors?.length) {
+    const e = new Error(r.errors[0].message);
+    e.name = r.errors[0].errorType ?? 'Error';
+    throw e;
+  }
+  return r.data as T;
+}
+
+/** The signed-in person's id, as the backend's owner fields store it. */
+async function myId() {
+  const u = await getCurrentUser();
+  return `${u.userId}::${u.username}`;
+}
+
+/** A code nobody can guess: 20 letters and digits. */
+function newCode() {
+  const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+  return Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => abc[b % abc.length]).join('');
+}
+
+/** The link that opens the app and joins this group. */
+export const inviteLink = (groupId: string, code: string) =>
+  `${location.origin}${location.pathname}?join=${encodeURIComponent(groupId)}.${code}#setup`;
+
+/** Reads ?join=<groupId>.<code> from the address, and removes it so a reload does not join again. */
+export function takeInvite(): { groupId: string; code: string } | null {
+  const raw = new URLSearchParams(location.search).get('join');
+  if (!raw) return null;
+  const url = new URL(location.href);
+  url.searchParams.delete('join');
+  history.replaceState(null, '', url.pathname + url.search + url.hash);
+  const [groupId, code] = raw.split('.');
+  return groupId && code ? { groupId, code } : null;
+}
+
+const memberInput = (f: CloudFriend) => ({
+  friendId: f.id,
+  name: f.name,
+  place: f.place,
+  from: f.from,
+  until: f.until,
+  pace: f.pace,
+  stepFree: f.stepFree,
+});
+
+/** Shares a group for the first time. `you` is the friend id of the person sharing it. */
+export async function shareGroup(g: CloudGroup, you: string): Promise<{ groupId: string; link: string }> {
+  const me = await myId();
+  const inviteCode = newCode();
+  const group = ok(
+    await api().models.Group.create({
+      name: g.name, date: g.date, breakMin: g.breakMin, mode: g.mode, runKm: g.runKm, inviteCode, memberIds: [me],
+    }),
+  )!;
+  for (const f of g.friends) {
+    ok(await api().models.Member.create({ ...memberInput(f), groupId: group.id, claimed: f.id === you, memberIds: [me] }));
+  }
+  return { groupId: group.id, link: inviteLink(group.id, inviteCode) };
+}
+
+/** Joins with the code from an invite link. Returns the names to choose from. */
+export async function joinGroup(groupId: string, code: string) {
+  return ok(await api().mutations.joinGroup({ groupId, inviteCode: code }))!;
+}
+
+/** "This is me". */
+export async function claimMember(groupId: string, memberId: string) {
+  return ok(await api().mutations.claimMember({ groupId, memberId }))!;
+}
+
+/**
+ * Calls `on` with the whole group now and after every change anyone makes, usually within a second.
+ * Returns a function that stops listening.
+ */
+export function watchGroup(groupId: string, on: (s: Snapshot) => void, fail: (e: unknown) => void): () => void {
+  let group: Row | null = null,
+    members: Row[] | null = null,
+    me = '';
+  // Row ids, so changes can be sent back to the right row.
+  rows.clear();
+  const emit = () => {
+    if (!group || !members || !me) return;
+    const sorted = [...members].sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
+    for (const m of sorted) rows.set(m.friendId, m.id);
+    on({
+      name: group.name,
+      date: group.date,
+      breakMin: group.breakMin,
+      mode: group.mode ?? 'break',
+      runKm: group.runKm ?? 2,
+      inviteCode: group.inviteCode,
+      friends: sorted.map((m) => ({
+        id: m.friendId, name: m.name, place: m.place, from: m.from, until: m.until, pace: m.pace ?? 'Normal', stepFree: !!m.stepFree,
+      })),
+      mine: sorted.filter((m) => m.owner === me).map((m) => m.friendId),
+    });
+  };
+  myId().then((id) => ((me = id), emit()), fail);
+  const a = api()
+    .models.Group.observeQuery({ filter: { id: { eq: groupId } } })
+    .subscribe({ next: ({ items }) => ((group = items[0] ?? group), emit()), error: fail });
+  const b = api()
+    .models.Member.observeQuery({ filter: { groupId: { eq: groupId } } })
+    .subscribe({ next: ({ items }) => ((members = items), emit()), error: fail });
+  return () => {
+    a.unsubscribe();
+    b.unsubscribe();
+  };
+}
+/** friend id -> Member row id, for the group being watched. */
+const rows = new Map<string, string>();
+
+/** Sends what changed between `before` (the last snapshot) and `now` (this phone's copy). */
+export async function pushGroup(groupId: string, before: CloudGroup, now: CloudGroup) {
+  const top = ['name', 'date', 'breakMin', 'mode', 'runKm'] as const;
+  if (top.some((k) => before[k] !== now[k])) {
+    ok(await api().models.Group.update({ id: groupId, ...Object.fromEntries(top.map((k) => [k, now[k]])) }));
+  }
+  const old = new Map(before.friends.map((f) => [f.id, f]));
+  const me = await myId();
+  for (const f of now.friends) {
+    const was = old.get(f.id);
+    if (!was) {
+      // Who can read a new row: everyone already in the group, copied from the group itself.
+      const g = ok(await (api().models.Group as unknown as { get(k: Row): Promise<Result<Row>> }).get({ id: groupId }));
+      ok(await api().models.Member.create({ ...memberInput(f), groupId, claimed: false, memberIds: g?.memberIds ?? [me] }));
+    } else if (JSON.stringify(memberInput(was)) !== JSON.stringify(memberInput(f)) && rows.has(f.id)) {
+      ok(await api().models.Member.update({ id: rows.get(f.id), ...memberInput(f) }));
+    }
+  }
+  for (const f of before.friends) {
+    if (!now.friends.some((x) => x.id === f.id) && rows.has(f.id)) ok(await api().models.Member.delete({ id: rows.get(f.id) }));
+  }
 }

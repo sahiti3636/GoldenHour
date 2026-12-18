@@ -38,6 +38,8 @@ type Saved = {
   date: string;
   you: string;
   friends: M.Friend[];
+  /** The shared copy of this group on the backend, once shared or joined. */
+  cloud: { groupId: string; link: string } | null;
   spotId: string;
   delay: M.Delay | null;
   shorten: number | null;
@@ -76,6 +78,7 @@ const fresh = (): Saved => ({
   date: '',
   you: 'asha',
   friends: M.defaultFriends(),
+  cloud: null,
   spotId: '',
   delay: null,
   shorten: null,
@@ -99,12 +102,16 @@ if (!state.date || state.date < now.date) {
   state.live = null;
   state.solo.leave = null;
 }
-const save = () => {
+const store = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
     /* The plan still works for this visit. */
   }
+};
+const save = () => {
+  store();
+  schedulePush();
 };
 
 /** The map is showing the walk in progress instead of a plan. */
@@ -282,6 +289,7 @@ function groupForm() {
         )
         .join('')}</ul>
       <button type="button" class="soft" data-act="add"${state.friends.length >= 8 ? ' disabled' : ''}>${icon('plus')}Add friend</button>
+      ${C.online ? `<button type="button" class="soft" data-act="group-share">${icon('people')}${state.cloud ? 'Invite friends' : 'Share this group'}</button>` : ''}
       <button type="submit" class="main">${icon('sunrise', 'gold')}${cta}${icon('next')}</button>`;
 }
 function setupScreen() {
@@ -957,6 +965,155 @@ function find() {
   go('map');
 }
 
+/* ------------------------------------------------------------ shared group */
+// Sharing goes through ./cloud.ts (AppSync + DynamoDB). Each phone keeps its own copy in `state`;
+// changes are sent after a short pause and everyone's copy follows the shared one.
+
+/** What to do once sign-in succeeds: share or join. */
+let afterSignIn: (() => void) | null = null;
+/** An invite link this page was opened with. */
+let invite = C.online ? C.takeInvite() : null;
+/** The shared group as last received, and the friends this person may change. */
+let cloudCopy: C.CloudGroup | null = null;
+let stopWatch: (() => void) | null = null;
+let pushing = false,
+  pushTimer = 0;
+
+const localCopy = (): C.CloudGroup => ({
+  name: state.group,
+  date: state.date,
+  breakMin: state.breakMin,
+  mode: state.mode,
+  runKm: state.runKm,
+  friends: state.friends.map(({ id, name, place, from, until, pace, stepFree }) => ({ id, name, place, from, until, pace, stepFree })),
+});
+const same = (a: C.CloudGroup, b: C.CloudGroup) => JSON.stringify(a) === JSON.stringify(b);
+
+function useCopy(g: C.CloudGroup) {
+  Object.assign(state, { group: g.name, date: g.date, breakMin: g.breakMin, mode: g.mode, runKm: g.runKm });
+  if (g.friends.length) state.friends = g.friends.map((f) => ({ ...f }));
+  if (!state.friends.some((f) => f.id === state.you)) state.you = state.friends[0].id;
+  changed();
+  store();
+  render(true);
+}
+
+function startWatch() {
+  if (!state.cloud || !signedIn || stopWatch) return;
+  const groupId = state.cloud.groupId;
+  stopWatch = C.watchGroup(
+    groupId,
+    (snap) => {
+      const { mine: _mine, inviteCode, ...g } = snap;
+      if (state.cloud) state.cloud.link = C.inviteLink(groupId, inviteCode);
+      const first = cloudCopy === null;
+      cloudCopy = g;
+      if (pushing || same(g, localCopy())) return;
+      useCopy(g);
+      if (!first) toast('The group plan was updated.');
+    },
+    () => toast('Could not reach the shared group. Your plan still works on this phone.'),
+  );
+}
+
+function schedulePush() {
+  if (!state.cloud || !cloudCopy || !signedIn || state.alone) return;
+  clearTimeout(pushTimer);
+  pushTimer = window.setTimeout(pushNow, 700);
+}
+async function pushNow() {
+  if (!state.cloud || !cloudCopy || pushing) return;
+  const now = localCopy();
+  if (same(now, cloudCopy)) return;
+  pushing = true;
+  try {
+    await C.pushGroup(state.cloud.groupId, cloudCopy, now);
+    cloudCopy = now;
+  } catch (e) {
+    toast(C.problem(e));
+    useCopy(cloudCopy);
+  } finally {
+    pushing = false;
+  }
+}
+
+async function shareNow() {
+  if (state.cloud) return shareSheet();
+  if (state.alone) {
+    state.alone = false;
+    render(true);
+  }
+  toast('Sharing the group…');
+  try {
+    state.cloud = await C.shareGroup(localCopy(), state.you);
+    store();
+    startWatch();
+    render(true);
+    shareSheet();
+  } catch (e) {
+    toast(C.problem(e));
+  }
+}
+function shareSheet() {
+  sheet(
+    'Invite friends',
+    `<p>Send this link to your friends. They sign in, then tap their name. Everyone then sees the same plan.</p>
+    <label>Invite link<input id="inviteLink" readonly value="${esc(state.cloud?.link ?? '')}" /></label>
+    <p class="muted">Only people with this link can join. Each person can change only their own details.</p>
+    <div class="actions"><button class="line" data-act="share-leave">Stop sharing here</button><button class="main" data-act="share-copy">Copy link</button></div>`,
+  );
+}
+
+let joining: { groupId: string; name: string; members: C.JoinMember[] } | null = null;
+async function joinNow() {
+  if (!invite) return;
+  const { groupId, code } = invite;
+  invite = null;
+  try {
+    joining = { ...(await C.joinGroup(groupId, code)), groupId };
+    whoSheet();
+  } catch (e) {
+    sheet('Join a group', `<p>${esc(C.problem(e))}</p><div class="actions"><button class="main" data-act="close">Close</button></div>`);
+  }
+}
+function whoSheet(note = '') {
+  const j = joining!;
+  sheet(
+    'Which one are you?',
+    `<p>You joined <b>${esc(j.name)}</b>. Tap your name.</p>
+    <div class="people">${j.members
+      .map((m) => `<button data-act="claim" data-v="${m.id}"${m.claimed ? ' disabled' : ''}>${esc(m.name)}${m.claimed ? ' (taken)' : ''}</button>`)
+      .join('')}</div>
+    <p class="error" role="alert">${esc(note)}</p>
+    <div class="actions"><button class="line" data-act="claim" data-v="">I am not on the list</button></div>`,
+  );
+}
+async function claimNow(memberId: string) {
+  const j = joining;
+  if (!j) return;
+  try {
+    let you = '';
+    if (memberId) {
+      const r = await C.claimMember(j.groupId, memberId);
+      you = r.members.find((m) => m.id === memberId)?.friendId ?? '';
+    }
+    joining = null;
+    stopWatch?.();
+    stopWatch = null;
+    cloudCopy = null;
+    state.cloud = { groupId: j.groupId, link: '' };
+    state.alone = false;
+    if (you) state.you = you;
+    store();
+    startWatch();
+    closeSheet();
+    go('setup');
+    toast('You joined ' + j.name);
+  } catch (e) {
+    whoSheet(C.problem(e));
+  }
+}
+
 /* ------------------------------------------------------------------ sheets */
 
 let opener: HTMLElement | null = null;
@@ -1042,6 +1199,10 @@ async function submitAccount(form: HTMLFormElement) {
     closeSheet();
     if (screen === 'setup') render(true);
     toast('Signed in as ' + signedIn);
+    const next = afterSignIn;
+    afterSignIn = null;
+    if (next) next();
+    else startWatch();
   } catch (e) {
     form.querySelector('.error')!.textContent = C.problem(e);
     button.disabled = false;
@@ -1135,6 +1296,33 @@ const tune = (over: Partial<Solo>) => {
   render(true);
 };
 const actions: Record<string, (v: string) => void> = {
+  'group-share'() {
+    if (!signedIn) {
+      afterSignIn = shareNow;
+      return accountSheet('in', 'Sign in first, so your friends can join you.');
+    }
+    shareNow();
+  },
+  'share-copy'() {
+    const link = state.cloud?.link ?? '';
+    navigator.clipboard?.writeText(link).then(
+      () => toast('Link copied. Send it to your friends.'),
+      () => $<HTMLInputElement>('#inviteLink').select(),
+    );
+  },
+  'share-leave'() {
+    stopWatch?.();
+    stopWatch = null;
+    cloudCopy = null;
+    state.cloud = null;
+    store();
+    closeSheet();
+    render(true);
+    toast('This phone no longer follows the shared group.');
+  },
+  claim(v) {
+    claimNow(v);
+  },
   account: () => accountSheet(signedIn ? 'signed' : 'in'),
   'account-new': () => accountSheet('new'),
   'account-in': () => accountSheet('in'),
@@ -1142,6 +1330,9 @@ const actions: Record<string, (v: string) => void> = {
     C.logOut()
       .then(() => {
         signedIn = null;
+        stopWatch?.();
+        stopWatch = null;
+        cloudCopy = null;
         closeSheet();
         if (screen === 'setup') render(true);
         toast('Signed out');
@@ -1570,4 +1761,11 @@ go(['map', 'plan', 'short', 'spot', 'round'].includes(wanted) ? wanted : 'setup'
 C.account().then((email) => {
   signedIn = email;
   if (email && screen === 'setup') render(true);
+  if (invite) {
+    if (email) joinNow();
+    else {
+      afterSignIn = joinNow;
+      accountSheet('in', 'Sign in or create an account to join the group.');
+    }
+  } else if (email) startWatch();
 });

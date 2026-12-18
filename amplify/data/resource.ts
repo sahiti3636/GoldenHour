@@ -1,0 +1,117 @@
+import { a, defineData, type ClientSchema } from '@aws-amplify/backend';
+import { joinGroup } from '../functions/join-group/resource';
+
+/**
+ * Golden Hour's shared data. Every record carries `memberIds`: the sign-in ids of the group's members,
+ * and only they can read it. Nobody can add themselves to `memberIds`: joining goes through the
+ * joinGroup Lambda, which checks the group's invite code. The same Lambda copies a new member's id
+ * onto the group's other records.
+ */
+
+// Only the Lambda changes who is in a group. Members can read the list; the creator sets it once.
+const membersField = () =>
+  a
+    .string()
+    .array()
+    .authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['create', 'read'])]);
+
+// Who owns a row. Nobody can hand it over except the Lambda (claimMember). Members can read it,
+// so the app knows whose details each person may change. It holds a sign-in id, not a name or email.
+const ownerField = () =>
+  a.string().authorization((allow) => [allow.owner().to(['read']), allow.ownersDefinedIn('memberIds').to(['read'])]);
+
+const schema = a.schema({
+  Group: a
+    .model({
+      name: a.string().required(),
+      date: a.date().required(), // "YYYY-MM-DD"
+      breakMin: a.integer().required(),
+      mode: a.enum(['break', 'destination', 'run']),
+      runKm: a.float(),
+      /** The agreed bench, "osm:<nodeId>", or null before a plan is agreed. */
+      currentSpotId: a.string(),
+      /** Secret part of the invite link. Only members can read it. */
+      inviteCode: a.string().required(),
+      memberIds: membersField(),
+    })
+    .authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['create', 'read', 'update'])]),
+
+  Member: a
+    .model({
+      groupId: a.id().required(),
+      /** The app's id for this friend, such as "asha". */
+      friendId: a.string().required(),
+      name: a.string().required(),
+      /** Start point: one of the app's places, or "lon,lat" from an address search. */
+      place: a.string().required(),
+      from: a.integer().required(), // minutes after midnight
+      until: a.integer().required(),
+      pace: a.enum(['Leisure', 'Normal', 'Brisk']),
+      stepFree: a.boolean().required(),
+      delayMin: a.integer().default(0),
+      /** True once a signed-in person has said "this is me". */
+      claimed: a.boolean().default(false),
+      owner: ownerField(),
+      memberIds: membersField(),
+    })
+    .secondaryIndexes((index) => [index('groupId').name('byGroup')])
+    .authorization((allow) => [allow.owner(), allow.ownersDefinedIn('memberIds').to(['read'])]),
+
+  /** The latest plan from the planner. Written by the plan Lambda (Step 2). */
+  PlanRecord: a
+    .model({
+      groupId: a.id().required(),
+      plan: a.json().required(),
+      memberIds: membersField(),
+    })
+    .secondaryIndexes((index) => [index('groupId').name('byGroup')])
+    .authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['read'])]),
+
+  ShadeReport: a
+    .model({
+      groupId: a.id().required(),
+      spotId: a.string().required(),
+      date: a.date().required(),
+      minute: a.integer().required(),
+      owner: ownerField(),
+      memberIds: membersField(),
+    })
+    .secondaryIndexes((index) => [index('groupId').name('byGroup')])
+    .authorization((allow) => [allow.owner().to(['create', 'read', 'delete']), allow.ownersDefinedIn('memberIds').to(['read'])]),
+
+  /** One row of the "Which one are you?" list shown after joining. */
+  JoinMember: a.customType({
+    id: a.id().required(),
+    friendId: a.string().required(),
+    name: a.string().required(),
+    claimed: a.boolean().required(),
+  }),
+  JoinResult: a.customType({
+    groupId: a.id().required(),
+    name: a.string().required(),
+    members: a.ref('JoinMember').array().required(),
+  }),
+
+  /** Join with the code from the invite link. */
+  joinGroup: a
+    .mutation()
+    .arguments({ groupId: a.id().required(), inviteCode: a.string().required() })
+    .returns(a.ref('JoinResult'))
+    .handler(a.handler.function(joinGroup))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** "This is me": a member takes over one friend's row in the group. */
+  claimMember: a
+    .mutation()
+    .arguments({ groupId: a.id().required(), memberId: a.id().required() })
+    .returns(a.ref('JoinResult'))
+    .handler(a.handler.function(joinGroup))
+    .authorization((allow) => [allow.authenticated()]),
+});
+
+export type Schema = ClientSchema<typeof schema>;
+
+export const data = defineData({
+  schema,
+  authorizationModes: { defaultAuthorizationMode: 'userPool' },
+});
