@@ -1,4 +1,5 @@
 import * as M from './model.ts';
+import * as C from './cloud.ts';
 import { icon, logo } from './icons.ts';
 import { drawMap } from './minimap.ts';
 import type { Actor, createMap, Layers, Look, PinState } from './map3d.ts';
@@ -287,6 +288,7 @@ function setupScreen() {
   return `
   <div class="setup">
     <div class="hero" style="background-image:url(${IMAGES.dusk})">
+      ${C.online ? `<button class="account" data-act="account">${icon('person')}<span>${signedIn ? esc(signedIn) : 'Sign in'}</span></button>` : ''}
       ${logo}<p>${state.alone ? 'Find the sun. Step outside.' : 'Find the sun. Meet outdoors.'}</p>
       <div class="who" role="group" aria-label="Who is going">
         <button data-act="who" data-v="solo" aria-pressed="${state.alone}">${icon('person')}Just me</button>
@@ -995,6 +997,57 @@ function friendSheet() {
       <div class="actions">${exists && state.friends.length > 1 ? '<button type="button" class="line" data-act="remove">Remove</button>' : ''}<button class="main">Save</button></div></form>`,
   );
 }
+/* Sign-in (Amazon Cognito, through ./cloud.ts). Only offered when the app was built with a backend. */
+let signedIn: string | null = null;
+type AccountStep = 'in' | 'new' | 'confirm' | 'signed';
+let pendingLogin = { email: '', password: '' };
+function accountSheet(step: AccountStep, note = '') {
+  const email = esc(pendingLogin.email);
+  const fields = `<label>Email<input name="email" type="email" required autocomplete="email" value="${email}" /></label>
+      <label>Password<input name="password" type="password" required minlength="8" autocomplete="${step === 'new' ? 'new-password' : 'current-password'}" /></label>`;
+  const body = {
+    in: `<form id="accountForm" data-step="in">${fields}
+      <p class="muted">Signing in lets your group share one plan. Planning still works without it.</p>
+      <p class="error" role="alert">${note}</p>
+      <div class="actions"><button type="button" class="line" data-act="account-new">Create account</button><button class="main">Sign in</button></div></form>`,
+    new: `<form id="accountForm" data-step="new">${fields}
+      <p class="muted">At least 8 characters. We email you a code to confirm the address.</p>
+      <p class="error" role="alert">${note}</p>
+      <div class="actions"><button type="button" class="line" data-act="account-in">I have an account</button><button class="main">Create account</button></div></form>`,
+    confirm: `<form id="accountForm" data-step="confirm">
+      <p>We sent a code to <b>${email}</b>. Enter it here.</p>
+      <label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="8" /></label>
+      <p class="error" role="alert">${note}</p>
+      <div class="actions"><button class="main">Confirm</button></div></form>`,
+    signed: `<p>Signed in as <b>${esc(signedIn ?? '')}</b>.</p>
+      <div class="actions"><button class="line" data-act="close">Close</button><button class="main" data-act="sign-out">Sign out</button></div>`,
+  }[step];
+  sheet({ in: 'Sign in', new: 'Create account', confirm: 'Check your email', signed: 'Your account' }[step], body);
+}
+async function submitAccount(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const step = form.dataset.step as AccountStep;
+  const button = form.querySelector<HTMLButtonElement>('.main')!;
+  button.disabled = true;
+  try {
+    if (step === 'confirm') {
+      await C.confirm(pendingLogin.email, String(data.get('code')).trim(), pendingLogin.password);
+    } else {
+      pendingLogin = { email: String(data.get('email')).trim().toLowerCase(), password: String(data.get('password')) };
+      const next = step === 'new' ? await C.register(pendingLogin.email, pendingLogin.password) : await C.logIn(pendingLogin.email, pendingLogin.password);
+      if (next === 'confirm') return accountSheet('confirm');
+    }
+    signedIn = (await C.account()) ?? pendingLogin.email;
+    pendingLogin = { email: signedIn, password: '' };
+    closeSheet();
+    if (screen === 'setup') render(true);
+    toast('Signed in as ' + signedIn);
+  } catch (e) {
+    form.querySelector('.error')!.textContent = C.problem(e);
+    button.disabled = false;
+  }
+}
+
 let late: M.Delay = { id: '', min: 6 };
 function lateSheet() {
   sheet(
@@ -1082,6 +1135,19 @@ const tune = (over: Partial<Solo>) => {
   render(true);
 };
 const actions: Record<string, (v: string) => void> = {
+  account: () => accountSheet(signedIn ? 'signed' : 'in'),
+  'account-new': () => accountSheet('new'),
+  'account-in': () => accountSheet('in'),
+  'sign-out'() {
+    C.logOut()
+      .then(() => {
+        signedIn = null;
+        closeSheet();
+        if (screen === 'setup') render(true);
+        toast('Signed out');
+      })
+      .catch((e) => toast(C.problem(e)));
+  },
   go(v) {
     closeSheet();
     go(v === 'return' ? (cameFrom === 'spot' ? 'map' : cameFrom) : (v as Screen));
@@ -1402,6 +1468,7 @@ document.addEventListener('change', (e) => {
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   const form = e.target as HTMLFormElement;
+  if (form.id === 'accountForm') return void submitAccount(form);
   if (form.id !== 'friendForm') {
     if ($('#screen .error')?.textContent) return;
     return find();
@@ -1499,3 +1566,8 @@ history.replaceState(null, '', location.hash || '#setup');
 // A reload in the middle of a walk goes straight back to it.
 onWalk = !!state.live && wanted === 'map';
 go(['map', 'plan', 'short', 'spot', 'round'].includes(wanted) ? wanted : 'setup');
+// Who is signed in, when the app was built with a backend.
+C.account().then((email) => {
+  signedIn = email;
+  if (email && screen === 'setup') render(true);
+});

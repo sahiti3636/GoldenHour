@@ -241,6 +241,9 @@ h2 { font-size: 15.5px; font-weight: 670; }
 .who button { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 15px; border-radius: 18px; font-size: 14px; font-weight: 600; color: #fff; }
 .who .icon { width: 17px; height: 17px; }
 .who [aria-pressed='true'] { background: #fff6ea; color: var(--ink); }
+.hero .account { position: absolute; top: calc(var(--top) + 10px); right: 12px; display: flex; align-items: center; gap: 6px; max-width: 46%; min-height: 34px; padding: 0 12px; border-radius: 17px; background: #2a1c2570; backdrop-filter: blur(10px); color: #fff; font-size: 13px; font-weight: 600; }
+.hero .account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero .account .icon { width: 16px; height: 16px; flex: none; }
 .times-pair { display: flex; align-items: center; gap: 8px; }
 .times-pair i { font-style: normal; color: var(--muted); font-size: 14px; }
 .times-pair input { flex: 1 1 0; width: 0; min-width: 0; height: 42px; padding: 0 9px; border: 1px solid var(--line); border-radius: 21px; background: #fffdfa; font-size: 13.5px; }
@@ -384,8 +387,8 @@ h3 { font-size: 14.5px; font-weight: 650; margin: 11px 0 5px; }
 .panel header { display: flex; justify-content: space-between; align-items: center; margin: 0 -10px 8px 0; }
 .panel header h2 { font-size: 19px; }
 .panel p { margin-bottom: 10px; }
-#friendForm > label:not(.toggle), .pair label { display: grid; gap: 5px; margin-bottom: 13px; font-size: 14px; font-weight: 600; }
-#friendForm :is(input:not([type='radio'], [type='checkbox']), select) { width: 100%; min-width: 0; height: 46px; border: 1px solid #cbbdb4; border-radius: 14px; background: #fffdfa; padding: 0 13px; font-size: 16px; font-weight: 450; }
+:is(#friendForm, #accountForm) > label:not(.toggle), .pair label { display: grid; gap: 5px; margin-bottom: 13px; font-size: 14px; font-weight: 600; }
+:is(#friendForm, #accountForm) :is(input:not([type='radio'], [type='checkbox']), select) { width: 100%; min-width: 0; height: 46px; border: 1px solid #cbbdb4; border-radius: 14px; background: #fffdfa; padding: 0 13px; font-size: 16px; font-weight: 450; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 fieldset { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; background: var(--tint); border-radius: 21px; margin-top: 27px; position: relative; }
 legend { position: absolute; top: -25px; font-size: 14px; font-weight: 600; padding: 0; }

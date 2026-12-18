@@ -21,6 +21,14 @@ npm run stills         # re-render assets/ from the 3D scene
 
 The browser test and stills need Chromium: `npx playwright install chromium`.
 
+## AWS backend
+
+The backend is defined in [amplify/](amplify/) with AWS Amplify Gen 2 and deployed by Amplify Hosting on every push. `amplify.yml` in the repository root runs `npx ampx pipeline-deploy` here, then builds the website, which embeds the generated `amplify_outputs.json`.
+
+So far it provides sign-in with Amazon Cognito: email and password, at least 8 characters, with a code emailed to confirm the address. A **Sign in** button appears on the first screen only when the app is built with a backend. A local build has none and works as before. Sign-in with an emailed code instead of a password waits for Amazon SES, which Cognito needs for it.
+
+Planned next: groups and live plan updates (AppSync, DynamoDB), the planner in Lambda, data files in S3, scheduled jobs (EventBridge Scheduler), address search (Location Service), emails (SES) and a CloudWatch dashboard.
+
 ## How a plan is made
 
 Group plans come from the team planner, `plan()` and `applyDelay()` in `../planner`, through [src/shared.ts](src/shared.ts). It uses the shared walking graph and benches in `../data` and Person 1's bench sun times in `../data/sunIntervals.json`.

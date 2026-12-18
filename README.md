@@ -21,7 +21,7 @@ Demo site: HSR Layout Sector 3, Bengaluru 560102, around Swabhiman Park and the 
 | `/app` | Person 3 | The web app: group plans, going alone, 3D park, street view. See [app/README.md](app/README.md). |
 | `/simulation` | Person 3 | The 3D district model and its solar code, used by the app. See [simulation/README.md](simulation/README.md). |
 
-The brief also gave Person 3 the AWS wiring (`/amplify`, Lambda, DynamoDB). It is not built yet: the app runs entirely in the browser.
+The app is hosted on AWS Amplify Hosting, with an Amplify Gen 2 backend in [app/amplify/](app/amplify/). So far the backend provides sign-in with Amazon Cognito. Groups, live updates and the planner in Lambda come next. See [app/README.md](app/README.md#aws-backend).
 
 ## How the parts fit together
 
@@ -211,7 +211,7 @@ On Person 1's real data for 19 December, homes A, B and C never switch bench or 
 - **Tree shade is not modelled.** `nearTrees` stays `null` until someone looks.
 - **One gate may be locked.** OSM tags it `access=no`: node 11300039894, on the Twin park 2 boundary. The planner treats it as open; check it on site.
 - **Sun times cover 17 to 20 December 2026 only.** For other dates the app falls back to the simulation's own estimate. To add dates, re-run Person 1's `engine:intervals` script.
-- **No AWS yet.** Plans, delays and shade reports stay in one browser. Friends do not receive updates.
+- **Plans are not shared yet.** Sign-in works, but plans, delays and shade reports still stay in one browser, and friends do not receive updates. That comes with the next backend step (AppSync and DynamoDB).
 
 ## Credits and licences
 
