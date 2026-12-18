@@ -1,6 +1,7 @@
 import { a, defineData, type ClientSchema } from '@aws-amplify/backend';
 import { joinGroup } from '../functions/join-group/resource';
 import { planFunction } from '../functions/plan/resource';
+import { placeSearch } from '../functions/place-search/resource';
 
 /**
  * Golden Hour's shared data. Every record carries `memberIds`: the sign-in ids of the group's members,
@@ -123,6 +124,17 @@ const schema = a.schema({
     .arguments({ groupId: a.id().required(), memberId: a.id().required(), minutes: a.integer().required() })
     .returns(a.ref('PlanRecord'))
     .handler(a.handler.function(planFunction))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** An address from searchPlaces. */
+  PlaceResult: a.customType({ label: a.string().required(), lon: a.float().required(), lat: a.float().required() }),
+
+  /** Address search near the parks (Amazon Location). Signed-in users only. */
+  searchPlaces: a
+    .query()
+    .arguments({ text: a.string().required() })
+    .returns(a.ref('PlaceResult').array())
+    .handler(a.handler.function(placeSearch))
     .authorization((allow) => [allow.authenticated()]),
 
   /** Every new plan for one group. Only its members can subscribe (checked against the Group). */

@@ -74,6 +74,12 @@ if (!role) {
   check('Stranger cannot ask for a plan', c.replan === 'refused');
   check('Stranger receives no plans', c.received === 0, `${c.received} received`);
 
+  // Address search (Step 5): real addresses near the park, nothing for gibberish.
+  const places = JSON.parse(await run('places'));
+  check('Address search finds HSR Layout streets', places.found > 0, places.first);
+  check('Results are near the park (within 1.6 km)', places.found > 0 && places.farthestM < 1600, `${Math.round(places.farthestM)} m`);
+  check('Too-short searches return nothing', places.short === 0);
+
   console.log(results.every(Boolean) ? '\nAll checks passed.' : '\nSome checks failed.');
   process.exit(results.every(Boolean) ? 0 : 1);
 }
@@ -83,7 +89,7 @@ const { Amplify } = await import('aws-amplify');
 const { signIn, signOut, getCurrentUser } = await import('aws-amplify/auth');
 const { generateClient } = await import('aws-amplify/data');
 Amplify.configure(outputs);
-const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', stranger: 'C', 'stranger-watch': 'C' }[role];
+const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', stranger: 'C', 'stranger-watch': 'C', places: 'C' }[role];
 await signOut().catch(() => {});
 await signIn({ username: process.env[`GH_${user}_EMAIL`], password: process.env[`GH_${user}_PASS`] });
 const me = await getCurrentUser();
@@ -196,5 +202,13 @@ if (role === 'plan-watch' || role === 'stranger-watch') {
   sub.unsubscribe();
   if (role === 'plan-watch') say(result);
   else say({ received, replan: refused(await client.mutations.replan({ groupId })) });
+}
+if (role === 'places') {
+  const r = await client.queries.searchPlaces({ text: '27th Main Road HSR Layout' });
+  if (r.errors) throw new Error(JSON.stringify(r.errors));
+  const list = r.data ?? [];
+  const metres = (p) => Math.hypot((p.lon - 77.6405) * 111320 * Math.cos((12.9095 * Math.PI) / 180), (p.lat - 12.9095) * 110574);
+  const short = (await client.queries.searchPlaces({ text: 'ab' })).data ?? [];
+  say({ found: list.length, first: list[0]?.label ?? '', farthestM: Math.max(0, ...list.map(metres)), short: short.length });
 }
 process.exit(0);

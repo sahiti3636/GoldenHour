@@ -5,7 +5,7 @@
 // sun along a route still use the simulation's map and solar code.
 import { benches, buildings, land, roads, segDist, width } from '../../simulation/district.ts';
 import { route } from '../../simulation/promenade/path.ts';
-import { daylight, intervalsForSpot, shadowTest, sunAt, type Point } from '../../simulation/solar.ts';
+import { daylight, intervalsForSpot, local, shadowTest, sunAt, type Point } from '../../simulation/solar.ts';
 import type { PlanRequest } from '../../contract/types.ts';
 import { compareOptions, type Option } from '../../planner/plan.ts';
 import {
@@ -110,7 +110,45 @@ export const places: { name: string; p: Point }[] = [
   { name: 'East Labs', p: [318, -74] },
   { name: 'Park Gate', p: [-10, -76] },
 ];
-export const placeByName = (name: string) => places.find((p) => p.name === name) ?? places[0];
+/** A sample place, or a start point from an address search (see ensurePlace). */
+export const placeByName = (name: string) => {
+  ensurePlace(name);
+  return places.find((p) => p.name === name) ?? searched.find((p) => p.name === name) ?? places[0];
+};
+
+/*
+ * Start points from an address search (Amazon Location, through the backend). They are stored like
+ * any place name, as "Label|lon,lat", so they travel with the group to every phone and to the plan
+ * Lambda. Each is joined to the walking graph the first time it is used, by graphWithStarts.
+ */
+const searched: { name: string; p: Point }[] = [];
+/** How far from a mapped street an address may be: further than this, the walk would be a guess. */
+export const MAX_OFF_STREET_M = 300;
+export const isSearched = (place: string) => place.includes('|');
+/** The words to show for a place. */
+export const placeLabel = (place: string) => place.split('|')[0];
+/** The stored form of a searched address. */
+export const searchedPlace = (label: string, lon: number, lat: number) =>
+  `${label.replace(/\|/g, ' ').trim()}|${lon.toFixed(6)},${lat.toFixed(6)}`;
+/** Metres from a point to the nearest mapped street, as graphWithStarts would join it. */
+export function offStreetM(lon: number, lat: number) {
+  const g = graphWithStarts([{ name: 'probe', p: local([lon, lat]) }]);
+  return g.edges[g.edges.length - 1].lengthM;
+}
+/** Joins a searched start point to the walking graph, once. Sample places are joined already. */
+export function ensurePlace(place: string) {
+  if (!isSearched(place) || searched.some((p) => p.name === place)) return;
+  const [lon, lat] = place.split('|')[1].split(',').map(Number);
+  if (!Number.isFinite(lon) || !Number.isFinite(lat)) return;
+  const pl = { name: place, p: local([lon, lat]) };
+  const joined = graphWithStarts([pl]);
+  graph.nodes.push(joined.nodes[joined.nodes.length - 1]);
+  graph.edges.push(joined.edges[joined.edges.length - 1]);
+  searched.push(pl);
+  routes = router(graph);
+}
+/** A place's graph node, joining a searched place first. */
+const nodeOf = (place: string) => (ensurePlace(place), startNodeId(place));
 
 /* ------------------------------------------------------------------ routing */
 
@@ -388,7 +426,7 @@ export const activityMinutes = ({ mode, runKm, friends }: Request) =>
 
 // The shared graph, with the app's start points joined to it.
 export const graph = graphWithStarts(places);
-const routes = router(graph);
+let routes = router(graph);
 export const paceMPerMin = (pace: Pace) => speed[pace] * 60;
 /** The shared bench record, named the way the app says it mid-sentence ("the courtyard"). */
 const sharedOf = (s: Spot): SharedSpot => ({ ...sharedSpot(s.spotId), name: s.the });
@@ -419,7 +457,7 @@ export function plannerRequest(request: Request, currentSpotId: string | null = 
       used.add(name);
       return {
         name,
-        startNodeId: startNodeId(f.place),
+        startNodeId: nodeOf(f.place),
         departMin: f.from,
         delayMin: (request.delay?.id === f.id ? request.delay.min : 0) + run,
         deadlineMin: Math.max(f.until, f.from),
@@ -960,7 +998,7 @@ export function roundAt(id: string, r: RoundRequest, leave: number): Round | und
     const spot = spotById(id.slice(3));
     // The same route the plan shows, from the shared graph. The simulation's map stands in only when
     // the shared graph has no allowed route.
-    const shared = routes.walk(startNodeId(r.place), sharedSpot(spot.spotId).nodeId, paceMPerMin(r.pace), r.stepFree);
+    const shared = routes.walk(nodeOf(r.place), sharedSpot(spot.spotId).nodeId, paceMPerMin(r.pace), r.stepFree);
     const walk = shared ? { metres: shared.metres, path: shared.path } : walkTo(r.place, spot, r.stepFree);
     shape = {
       id,

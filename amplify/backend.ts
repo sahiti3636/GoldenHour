@@ -6,6 +6,8 @@ import { joinGroup } from './functions/join-group/resource';
 import { planFunction } from './functions/plan/resource';
 import { storage } from './storage/resource';
 import { sunNightly } from './functions/sun-nightly/resource';
+import { placeSearch } from './functions/place-search/resource';
+import { Stack } from 'aws-cdk-lib';
 import { CfnSchedule } from 'aws-cdk-lib/aws-scheduler';
 import { Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { BucketDeployment, Source } from 'aws-cdk-lib/aws-s3-deployment';
@@ -14,9 +16,9 @@ import { fileURLToPath } from 'node:url';
 /**
  * Golden Hour backend (Amplify Gen 2): Cognito sign-in, AppSync + DynamoDB for groups, the joinGroup
  * Lambda, the plan Lambda, S3 for the shared data files and a nightly sun-times run (EventBridge
- * Scheduler + Lambda). Lambda logs go to CloudWatch.
+ * Scheduler + Lambda) and address search (Amazon Location). Lambda logs go to CloudWatch.
  */
-const backend = defineBackend({ auth, data, joinGroup, planFunction, storage, sunNightly });
+const backend = defineBackend({ auth, data, joinGroup, planFunction, storage, sunNightly, placeSearch });
 
 // Password rule: at least 8 characters, nothing else required. Easier for older users than
 // Cognito's default (upper case, lower case, number and symbol).
@@ -123,3 +125,12 @@ new CfnSchedule(nightlyStack, 'SunNightlySchedule', {
     retryPolicy: { maximumRetryAttempts: 2, maximumEventAgeInSeconds: 3600 },
   },
 });
+
+// Address search: Amazon Location Places, text search only.
+const search = backend.placeSearch.resources.lambda;
+search.addToRolePolicy(
+  new PolicyStatement({
+    actions: ['geo-places:SearchText'],
+    resources: [`arn:aws:geo-places:${Stack.of(search).region}::provider/default`],
+  }),
+);

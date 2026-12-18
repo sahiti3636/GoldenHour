@@ -110,6 +110,7 @@ type ModelApi = {
 };
 type Client = {
   models: Record<'Group' | 'Member', ModelApi> & { PlanRecord: { get(k: Row): Promise<Result<Row>> } };
+  queries: Record<'searchPlaces', (args: Row) => Promise<Result<{ label: string; lon: number; lat: number }[]>>>;
   mutations: Record<'joinGroup' | 'claimMember', (args: Row) => Promise<Result<{ groupId: string; name: string; members: JoinMember[] }>>> &
     Record<'replan' | 'runningLate', (args: Row) => Promise<Result<Row>>>;
   subscriptions: Record<'onPlanChanged', (args: Row) => { subscribe(o: { next(v: Row): void; error(e: unknown): void }): { unsubscribe(): void } }>;
@@ -297,4 +298,11 @@ export function watchPlan(groupId: string, on: (u: PlanUpdate) => void, fail: (e
     .models.PlanRecord.get({ id: groupId })
     .then((r) => { const u = toUpdate(r.data); if (u) on(u); }, fail);
   return () => sub.unsubscribe();
+}
+
+/* ----------------------------------------------------------- address search */
+
+/** Up to 5 addresses near the parks (Amazon Location, through the backend). */
+export async function searchPlaces(text: string) {
+  return (ok(await api().queries.searchPlaces({ text })) ?? []).filter(Boolean);
 }

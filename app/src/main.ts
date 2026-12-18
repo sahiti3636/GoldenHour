@@ -283,7 +283,7 @@ function groupForm() {
       <ul class="friends">${state.friends
         .map(
           (f) => `<li><button type="button" data-act="friend" data-v="${f.id}">${monogram(f)}
-          <span><b>${nameOf(f)}</b><small>${esc(f.place)}</small></span>
+          <span><b>${nameOf(f)}</b><small>${esc(M.placeLabel(f.place))}</small></span>
           <span><b>${clock(f.from)} – ${clock(f.until)}</b><small>${f.pace} · ${f.stepFree ? 'Step-free' : 'Step-free off'}</small></span>
           ${icon('right')}</button></li>`,
         )
@@ -398,7 +398,7 @@ function planScreen() {
   if (p.shortOn) extra.push(`The map lists ${p.spot.seats} seats for ${crew().length} people.`);
   return `
   <div class="plan">${bar('map')}
-    <div class="lead"><h1>${state.alone ? 'Your walk' : 'You are ' + esc(you.name)}</h1><p>${state.alone ? `Leave at ${clock(p.arrivals[0].leave)} from ${you.place}` : `${esc(state.group || 'Your group')} · ${length} min ${run ? 'cool-down' : 'break'}`}</p></div>
+    <div class="lead"><h1>${state.alone ? 'Your walk' : 'You are ' + esc(you.name)}</h1><p>${state.alone ? `Leave at ${clock(p.arrivals[0].leave)} from ${esc(M.placeLabel(you.place))}` : `${esc(state.group || 'Your group')} · ${length} min ${run ? 'cool-down' : 'break'}`}</p></div>
     <div class="route"><canvas id="route" role="img" aria-label="Walking routes to ${p.spot.name}"></canvas><span class="pin sunny chosen" id="routePin"><span class="disc">${icon('bench')}</span><i></i></span></div>
     <div class="card">
       <button class="meet" data-act="open" data-v="${p.spot.id}">${photo(p.spot)}<span><b>${state.alone ? '' : 'Meet at '}${p.spot.name}</b><small>${state.alone ? 'You arrive' : 'Meeting'} at ${clock(p.meet)} · ${dayName(state.date)}</small></span><em>${length} min</em></button>
@@ -1171,6 +1171,63 @@ function closeSheet() {
 }
 
 let draft: M.Friend | null = null;
+
+/* Address search in the friend sheet (Amazon Location, through ./cloud.ts). */
+let found: { label: string; lon: number; lat: number; off: number }[] | null = null;
+let searchNote = '';
+function addressSearch() {
+  return `<div class="address"><label>Or search for an address<input name="address" type="search" maxlength="120" autocomplete="street-address" placeholder="House, street or landmark" /></label>
+    <button type="button" class="soft" data-act="address-search">Search</button>
+    ${searchNote ? `<p class="muted">${esc(searchNote)}</p>` : ''}
+    ${found
+      ? `<div class="results">${found
+          .map((r, i) =>
+            r.off <= M.MAX_OFF_STREET_M
+              ? `<button type="button" class="soft" data-act="address-pick" data-v="${i}">${esc(r.label)}</button>`
+              : `<button type="button" class="soft" disabled>${esc(r.label)}<small>Outside the mapped area</small></button>`,
+          )
+          .join('')}</div>`
+      : ''}</div>`;
+}
+/** Keeps what was typed in the friend sheet before it is drawn again. */
+function keepDraft() {
+  const form = document.querySelector<HTMLFormElement>('#friendForm');
+  if (!form || !draft) return;
+  const data = new FormData(form);
+  const time = (k: string, was: number) => {
+    const [h, m] = String(data.get(k) ?? '').split(':').map(Number);
+    return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : was;
+  };
+  draft = {
+    ...draft,
+    name: String(data.get('name') ?? draft.name),
+    place: String(data.get('place') ?? draft.place),
+    from: time('from', draft.from),
+    until: time('until', draft.until),
+    pace: (data.get('pace') as M.Pace) ?? draft.pace,
+    stepFree: data.has('stepFree'),
+  };
+}
+async function searchAddress() {
+  const text = document.querySelector<HTMLInputElement>('#friendForm [name=address]')?.value.trim() ?? '';
+  keepDraft();
+  if (text.length < 3) {
+    searchNote = 'Type at least 3 letters.';
+    found = null;
+    return friendSheet();
+  }
+  searchNote = 'Searching…';
+  found = null;
+  friendSheet();
+  try {
+    const list = await C.searchPlaces(text);
+    found = list.map((r) => ({ ...r, off: M.offStreetM(r.lon, r.lat) }));
+    searchNote = found.length ? 'Tap the right one.' : 'Nothing found near the parks. Try a street name or landmark.';
+  } catch (e) {
+    searchNote = C.problem(e);
+  }
+  friendSheet();
+}
 const toTime = (m: number) => [Math.floor(m / 60), m % 60].map((n) => String(n).padStart(2, '0')).join(':');
 function friendSheet() {
   const f = draft!;
@@ -1179,9 +1236,10 @@ function friendSheet() {
     exists ? 'Edit friend' : 'Add friend',
     `<form id="friendForm">
       <label>Name<input name="name" required maxlength="20" autocomplete="off" value="${esc(f.name)}" /></label>
-      <label>Starting from<select name="place">${M.places
-        .map((p) => `<option${p.name === f.place ? ' selected' : ''}>${p.name}</option>`)
+      <label>Starting from<select name="place">${[...M.places.map((p) => p.name), ...(M.isSearched(f.place) ? [f.place] : [])]
+        .map((n) => `<option value="${esc(n)}"${n === f.place ? ' selected' : ''}>${esc(M.placeLabel(n))}</option>`)
         .join('')}</select></label>
+      ${C.online && signedIn ? addressSearch() : ''}
       <div class="pair"><label>Free from<input name="from" type="time" required value="${toTime(f.from)}" /></label>
       <label>Back by<input name="until" type="time" required value="${toTime(f.until)}" /></label></div>
       <fieldset><legend>Walking pace</legend>${(['Leisure', 'Normal', 'Brisk'] as M.Pace[])
@@ -1334,6 +1392,18 @@ const tune = (over: Partial<Solo>) => {
   render(true);
 };
 const actions: Record<string, (v: string) => void> = {
+  'address-search'() {
+    searchAddress();
+  },
+  'address-pick'(v) {
+    const r = found?.[+v];
+    if (!r || !draft) return;
+    keepDraft();
+    draft.place = M.searchedPlace(r.label, r.lon, r.lat);
+    found = null;
+    searchNote = `Starting from ${r.label}.`;
+    friendSheet();
+  },
   'group-share'() {
     if (!signedIn) {
       afterSignIn = shareNow;
@@ -1526,12 +1596,16 @@ const actions: Record<string, (v: string) => void> = {
     render(true);
   },
   friend(v) {
+    found = null;
+    searchNote = '';
     draft = { ...state.friends.find((f) => f.id === v)! };
     friendSheet();
   },
   add() {
     const like = state.friends[0];
     const place = M.places.find((p) => !state.friends.some((f) => f.place === p.name)) ?? M.places[0];
+    found = null;
+    searchNote = '';
     draft = { ...like, id: 'f' + Date.now(), name: '', place: place.name, pace: 'Normal', stepFree: false };
     friendSheet();
   },
@@ -1712,6 +1786,8 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   const form = e.target as HTMLFormElement;
   if (form.id === 'accountForm') return void submitAccount(form);
+  // Enter in the address box searches; it does not save the friend.
+  if (form.id === 'friendForm' && (document.activeElement as HTMLInputElement | null)?.name === 'address') return void searchAddress();
   if (form.id !== 'friendForm') {
     if ($('#screen .error')?.textContent) return;
     return find();

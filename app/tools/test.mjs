@@ -161,3 +161,26 @@ test('a walk to a spot goes there and back', () => {
   assert.equal(r.sit.spot.id, 'garden');
   assert.equal(r.legs.length, 3);
 });
+
+/* Start points from an address search (Step 5). */
+test('a searched address keeps its words and its point', () => {
+  const s = M.searchedPlace('12, 27th Main | HSR', 77.64, 12.91);
+  assert.equal(s, '12, 27th Main   HSR|77.640000,12.910000');
+  assert.ok(M.isSearched(s) && !M.isSearched('Maple Hostel'));
+  assert.equal(M.placeLabel(s), '12, 27th Main   HSR');
+  assert.equal(M.placeLabel('Maple Hostel'), 'Maple Hostel');
+});
+test('an address near the park joins the streets; one far away is too far', () => {
+  assert.ok(M.offStreetM(77.6400, 12.9100) < M.MAX_OFF_STREET_M);
+  assert.ok(M.offStreetM(77.6600, 12.9300) > M.MAX_OFF_STREET_M);
+});
+test('the planner plans from a searched address', () => {
+  const home = M.searchedPlace('Test Road', 77.6400, 12.9100);
+  const friends = M.defaultFriends();
+  friends[0] = { ...friends[0], place: home };
+  const { request, plan } = M.sharedPlan(ask({ friends }), null);
+  assert.ok(plan && request.friends.length === friends.length);
+  const near = M.rank(ask({ friends }))[0].arrivals.find((a) => a.friend.place === home);
+  assert.ok(near && Number.isFinite(near.arrive));
+  assert.equal(M.placeByName(home).name, home);
+});
