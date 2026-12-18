@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import * as M from '../../../app/src/model.ts';
-import { replan, runningLate, type GroupRow, type MemberRow } from './core.ts';
+import { leaveTimes, replan, runningLate, type GroupRow, type MemberRow } from './core.ts';
 
 const group: GroupRow = { id: 'g1', name: 'Chai before class', date: '2026-12-17', breakMin: 10, mode: 'break', runKm: 2, currentSpotId: null };
 const members: MemberRow[] = M.defaultFriends().map((f, i) => ({
@@ -39,4 +39,17 @@ const local = M.groupPlan({ date: group.date, breakMin: 10, mode: 'break', runKm
 assert.equal(local.spotId, first.plan.spotId);
 
 assert.throws(() => runningLate(agreed, members, 'nobody', 5), /not in this group/);
+
+// Leave times: everyone arrives by the meeting, nobody leaves before they are free, and Kabir's
+// 6 late minutes push his time to leave later.
+const leaves = leaveTimes(group, members, first);
+assert.equal(Object.keys(leaves).length, members.length);
+for (const [i, m] of [...members].entries()) {
+  assert.ok(leaves[m.id] >= m.from, m.name + ' leaves before free');
+  const walk = first.plan.friends[i].arriveMin - m.from;
+  assert.ok(Math.abs(leaves[m.id] + walk - first.plan.meetMin!) < 1e-9, m.name + ' arrives as the break starts');
+}
+const lateLeaves = leaveTimes(agreed, members, late);
+assert.ok(lateLeaves[kabir.id] >= kabir.from + 6);
+console.log('leave times:', members.map((m) => `${m.name} ${M.clock(leaves[m.id])}`).join(', '));
 console.log('Plan Lambda checks passed.');

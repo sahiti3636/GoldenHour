@@ -63,7 +63,7 @@ export const handler = async (event: Event) => {
     if (!group || !(group.memberIds ?? []).includes(me)) throw new Refused('You are not in this group.');
     const rows = await members(groupId);
 
-    const { replan, runningLate, source } = await ready;
+    const { replan, runningLate, leaveTimes, source } = await ready;
     let shared;
     if (op === 'replan') shared = replan(group, rows);
     else if (op === 'runningLate') {
@@ -104,6 +104,9 @@ export const handler = async (event: Event) => {
       // Stored as a map, like Amplify stores a.json() fields; AppSync returns it as JSON.
       plan: shared,
       memberIds: group.memberIds,
+      // For the notify Lambda only (not in the GraphQL type): who asked, and when each member should leave.
+      changedBy: me,
+      leaves: leaveTimes(group, rows, shared),
       __typename: 'PlanRecord',
       createdAt: old?.createdAt ?? now,
       updatedAt: now,

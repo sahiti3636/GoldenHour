@@ -2,6 +2,7 @@ import { a, defineData, type ClientSchema } from '@aws-amplify/backend';
 import { joinGroup } from '../functions/join-group/resource';
 import { planFunction } from '../functions/plan/resource';
 import { placeSearch } from '../functions/place-search/resource';
+import { notify } from '../functions/notify/resource';
 
 /**
  * Golden Hour's shared data. Every record carries `memberIds`: the sign-in ids of the group's members,
@@ -53,6 +54,8 @@ const schema = a.schema({
       delayMin: a.integer().default(0),
       /** True once a signed-in person has said "this is me". */
       claimed: a.boolean().default(false),
+      /** Plan emails ("meeting moved", "time to leave") for the person who claimed this row. On unless turned off. */
+      emailMe: a.boolean(),
       owner: ownerField(),
       memberIds: membersField(),
     })
@@ -135,6 +138,14 @@ const schema = a.schema({
     .arguments({ text: a.string().required() })
     .returns(a.ref('PlaceResult').array())
     .handler(a.handler.function(placeSearch))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** Email the group's invite link to a friend. `origin` is the app's address, such as https://main.….amplifyapp.com. */
+  inviteByEmail: a
+    .mutation()
+    .arguments({ groupId: a.id().required(), email: a.string().required(), origin: a.string().required() })
+    .returns(a.boolean())
+    .handler(a.handler.function(notify))
     .authorization((allow) => [allow.authenticated()]),
 
   /** Every new plan for one group. Only its members can subscribe (checked against the Group). */

@@ -81,3 +81,22 @@ export function runningLate(group: GroupRow, members: MemberRow[], memberId: str
     plan,
   };
 }
+
+/**
+ * Each member's time to leave home, by Member id, for the "time to leave" email. Leaving then, they
+ * arrive as the break starts: their own start (free-from time plus any delay) moved later by the
+ * minutes they would otherwise wait at the bench. None on a shortfall.
+ */
+export function leaveTimes(group: GroupRow, members: MemberRow[], shared: SharedPlan): Record<string, number> {
+  const { plan } = shared;
+  if (plan.status !== 'ok' || plan.meetMin == null) return {};
+  const { rows } = requestOf(group, members);
+  const out: Record<string, number> = {};
+  rows.forEach((m, i) => {
+    const f = plan.friends[i];
+    if (!f) return;
+    const start = m.from + (shared.delays[m.friendId] ?? 0);
+    out[m.id] = start + Math.max(0, plan.meetMin! - f.arriveMin);
+  });
+  return out;
+}

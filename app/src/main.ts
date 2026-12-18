@@ -1006,6 +1006,10 @@ function useCopy(g: C.CloudGroup) {
   render(true);
 }
 
+/** In a shared group: the friend ids this person claimed, and those of them with plan emails off. */
+let myRows = new Set<string>();
+let emailOff = new Set<string>();
+
 function startWatch() {
   if (!state.cloud || !signedIn || stopWatch) return;
   const groupId = state.cloud.groupId;
@@ -1013,7 +1017,9 @@ function startWatch() {
   const stopGroup = C.watchGroup(
     groupId,
     (snap) => {
-      const { mine: _mine, inviteCode, ...g } = snap;
+      const { mine, inviteCode, emailOff: off, ...g } = snap;
+      myRows = new Set(mine);
+      emailOff = new Set(off);
       if (state.cloud) state.cloud.link = C.inviteLink(groupId, inviteCode);
       const first = cloudCopy === null;
       cloudCopy = g;
@@ -1098,8 +1104,29 @@ function shareSheet() {
     `<p>Send this link to your friends. They sign in, then tap their name. Everyone then sees the same plan.</p>
     <label>Invite link<input id="inviteLink" readonly value="${esc(state.cloud?.link ?? '')}" /></label>
     <p class="muted">Only people with this link can join. Each person can change only their own details.</p>
-    <div class="actions"><button class="line" data-act="share-leave">Stop sharing here</button><button class="main" data-act="share-copy">Copy link</button></div>`,
+    <div class="actions"><button class="line" data-act="share-leave">Stop sharing here</button><button class="main" data-act="share-copy">Copy link</button></div>
+    ${C.emails
+      ? `<form id="inviteForm" class="address"><label>Or email the link to a friend<input name="email" type="email" required autocomplete="off" placeholder="Their email address" /></label>
+    <button class="soft">Send invite</button><p class="muted" role="status"></p></form>`
+      : ''}`,
   );
+}
+
+async function sendInvite(form: HTMLFormElement) {
+  const input = form.querySelector<HTMLInputElement>('[name=email]')!;
+  const note = form.querySelector<HTMLElement>('[role=status]')!;
+  const button = form.querySelector<HTMLButtonElement>('button')!;
+  if (!state.cloud) return;
+  button.disabled = true;
+  note.textContent = 'Sending…';
+  try {
+    await C.inviteByEmail(state.cloud.groupId, input.value.trim());
+    note.textContent = `Sent to ${input.value.trim()}.`;
+    input.value = '';
+  } catch (e) {
+    note.textContent = C.problem(e);
+  }
+  button.disabled = false;
 }
 
 let joining: { groupId: string; name: string; members: C.JoinMember[] } | null = null;
@@ -1189,11 +1216,14 @@ function addressSearch() {
           .join('')}</div>`
       : ''}</div>`;
 }
+/** The "Email me" box as last ticked in the open friend sheet, or null before it is touched. */
+let emailWanted: boolean | null = null;
 /** Keeps what was typed in the friend sheet before it is drawn again. */
 function keepDraft() {
   const form = document.querySelector<HTMLFormElement>('#friendForm');
   if (!form || !draft) return;
   const data = new FormData(form);
+  if (form.querySelector('[name=emailMe]')) emailWanted = data.has('emailMe');
   const time = (k: string, was: number) => {
     const [h, m] = String(data.get(k) ?? '').split(':').map(Number);
     return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : was;
@@ -1246,23 +1276,42 @@ function friendSheet() {
         .map((p) => `<label><input type="radio" name="pace" value="${p}"${p === f.pace ? ' checked' : ''} /><span>${p}</span></label>`)
         .join('')}</fieldset>
       <label class="toggle"><span>Step-free route<small>Avoid mapped steps</small></span><input type="checkbox" name="stepFree"${f.stepFree ? ' checked' : ''} /></label>
+      ${C.emails && sharing() && myRows.has(f.id) && f.id === state.you
+        ? `<label class="toggle"><span>Email me<small>When the meeting moves, and when it is time to leave</small></span><input type="checkbox" name="emailMe"${emailWanted ?? !emailOff.has(f.id) ? ' checked' : ''} /></label>`
+        : ''}
       <p class="error" role="alert"></p>
       <div class="actions">${exists && state.friends.length > 1 ? '<button type="button" class="line" data-act="remove">Remove</button>' : ''}<button class="main">Save</button></div></form>`,
   );
 }
 /* Sign-in (Amazon Cognito, through ./cloud.ts). Only offered when the app was built with a backend. */
 let signedIn: string | null = null;
-type AccountStep = 'in' | 'new' | 'confirm' | 'signed';
+type AccountStep = 'in' | 'new' | 'confirm' | 'signed' | 'code-email' | 'code' | 'password';
 let pendingLogin = { email: '', password: '' };
+/** Which emailed code is pending: a sign-in code or a new account's code. */
+let codeKind: 'signin' | 'signup' = 'signin';
 function accountSheet(step: AccountStep, note = '') {
+  // With email set up, signing in is by emailed code; a password stays one tap away.
+  if (step === 'in' && C.emails) step = 'code-email';
+  if (step === 'password') step = 'in';
   const email = esc(pendingLogin.email);
   const fields = `<label>Email<input name="email" type="email" required autocomplete="email" value="${email}" /></label>
       <label>Password<input name="password" type="password" required minlength="8" autocomplete="${step === 'new' ? 'new-password' : 'current-password'}" /></label>`;
   const body = {
+    'code-email': `<form id="accountForm" data-step="code-email">
+      <label>Your email<input name="email" type="email" required autocomplete="email" value="${email}" /></label>
+      <p class="muted">We email you a code. No password needed. Signing in lets your group share one plan.</p>
+      <p class="error" role="alert">${note}</p>
+      <div class="actions"><button type="button" class="line" data-act="account-password">Use a password</button><button class="main">Email me a code</button></div></form>`,
+    code: `<form id="accountForm" data-step="code">
+      <p>We sent a code to <b>${email}</b>. Enter it here. It may take a minute to arrive.</p>
+      <label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="8" /></label>
+      <p class="error" role="alert">${note}</p>
+      <div class="actions"><button type="button" class="line" data-act="account-in">Send a new code</button><button class="main">Sign in</button></div></form>`,
     in: `<form id="accountForm" data-step="in">${fields}
       <p class="muted">Signing in lets your group share one plan. Planning still works without it.</p>
       <p class="error" role="alert">${note}</p>
-      <div class="actions"><button type="button" class="line" data-act="account-new">Create account</button><button class="main">Sign in</button></div></form>`,
+      <div class="actions"><button type="button" class="line" data-act="account-new">Create account</button><button class="main">Sign in</button></div>
+      ${C.emails ? '<button type="button" class="soft wide" data-act="account-in">Email me a code instead</button>' : ''}</form>`,
     new: `<form id="accountForm" data-step="new">${fields}
       <p class="muted">At least 8 characters. We email you a code to confirm the address.</p>
       <p class="error" role="alert">${note}</p>
@@ -1275,7 +1324,7 @@ function accountSheet(step: AccountStep, note = '') {
     signed: `<p>Signed in as <b>${esc(signedIn ?? '')}</b>.</p>
       <div class="actions"><button class="line" data-act="close">Close</button><button class="main" data-act="sign-out">Sign out</button></div>`,
   }[step];
-  sheet({ in: 'Sign in', new: 'Create account', confirm: 'Check your email', signed: 'Your account' }[step], body);
+  sheet({ in: 'Sign in', new: 'Create account', confirm: 'Check your email', signed: 'Your account', 'code-email': 'Sign in', code: 'Check your email', password: 'Sign in' }[step], body);
 }
 async function submitAccount(form: HTMLFormElement) {
   const data = new FormData(form);
@@ -1283,7 +1332,13 @@ async function submitAccount(form: HTMLFormElement) {
   const button = form.querySelector<HTMLButtonElement>('.main')!;
   button.disabled = true;
   try {
-    if (step === 'confirm') {
+    if (step === 'code-email') {
+      pendingLogin = { email: String(data.get('email')).trim().toLowerCase(), password: '' };
+      codeKind = await C.sendCode(pendingLogin.email);
+      return accountSheet('code');
+    } else if (step === 'code') {
+      await C.enterCode(pendingLogin.email, String(data.get('code')).trim(), codeKind);
+    } else if (step === 'confirm') {
       await C.confirm(pendingLogin.email, String(data.get('code')).trim(), pendingLogin.password);
     } else {
       pendingLogin = { email: String(data.get('email')).trim().toLowerCase(), password: String(data.get('password')) };
@@ -1434,6 +1489,7 @@ const actions: Record<string, (v: string) => void> = {
   account: () => accountSheet(signedIn ? 'signed' : 'in'),
   'account-new': () => accountSheet('new'),
   'account-in': () => accountSheet('in'),
+  'account-password': () => accountSheet('password'),
   'sign-out'() {
     C.logOut()
       .then(() => {
@@ -1598,6 +1654,7 @@ const actions: Record<string, (v: string) => void> = {
   friend(v) {
     found = null;
     searchNote = '';
+    emailWanted = null;
     draft = { ...state.friends.find((f) => f.id === v)! };
     friendSheet();
   },
@@ -1606,6 +1663,7 @@ const actions: Record<string, (v: string) => void> = {
     const place = M.places.find((p) => !state.friends.some((f) => f.place === p.name)) ?? M.places[0];
     found = null;
     searchNote = '';
+    emailWanted = null;
     draft = { ...like, id: 'f' + Date.now(), name: '', place: place.name, pace: 'Normal', stepFree: false };
     friendSheet();
   },
@@ -1786,6 +1844,7 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   const form = e.target as HTMLFormElement;
   if (form.id === 'accountForm') return void submitAccount(form);
+  if (form.id === 'inviteForm') return void sendInvite(form);
   // Enter in the address box searches; it does not save the friend.
   if (form.id === 'friendForm' && (document.activeElement as HTMLInputElement | null)?.name === 'address') return void searchAddress();
   if (form.id !== 'friendForm') {
@@ -1811,6 +1870,15 @@ document.addEventListener('submit', (e) => {
     form.querySelector('.error')!.textContent = problem;
     return;
   }
+  if (form.querySelector('[name=emailMe]')) {
+    const on = data.has('emailMe');
+    if (on === emailOff.has(f.id))
+      C.setEmailMe(f.id, on).then(
+        () => toast(on ? 'We will email you about this plan.' : 'No more plan emails.'),
+        (e) => toast(C.problem(e)),
+      );
+  }
+  emailWanted = null;
   const i = state.friends.findIndex((x) => x.id === f.id);
   if (i < 0) state.friends.push(f);
   else state.friends[i] = f;

@@ -4,13 +4,20 @@
 // amplify_outputs.json, embedded at build time (build.mjs). A build without them, such as a local
 // one, has no backend: `online` is false, no sign-in is offered, and planning works as before.
 import { Amplify } from 'aws-amplify';
-import { autoSignIn, confirmSignUp, fetchUserAttributes, getCurrentUser, resendSignUpCode, signIn, signOut, signUp } from 'aws-amplify/auth';
+import { autoSignIn, confirmSignIn, confirmSignUp, fetchUserAttributes, getCurrentUser, resendSignUpCode, signIn, signOut, signUp } from 'aws-amplify/auth';
 import { generateClient } from 'aws-amplify/data';
 
 declare const AMPLIFY_OUTPUTS: Record<string, unknown> | null;
 
 export const online = AMPLIFY_OUTPUTS !== null && typeof AMPLIFY_OUTPUTS === 'object' && 'auth' in AMPLIFY_OUTPUTS;
 if (online) Amplify.configure(AMPLIFY_OUTPUTS as Parameters<typeof Amplify.configure>[0]);
+
+/**
+ * True when the backend sends email (its sender address is set up): sign-in with an emailed code,
+ * invites by email, and plan emails. Otherwise password sign-in only, and invites are copied by hand.
+ */
+export const emails =
+  online && !!(AMPLIFY_OUTPUTS as { auth?: { passwordless?: { email_otp_enabled?: boolean } } }).auth?.passwordless?.email_otp_enabled;
 
 /** What the sign-in sheet shows next. */
 export type Step = 'done' | 'confirm';
@@ -50,6 +57,39 @@ export async function confirm(email: string, code: string, password: string): Pr
   const { nextStep } = await confirmSignUp({ username: email, confirmationCode: code });
   if (nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') await autoSignIn();
   else await signIn({ username: email, password });
+}
+
+/**
+ * Emails a sign-in code. An address with no account gets one, with no password: the code confirms it.
+ * Returns which kind of code was sent, for enterCode.
+ */
+export async function sendCode(email: string): Promise<'signin' | 'signup'> {
+  try {
+    await signUp({ username: email, options: { userAttributes: { email }, autoSignIn: { authFlowType: 'USER_AUTH' } } });
+    return 'signup';
+  } catch (e) {
+    if ((e as Error).name !== 'UsernameExistsException') throw e;
+  }
+  const { nextStep } = await signIn({ username: email, options: { authFlowType: 'USER_AUTH', preferredChallenge: 'EMAIL_OTP' } });
+  if (nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_EMAIL_CODE') return 'signin';
+  if (nextStep.signInStep === 'CONFIRM_SIGN_UP') {
+    // Signed up before but never confirmed.
+    await resendSignUpCode({ username: email });
+    return 'signup';
+  }
+  throw new Error('This account needs a step the app does not support yet.');
+}
+
+/** Enters the emailed code from sendCode. */
+export async function enterCode(email: string, code: string, kind: 'signin' | 'signup'): Promise<void> {
+  if (kind === 'signin') {
+    const { nextStep } = await confirmSignIn({ challengeResponse: code });
+    if (nextStep.signInStep !== 'DONE') throw new Error('That code did not work. Ask for a new one.');
+    return;
+  }
+  const { nextStep } = await confirmSignUp({ username: email, confirmationCode: code });
+  if (nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') await autoSignIn();
+  else await sendCode(email); // Confirmed, but not signed in: a fresh code signs in.
 }
 
 export const logOut = () => signOut();
@@ -97,7 +137,7 @@ export type CloudGroup = {
   friends: CloudFriend[];
 };
 /** What a phone gets when anything in the group changes. `mine` lists the friend ids this person may change. */
-export type Snapshot = CloudGroup & { mine: string[]; inviteCode: string };
+export type Snapshot = CloudGroup & { mine: string[]; inviteCode: string; emailOff: string[] };
 export type JoinMember = { id: string; friendId: string; name: string; claimed: boolean };
 
 type Result<T> = { data: T | null; errors?: { message: string; errorType?: string }[] };
@@ -112,7 +152,8 @@ type Client = {
   models: Record<'Group' | 'Member', ModelApi> & { PlanRecord: { get(k: Row): Promise<Result<Row>> } };
   queries: Record<'searchPlaces', (args: Row) => Promise<Result<{ label: string; lon: number; lat: number }[]>>>;
   mutations: Record<'joinGroup' | 'claimMember', (args: Row) => Promise<Result<{ groupId: string; name: string; members: JoinMember[] }>>> &
-    Record<'replan' | 'runningLate', (args: Row) => Promise<Result<Row>>>;
+    Record<'replan' | 'runningLate', (args: Row) => Promise<Result<Row>>> &
+    Record<'inviteByEmail', (args: Row) => Promise<Result<boolean>>>;
   subscriptions: Record<'onPlanChanged', (args: Row) => { subscribe(o: { next(v: Row): void; error(e: unknown): void }): { unsubscribe(): void } }>;
 };
 let client: Client | null = null;
@@ -204,6 +245,8 @@ export function watchGroup(groupId: string, on: (s: Snapshot) => void, fail: (e:
     if (!group || !members || !me) return;
     const sorted = [...members].sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
     for (const m of sorted) rows.set(m.friendId, m.id);
+    // AppSync returns an owner field as the user id alone, though it stores "id::username".
+    const isMine = (m: Row) => String(m.owner ?? '').split('::')[0] === me.split('::')[0];
     on({
       name: group.name,
       date: group.date,
@@ -214,7 +257,8 @@ export function watchGroup(groupId: string, on: (s: Snapshot) => void, fail: (e:
       friends: sorted.map((m) => ({
         id: m.friendId, name: m.name, place: m.place, from: m.from, until: m.until, pace: m.pace ?? 'Normal', stepFree: !!m.stepFree,
       })),
-      mine: sorted.filter((m) => m.owner === me).map((m) => m.friendId),
+      mine: sorted.filter(isMine).map((m) => m.friendId),
+      emailOff: sorted.filter((m) => isMine(m) && m.emailMe === false).map((m) => m.friendId),
     });
   };
   myId().then((id) => ((me = id), emit()), fail);
@@ -253,6 +297,17 @@ export async function pushGroup(groupId: string, before: CloudGroup, now: CloudG
   for (const f of before.friends) {
     if (!now.friends.some((x) => x.id === f.id) && rows.has(f.id)) ok(await api().models.Member.delete({ id: rows.get(f.id) }));
   }
+}
+
+/** Plan emails ("meeting moved", "time to leave") on or off, for one of your own rows. */
+export async function setEmailMe(friendId: string, on: boolean) {
+  const id = rows.get(friendId);
+  if (id) ok(await api().models.Member.update({ id, emailMe: on }));
+}
+
+/** Emails the group's invite link to a friend. The backend builds the link from the group's own code. */
+export async function inviteByEmail(groupId: string, email: string) {
+  ok(await api().mutations.inviteByEmail({ groupId, email, origin: location.origin }));
 }
 
 /* -------------------------------------------------------------- shared plans */

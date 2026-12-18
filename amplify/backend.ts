@@ -7,8 +7,12 @@ import { planFunction } from './functions/plan/resource';
 import { storage } from './storage/resource';
 import { sunNightly } from './functions/sun-nightly/resource';
 import { placeSearch } from './functions/place-search/resource';
+import { notify } from './functions/notify/resource';
+import { leaveReminder } from './functions/leave-reminder/resource';
 import { Stack } from 'aws-cdk-lib';
-import { CfnSchedule } from 'aws-cdk-lib/aws-scheduler';
+import { CfnSchedule, CfnScheduleGroup } from 'aws-cdk-lib/aws-scheduler';
+import { FilterCriteria, FilterRule, StartingPosition } from 'aws-cdk-lib/aws-lambda';
+import { DynamoEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import { Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { BucketDeployment, Source } from 'aws-cdk-lib/aws-s3-deployment';
 import { fileURLToPath } from 'node:url';
@@ -16,23 +20,23 @@ import { fileURLToPath } from 'node:url';
 /**
  * Golden Hour backend (Amplify Gen 2): Cognito sign-in, AppSync + DynamoDB for groups, the joinGroup
  * Lambda, the plan Lambda, S3 for the shared data files and a nightly sun-times run (EventBridge
- * Scheduler + Lambda) and address search (Amazon Location). Lambda logs go to CloudWatch.
+ * Scheduler + Lambda), address search (Amazon Location) and emails (SES: sign-in codes, invites,
+ * "meeting moved", "time to leave"). Lambda logs go to CloudWatch.
  */
-const backend = defineBackend({ auth, data, joinGroup, planFunction, storage, sunNightly, placeSearch });
+const backend = defineBackend({ auth, data, joinGroup, planFunction, storage, sunNightly, placeSearch, notify, leaveReminder });
 
 // Password rule: at least 8 characters, nothing else required. Easier for older users than
 // Cognito's default (upper case, lower case, number and symbol).
 const { cfnUserPool } = backend.auth.resources.cfnResources;
-cfnUserPool.policies = {
-  passwordPolicy: {
-    minimumLength: 8,
-    requireUppercase: false,
-    requireLowercase: false,
-    requireNumbers: false,
-    requireSymbols: false,
-    temporaryPasswordValidityDays: 7,
-  },
-};
+// Only the password rule is set here: the sign-in policy beside it (code sign-in) comes from ./auth/resource.ts.
+cfnUserPool.addPropertyOverride('Policies.PasswordPolicy', {
+  MinimumLength: 8,
+  RequireUppercase: false,
+  RequireLowercase: false,
+  RequireNumbers: false,
+  RequireSymbols: false,
+  TemporaryPasswordValidityDays: 7,
+});
 
 // joinGroup: least privilege. Read and update groups; find and update a group's other records.
 const tables = backend.data.resources.tables;
@@ -134,3 +138,80 @@ search.addToRolePolicy(
     resources: [`arn:aws:geo-places:${Stack.of(search).region}::provider/default`],
   }),
 );
+
+/*
+ * Emails (SES). The sender is an SES-verified address set as GOLDENHOUR_SENDER in the Amplify
+ * branch's environment variables (or the shell, for a sandbox); see ./auth/resource.ts. Without it
+ * nothing is emailed: the Lambdas are deployed but send nothing, and invites are copied by hand.
+ */
+const sender = process.env.GOLDENHOUR_SENDER?.trim() ?? '';
+const appId = process.env.AWS_APP_ID;
+const branch = process.env.AWS_BRANCH;
+const site = appId && branch ? `https://${branch}.${appId}.amplifyapp.com` : '';
+const userPool = backend.auth.resources.userPool;
+const mail = (fn: typeof backend.notify | typeof backend.leaveReminder) => {
+  fn.addEnvironment('SENDER', sender);
+  fn.addEnvironment('SITE_URL', site);
+  fn.addEnvironment('USER_POOL_ID', userPool.userPoolId);
+  fn.addEnvironment('GROUP_TABLE', tables['Group'].tableName);
+  fn.addEnvironment('MEMBER_TABLE', tables['Member'].tableName);
+  fn.addEnvironment('PLAN_TABLE', tables['PlanRecord'].tableName);
+  const role = fn.resources.lambda;
+  // Read one member's email address when sending. Nothing else in the user pool.
+  role.addToRolePolicy(new PolicyStatement({ actions: ['cognito-idp:AdminGetUser'], resources: [userPool.userPoolArn] }));
+  if (sender)
+    // Send only from GoldenHour's address. (In SES's sandbox the recipient's identity is checked too.)
+    role.addToRolePolicy(
+      new PolicyStatement({
+        actions: ['ses:SendEmail'],
+        resources: [`arn:aws:ses:${Stack.of(role).region}:${Stack.of(role).account}:identity/*`],
+        conditions: { StringEquals: { 'ses:FromAddress': sender } },
+      }),
+    );
+};
+
+// Notify: invites (AppSync) and new plans (the PlanRecord stream). It never writes PlanRecord.
+const note = backend.notify;
+mail(note);
+note.addEnvironment('APP_ID', appId ?? '');
+note.resources.lambda.addToRolePolicy(
+  // Read a group; count its invites for the daily limit.
+  new PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:UpdateItem'], resources: [tables['Group'].tableArn] }),
+);
+note.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${tables['Member'].tableArn}/index/byGroup`] }),
+);
+note.resources.lambda.addEventSource(
+  new DynamoEventSource(tables['PlanRecord'], {
+    startingPosition: StartingPosition.LATEST,
+    batchSize: 10,
+    retryAttempts: 2,
+    bisectBatchOnError: true,
+    filters: [FilterCriteria.filter({ eventName: FilterRule.or('INSERT', 'MODIFY') })],
+  }),
+);
+
+// Leave reminders: one-time schedules in their own group, deleted after they run.
+const remind = backend.leaveReminder;
+mail(remind);
+remind.resources.lambda.addToRolePolicy(
+  new PolicyStatement({
+    actions: ['dynamodb:GetItem'],
+    resources: [tables['Group'].tableArn, tables['Member'].tableArn, tables['PlanRecord'].tableArn],
+  }),
+);
+const dataStack = backend.data.stack;
+// No name given: CloudFormation makes a unique one (a schedule group name has at most 64 characters).
+const reminders = new CfnScheduleGroup(dataStack, 'LeaveReminders', {});
+const reminderRole = new Role(dataStack, 'LeaveReminderSchedulerRole', { assumedBy: new ServicePrincipal('scheduler.amazonaws.com') });
+remind.resources.lambda.grantInvoke(reminderRole);
+note.addEnvironment('SCHEDULE_GROUP', reminders.ref);
+note.addEnvironment('REMINDER_ARN', remind.resources.lambda.functionArn);
+note.addEnvironment('REMINDER_ROLE_ARN', reminderRole.roleArn);
+note.resources.lambda.addToRolePolicy(
+  new PolicyStatement({
+    actions: ['scheduler:CreateSchedule', 'scheduler:UpdateSchedule', 'scheduler:DeleteSchedule'],
+    resources: [`arn:aws:scheduler:${dataStack.region}:${dataStack.account}:schedule/${reminders.ref}/*`],
+  }),
+);
+note.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ['iam:PassRole'], resources: [reminderRole.roleArn] }));

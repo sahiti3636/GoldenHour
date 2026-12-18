@@ -74,6 +74,15 @@ if (!role) {
   check('Stranger cannot ask for a plan', c.replan === 'refused');
   check('Stranger receives no plans', c.received === 0, `${c.received} received`);
 
+  // Emails (Step 6). GH_INVITE_TO, if set, gets one real invite: use an SES-verified inbox you own.
+  const inv = JSON.parse(await run('invite', share.groupId));
+  check('Invite to a test address is refused', /does not look right/.test(inv.reserved), inv.reserved);
+  check('Invite to a malformed address is refused', /does not look right/.test(inv.bad));
+  check('Invite pointing to another website is refused', /from the GoldenHour app/.test(inv.origin));
+  if (process.env.GH_INVITE_TO) check('A real invite is sent', inv.real === 'sent', inv.real);
+  const sInv = JSON.parse(await run('stranger-invite', share.groupId));
+  check('Stranger cannot send the group\'s invite', /not in this group/.test(sInv.res), sInv.res);
+
   // Address search (Step 5): real addresses near the park, nothing for gibberish.
   const places = JSON.parse(await run('places'));
   check('Address search finds HSR Layout streets', places.found > 0, places.first);
@@ -89,7 +98,7 @@ const { Amplify } = await import('aws-amplify');
 const { signIn, signOut, getCurrentUser } = await import('aws-amplify/auth');
 const { generateClient } = await import('aws-amplify/data');
 Amplify.configure(outputs);
-const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', stranger: 'C', 'stranger-watch': 'C', places: 'C' }[role];
+const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', stranger: 'C', 'stranger-watch': 'C', places: 'C', invite: 'A', 'stranger-invite': 'C' }[role];
 await signOut().catch(() => {});
 await signIn({ username: process.env[`GH_${user}_EMAIL`], password: process.env[`GH_${user}_PASS`] });
 const me = await getCurrentUser();
@@ -202,6 +211,21 @@ if (role === 'plan-watch' || role === 'stranger-watch') {
   sub.unsubscribe();
   if (role === 'plan-watch') say(result);
   else say({ received, replan: refused(await client.mutations.replan({ groupId })) });
+}
+if (role === 'invite' || role === 'stranger-invite') {
+  const groupId = rest[0];
+  const msg = async (email, origin = 'http://127.0.0.1:5181') => {
+    const r = await client.mutations.inviteByEmail({ groupId, email, origin });
+    return r.errors?.length ? r.errors[0].message : r.data ? 'sent' : 'nothing';
+  };
+  if (role === 'stranger-invite') say({ res: await msg('friend@gmail.com') });
+  else
+    say({
+      reserved: await msg('someone@example.com'),
+      bad: await msg('not an email'),
+      origin: await msg('friend@gmail.com', 'https://evil.example.net'),
+      real: process.env.GH_INVITE_TO ? await msg(process.env.GH_INVITE_TO) : 'skipped',
+    });
 }
 if (role === 'places') {
   const r = await client.queries.searchPlaces({ text: '27th Main Road HSR Layout' });
