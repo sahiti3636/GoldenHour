@@ -11,6 +11,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build:data": "tsx data/build.ts",
+    "build": "cd app && npm ci && npm run build && rm -rf ../dist && cp -r dist ../dist",
     "scenarios": "tsx planner/scenarios.ts"
   },
   "devDependencies": {
