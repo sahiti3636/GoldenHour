@@ -16,6 +16,7 @@ import { DynamoEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import { Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { BucketDeployment, Source } from 'aws-cdk-lib/aws-s3-deployment';
 import { fileURLToPath } from 'node:url';
+import { addDashboard } from './monitoring';
 
 /**
  * Golden Hour backend (Amplify Gen 2): Cognito sign-in, AppSync + DynamoDB for groups, the joinGroup
@@ -215,3 +216,21 @@ note.resources.lambda.addToRolePolicy(
   }),
 );
 note.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ['iam:PassRole'], resources: [reminderRole.roleArn] }));
+
+// Step 7: a CloudWatch dashboard for this deployment (see ./monitoring.ts).
+addDashboard({
+  stack: backend.createStack('monitoring'),
+  name: `GoldenHour-${branch ?? 'sandbox'}`,
+  lambdas: {
+    plan: backend.planFunction.resources.lambda,
+    join: backend.joinGroup.resources.lambda,
+    notify: note.resources.lambda,
+    reminder: remind.resources.lambda,
+    search: backend.placeSearch.resources.lambda,
+    nightly: backend.sunNightly.resources.lambda,
+  },
+  apiId: backend.data.resources.graphqlApi.apiId,
+  userPoolId: userPool.userPoolId,
+  userPoolClientId: backend.auth.resources.userPoolClient.userPoolClientId,
+  reminderGroup: reminders.ref,
+});
