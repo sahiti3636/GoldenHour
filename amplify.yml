@@ -1,14 +1,26 @@
 version: 1
 backend:
   phases:
+    preBuild:
+      commands:
+        - nvm install 22
+        - nvm use 22
     build:
       commands:
+        # npm ci cannot install @aws-amplify/backend: its bundled dependencies disagree with each other
+        # (checked with npm 10 and 11), so the root uses npm install with the committed lock file.
         - npm install --no-audit --no-fund
         - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
 frontend:
   phases:
+    preBuild:
+      commands:
+        - nvm install 22
+        - nvm use 22
     build:
       commands:
+        # Builds simulation/ and app/ with npm ci, then copies app/dist to dist/.
+        # app/build.mjs embeds the amplify_outputs.json that pipeline-deploy wrote to the repo root.
         - npm run build
   artifacts:
     baseDirectory: dist

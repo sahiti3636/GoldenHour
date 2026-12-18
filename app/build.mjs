@@ -27,10 +27,13 @@ export const shared = {
   ],
 };
 
-/** The deployed backend's settings as JSON, or "null" when there is no backend. */
+/**
+ * The deployed backend's settings as JSON, or "null" when there is no backend.
+ * `ampx pipeline-deploy` and `ampx sandbox` write amplify_outputs.json to the repo root; a copy in app/ wins.
+ */
 const outputs = () => {
-  const file = at('amplify_outputs.json');
-  return existsSync(file) ? JSON.stringify(JSON.parse(read(file, 'utf8'))) : 'null';
+  const file = [at('amplify_outputs.json'), at('../amplify_outputs.json')].find((f) => existsSync(f));
+  return file ? JSON.stringify(JSON.parse(read(file, 'utf8'))) : 'null';
 };
 
 export async function bundle() {

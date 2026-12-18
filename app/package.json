@@ -20,13 +20,9 @@
     "three": "^0.183.2"
   },
   "devDependencies": {
-    "@aws-amplify/backend": "^1.25.1",
-    "@aws-amplify/backend-cli": "^1.10.1",
     "@types/node": "^26.6.12",
     "@types/suncalc": "^1.9.2",
     "@types/three": "^0.183.1",
-    "aws-cdk-lib": "^2.279.0",
-    "constructs": "^10.8.1",
     "esbuild": "^0.27.7",
     "playwright": "1.60.0",
     "typescript": "^5.9.3"
