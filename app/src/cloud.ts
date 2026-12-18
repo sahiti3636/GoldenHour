@@ -109,8 +109,10 @@ type ModelApi = {
   observeQuery(opts: Row): { subscribe(o: { next(v: { items: Row[] }): void; error(e: unknown): void }): { unsubscribe(): void } };
 };
 type Client = {
-  models: Record<'Group' | 'Member', ModelApi>;
-  mutations: Record<'joinGroup' | 'claimMember', (args: Row) => Promise<Result<{ groupId: string; name: string; members: JoinMember[] }>>>;
+  models: Record<'Group' | 'Member', ModelApi> & { PlanRecord: { get(k: Row): Promise<Result<Row>> } };
+  mutations: Record<'joinGroup' | 'claimMember', (args: Row) => Promise<Result<{ groupId: string; name: string; members: JoinMember[] }>>> &
+    Record<'replan' | 'runningLate', (args: Row) => Promise<Result<Row>>>;
+  subscriptions: Record<'onPlanChanged', (args: Row) => { subscribe(o: { next(v: Row): void; error(e: unknown): void }): { unsubscribe(): void } }>;
 };
 let client: Client | null = null;
 const api = () => (client ??= generateClient() as unknown as Client);
@@ -250,4 +252,49 @@ export async function pushGroup(groupId: string, before: CloudGroup, now: CloudG
   for (const f of before.friends) {
     if (!now.friends.some((x) => x.id === f.id) && rows.has(f.id)) ok(await api().models.Member.delete({ id: rows.get(f.id) }));
   }
+}
+
+/* -------------------------------------------------------------- shared plans */
+// Plans come from the backend's plan Lambda (../amplify/functions/plan), which runs the same planner
+// code as this app. Every member receives each new plan through onPlanChanged.
+
+/** A plan as the plan Lambda saves it (PlanRecord.plan). */
+export type SharedPlan = {
+  reason: 'replan' | 'late';
+  late: { friendId: string; minutes: number } | null;
+  delays: Record<string, number>;
+  /** The app's spot id, or null when no bench fits. */
+  spot: string | null;
+  plan: { status: 'ok' | 'shortfall'; explanation: string; changed: boolean; meetMin: number | null };
+};
+export type PlanUpdate = { at: string; plan: SharedPlan };
+
+/** a.json() fields arrive as JSON text (sometimes twice over) or as an object. */
+function json(v: unknown): any {
+  while (typeof v === 'string') v = JSON.parse(v);
+  return v;
+}
+const toUpdate = (r: Row | null): PlanUpdate | null => (r?.plan ? { at: r.updatedAt, plan: json(r.plan) } : null);
+
+/** Ask the planner for the group's plan; everyone receives it. */
+export async function replan(groupId: string) {
+  return toUpdate(ok(await api().mutations.replan({ groupId })));
+}
+
+/** One friend is late by `minutes` more. The planner decides whether the bench still works. */
+export async function runningLate(groupId: string, friendId: string, minutes: number) {
+  const memberId = rows.get(friendId);
+  if (!memberId) throw new Error('That person is not in the shared group yet.');
+  return toUpdate(ok(await api().mutations.runningLate({ groupId, memberId, minutes })));
+}
+
+/** Calls `on` with the group's current plan, then with every new one. Returns a function that stops listening. */
+export function watchPlan(groupId: string, on: (u: PlanUpdate) => void, fail: (e: unknown) => void): () => void {
+  const sub = api()
+    .subscriptions.onPlanChanged({ groupId })
+    .subscribe({ next: (r) => { const u = toUpdate(r); if (u) on(u); }, error: fail });
+  api()
+    .models.PlanRecord.get({ id: groupId })
+    .then((r) => { const u = toUpdate(r.data); if (u) on(u); }, fail);
+  return () => sub.unsubscribe();
 }

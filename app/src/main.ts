@@ -963,6 +963,14 @@ function find() {
   state.spotId = p.spot.id;
   minute = p.start;
   go('map');
+  // A shared group: the backend's planner agrees one plan for everyone.
+  if (sharing() && mode() !== 'destination') {
+    const groupId = state.cloud!.groupId;
+    pushNow()
+      .then(() => C.replan(groupId))
+      .then((u) => u && usePlan(u, true))
+      .catch((e) => toast(C.problem(e)));
+  }
 }
 
 /* ------------------------------------------------------------ shared group */
@@ -1001,7 +1009,8 @@ function useCopy(g: C.CloudGroup) {
 function startWatch() {
   if (!state.cloud || !signedIn || stopWatch) return;
   const groupId = state.cloud.groupId;
-  stopWatch = C.watchGroup(
+  const stopPlans = C.watchPlan(groupId, usePlan, () => {});
+  const stopGroup = C.watchGroup(
     groupId,
     (snap) => {
       const { mine: _mine, inviteCode, ...g } = snap;
@@ -1014,6 +1023,35 @@ function startWatch() {
     },
     () => toast('Could not reach the shared group. Your plan still works on this phone.'),
   );
+  stopWatch = () => {
+    stopPlans();
+    stopGroup();
+  };
+}
+
+/* The group's plan, from the backend's planner. Each phone applies the newest one it receives. */
+let planAt = '';
+const sharing = () => !!(C.online && signedIn && state.cloud && cloudCopy && !state.alone);
+function usePlan(u: C.PlanUpdate, mine = false) {
+  if (u.at <= planAt) return;
+  planAt = u.at;
+  const p = u.plan;
+  const lateId = p.late?.friendId ?? Object.keys(p.delays)[0];
+  Object.assign(state, {
+    spotId: p.spot ?? state.spotId,
+    delay: lateId ? { id: lateId, min: p.delays[lateId] } : null,
+    shorten: null,
+  });
+  store();
+  if (['map', 'plan', 'late', 'short', 'spot'].includes(screen)) {
+    if (state.spotId) minute = current().start;
+    render(true);
+  }
+  if (p.reason === 'late' && p.late) {
+    const who = state.friends.find((f) => f.id === p.late!.friendId);
+    const where = p.spot ? spotById(p.spot).the : 'no bench';
+    toast(`${who ? who.name : 'Someone'} is running late. ${p.plan.changed ? 'Moved to' : 'Still meeting at'} ${where}.`);
+  } else if (!mine && p.spot && p.plan.status === 'ok') toast('The group plan: ' + spotById(p.spot).name);
 }
 
 function schedulePush() {
@@ -1219,8 +1257,8 @@ function lateSheet() {
     <div class="stepper"><button class="round" data-act="late-min" data-v="-1" aria-label="One minute less">${icon('minus')}</button>
     <output><b>${late.min}</b> min late</output>
     <button class="round" data-act="late-min" data-v="1" aria-label="One minute more">${icon('plus')}</button></div>
-    <p class="muted">This is a simulation. GoldenHour does not track anyone's location.</p>
-    <div class="actions"><button class="main" data-act="late-check">Check the plan</button></div>`,
+    <p class="muted">${sharing() ? 'Everyone in the group will see this, and the plan will change if it needs to.' : "This is a simulation. GoldenHour does not track anyone's location."}</p>
+    <div class="actions"><button class="main" data-act="late-check">${sharing() ? 'Tell the group' : 'Check the plan'}</button></div>`,
   );
 }
 const reportSpot = () => (screen === 'spot' ? spotById(viewing) : spotById(state.spotId));
@@ -1536,6 +1574,20 @@ const actions: Record<string, (v: string) => void> = {
   'late-check'() {
     pending = { ...late };
     closeSheet();
+    if (sharing()) {
+      // Tell the group. The planner decides, and every phone moves to its answer.
+      const added = late.min - (state.delay?.id === late.id ? state.delay.min : 0);
+      if (added <= 0) return toast('That is no later than before.');
+      toast('Telling the group…');
+      C.runningLate(state.cloud!.groupId, late.id, added)
+        .then((u) => {
+          if (!u) return;
+          usePlan(u, true);
+          go('plan');
+        })
+        .catch((e) => toast(C.problem(e)));
+      return;
+    }
     if (!current({ delay: pending }).feasible && !alternative({ delay: pending })) {
       state.delay = pending;
       return go('short');

@@ -1,5 +1,6 @@
 import { a, defineData, type ClientSchema } from '@aws-amplify/backend';
 import { joinGroup } from '../functions/join-group/resource';
+import { planFunction } from '../functions/plan/resource';
 
 /**
  * Golden Hour's shared data. Every record carries `memberIds`: the sign-in ids of the group's members,
@@ -57,7 +58,7 @@ const schema = a.schema({
     .secondaryIndexes((index) => [index('groupId').name('byGroup')])
     .authorization((allow) => [allow.owner(), allow.ownersDefinedIn('memberIds').to(['read'])]),
 
-  /** The latest plan from the planner. Written by the plan Lambda (Step 2). */
+  /** The group's latest plan from the planner (one per group, id = group id). Written only by the plan Lambda. */
   PlanRecord: a
     .model({
       groupId: a.id().required(),
@@ -106,6 +107,30 @@ const schema = a.schema({
     .arguments({ groupId: a.id().required(), memberId: a.id().required() })
     .returns(a.ref('JoinResult'))
     .handler(a.handler.function(joinGroup))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** Ask the planner for the group's plan. It keeps the agreed bench while the break still fits. */
+  replan: a
+    .mutation()
+    .arguments({ groupId: a.id().required() })
+    .returns(a.ref('PlanRecord'))
+    .handler(a.handler.function(planFunction))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** "Running late": one member leaves `minutes` later; the planner decides whether the bench still works. */
+  runningLate: a
+    .mutation()
+    .arguments({ groupId: a.id().required(), memberId: a.id().required(), minutes: a.integer().required() })
+    .returns(a.ref('PlanRecord'))
+    .handler(a.handler.function(planFunction))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** Every new plan for one group. Only its members can subscribe (checked against the Group). */
+  onPlanChanged: a
+    .subscription()
+    .for([a.ref('replan'), a.ref('runningLate')])
+    .arguments({ groupId: a.id().required() })
+    .handler(a.handler.custom({ dataSource: a.ref('Group'), entry: './onPlanChanged.js' }))
     .authorization((allow) => [allow.authenticated()]),
 });
 

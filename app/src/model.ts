@@ -510,6 +510,39 @@ export function groupPlan(request: Request, current: Spot | null = null) {
 }
 
 /**
+ * A shared group's plan, as the backend's plan Lambda makes it (amplify/functions/plan). Friends'
+ * own delays (`delays`, minutes by friend id) come from the shared group; the request is built by
+ * plannerRequest like every other plan. `currentSpotId` is the agreed shared bench id ("osm:…").
+ */
+export function sharedPlan(request: Request, currentSpotId: string | null, delays: Record<string, number> = {}) {
+  const req = withDelays(plannerRequest({ ...request, delay: null }, currentSpotId), request, delays);
+  const sun = spots.map((s) => sunOf(s, request.date, request.reports));
+  return { request: req, plan: planDetailed(req, sun, graph, spots.map(sharedOf)).plan };
+}
+
+/** One friend reports `minutes` more delay: the planner keeps the agreed bench while the break still fits. */
+export function sharedLate(
+  request: Request,
+  currentSpotId: string | null,
+  delays: Record<string, number>,
+  friendId: string,
+  minutes: number,
+) {
+  const req = withDelays(plannerRequest({ ...request, delay: null }, currentSpotId), request, delays);
+  const i = request.friends.findIndex((f) => f.id === friendId);
+  if (i < 0) throw new Error('That friend is not in this group');
+  const sun = spots.map((s) => sunOf(s, request.date, request.reports));
+  return applyDelay(req, req.friends[i].name, minutes, sun, graph, spots.map(sharedOf));
+}
+
+function withDelays(req: PlanRequest, request: Request, delays: Record<string, number>): PlanRequest {
+  return { ...req, friends: req.friends.map((f, i) => ({ ...f, delayMin: f.delayMin + (delays[request.friends[i].id] ?? 0) })) };
+}
+
+/** The app's spot for a shared bench id, or undefined. */
+export const spotByShared = (spotId: string | null) => spots.find((s) => s.spotId === spotId);
+
+/**
  * Every spot, best first. The planner's choice leads, then the other benches that fit in the planner's
  * order (checked before low confidence, earliest start, most spare minutes, spotId). Spots that cannot
  * hold the full break come last, longest sun first.

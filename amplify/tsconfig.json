@@ -12,6 +12,17 @@
       "$amplify/*": [
         "../.amplify/generated/*"
       ]
-    }
-  }
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "lib": [
+      "es2023",
+      "dom"
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "../app/src/geojson.d.ts",
+    "../simulation/promenade/assets.d.ts"
+  ]
 }

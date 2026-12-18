@@ -5,6 +5,9 @@
 //
 // Three confirmed test users: A shares a group, B joins it with the invite code, C is a stranger.
 // Checks that B joins and sees A's change live, and that C (and B, for A's row) are refused.
+// Then the plan Lambda, with the app's default demo group on 17 December 2026: B asks for a plan
+// (the courtyard), then reports Kabir 6 minutes late; A's phone must move to the central walk within
+// about a second, and the stranger must receive nothing.
 // Each user runs in its own process, because the Amplify library holds one signed-in user.
 // Prints no emails, passwords or invite codes.
 import { fork } from 'node:child_process';
@@ -56,6 +59,21 @@ if (!role) {
   const strangerAfter = JSON.parse(await run('stranger', share.groupId, 'x'));
   check('Stranger still cannot read the group', strangerAfter.group === null);
 
+  // Plans. A and the stranger listen; B asks for a plan, then reports Kabir late.
+  const aWatch = run('plan-watch', share.groupId);
+  await new Promise((ok) => run.last.once('msg', ok));
+  const cWatch = run('stranger-watch', share.groupId);
+  await new Promise((ok) => run.last.once('msg', ok));
+  const b = JSON.parse(await run('plan-b', share.groupId));
+  check('Plan: the courtyard first', b.first === 'courtyard', b.firstWhy);
+  check('Plan: Kabir 6 min late moves to the central walk', b.late === 'central', b.lateWhy);
+  const a = JSON.parse(await aWatch);
+  check('A\'s phone receives the late plan', a.spot === 'central', a.at ? `${a.at - b.sentAt} ms after B tapped` : 'nothing within 15 s');
+  check('A\'s phone receives it within about a second', a.at > 0 && a.at - b.sentAt < 2000);
+  const c = JSON.parse(await cWatch);
+  check('Stranger cannot ask for a plan', c.replan === 'refused');
+  check('Stranger receives no plans', c.received === 0, `${c.received} received`);
+
   console.log(results.every(Boolean) ? '\nAll checks passed.' : '\nSome checks failed.');
   process.exit(results.every(Boolean) ? 0 : 1);
 }
@@ -65,7 +83,7 @@ const { Amplify } = await import('aws-amplify');
 const { signIn, signOut, getCurrentUser } = await import('aws-amplify/auth');
 const { generateClient } = await import('aws-amplify/data');
 Amplify.configure(outputs);
-const user = { share: 'A', change: 'A', 'join-and-watch': 'B', stranger: 'C' }[role];
+const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', stranger: 'C', 'stranger-watch': 'C' }[role];
 await signOut().catch(() => {});
 await signIn({ username: process.env[`GH_${user}_EMAIL`], password: process.env[`GH_${user}_PASS`] });
 const me = await getCurrentUser();
@@ -76,13 +94,15 @@ const say = (o) => process.stdout.write(JSON.stringify(o));
 if (role === 'share') {
   const code = Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
   const ids = [`${me.userId}::${me.username}`];
-  const g = await client.models.Group.create({ name: 'Test group', date: '2026-12-19', breakMin: 10, mode: 'break', runKm: 2, inviteCode: code, memberIds: ids });
+  // The app's default demo group (app/src/model.ts defaultFriends), on 17 December 2026.
+  const g = await client.models.Group.create({ name: 'Chai before class', date: '2026-12-17', breakMin: 10, mode: 'break', runKm: 2, inviteCode: code, memberIds: ids });
   if (g.errors) throw new Error(JSON.stringify(g.errors));
-  const row = (friendId, name, claimed) =>
-    client.models.Member.create({ groupId: g.data.id, friendId, name, place: 'Maple Hostel', from: 480, until: 570, pace: 'Normal', stepFree: false, claimed, memberIds: ids });
-  const a = await row('asha', 'Asha', true);
-  const b = await row('kabir', 'Kabir', false);
-  if (a.errors || b.errors) throw new Error(JSON.stringify(a.errors ?? b.errors));
+  const row = (friendId, name, place, from, until, pace, claimed) =>
+    client.models.Member.create({ groupId: g.data.id, friendId, name, place, from, until, pace, stepFree: false, claimed, memberIds: ids });
+  const a = await row('asha', 'Asha', 'Maple Hostel', 485, 540, 'Leisure', true);
+  const b = await row('kabir', 'Kabir', 'Cedar Hostel', 491, 540, 'Normal', false);
+  const r = await row('riya', 'Riya', 'Pine Hostel', 490, 535, 'Brisk', false);
+  if (a.errors || b.errors || r.errors) throw new Error(JSON.stringify(a.errors ?? b.errors ?? r.errors));
   say({ groupId: g.data.id, code, aRow: a.data.id });
 }
 
@@ -110,7 +130,7 @@ if (role === 'join-and-watch') {
         first = false;
         process.send({ joined: !j.errors, claimed: !c.errors, names: j.data?.members.length ?? 0, canRead: !!g.data });
       }
-      if (items.some((x) => x.friendId === 'asha' && x.from === 495)) done(Date.now());
+      if (items.some((x) => x.friendId === 'asha' && x.name === 'Asha R')) done(Date.now());
     },
     error: (e) => {
       console.error('subscription error:', require('node:util').inspect(e, { depth: 6 }).slice(0, 1500));
@@ -120,7 +140,7 @@ if (role === 'join-and-watch') {
   const at = await Promise.race([changed, new Promise((ok) => setTimeout(() => ok(0), 15000))]);
   sub.unsubscribe();
   const asha = (await client.models.Member.list({ filter: { groupId: { eq: groupId } } })).data.find((x) => x.friendId === 'asha');
-  const editOther = await client.models.Member.update({ id: asha.id, from: 500 });
+  const editOther = await client.models.Member.update({ id: asha.id, name: 'Not Asha' });
   const editMembers = await client.models.Group.update({ id: groupId, memberIds: [`${me.userId}::${me.username}`] });
   say({ ok: at > 0, at, editOther: refused(editOther), editMembers: refused(editMembers) });
 }
@@ -130,8 +150,51 @@ if (role === 'change') {
   // Give B's subscription a moment, then change A's own row.
   await new Promise((ok) => setTimeout(ok, 1500));
   const sentAt = Date.now();
-  const r = await client.models.Member.update({ id: aRow, from: 495 });
+  const r = await client.models.Member.update({ id: aRow, name: 'Asha R' });
   if (r.errors) throw new Error(JSON.stringify(r.errors));
   say({ sentAt });
+}
+const json = (v) => {
+  while (typeof v === 'string') v = JSON.parse(v);
+  return v;
+};
+const spotOf = (r) => (r?.data?.plan ? json(r.data.plan) : null);
+const planOf = (raw) => (raw?.plan ? json(raw.plan) : null);
+
+if (role === 'plan-b') {
+  const [groupId] = rest;
+  const first = spotOf(await client.mutations.replan({ groupId }));
+  const rows = (await client.models.Member.list({ filter: { groupId: { eq: groupId } } })).data;
+  const kabir = rows.find((x) => x.friendId === 'kabir');
+  await new Promise((ok) => setTimeout(ok, 1000));
+  const sentAt = Date.now();
+  const late = spotOf(await client.mutations.runningLate({ groupId, memberId: kabir.id, minutes: 6 }));
+  say({ first: first?.spot, firstWhy: first?.plan.explanation, late: late?.spot, lateWhy: late?.plan.explanation, sentAt });
+}
+
+if (role === 'plan-watch' || role === 'stranger-watch') {
+  const [groupId] = rest;
+  let received = 0,
+    result = { spot: null, at: 0 };
+  let done;
+  const finished = new Promise((ok) => (done = ok));
+  const sub = client.subscriptions.onPlanChanged({ groupId }).subscribe({
+    next: (raw) => {
+      received++;
+      const p = planOf(raw);
+      if (p?.reason === 'late') {
+        result = { spot: p.spot, at: Date.now() };
+        done();
+      }
+    },
+    error: (e) => console.error(role, 'subscription error:', require('node:util').inspect(e?.errors ?? e, { depth: 5 }).slice(0, 800)),
+  });
+  // Let the subscription connect before the plan is made.
+  await new Promise((ok) => setTimeout(ok, 2500));
+  process.send({ ready: true });
+  await Promise.race([finished, new Promise((ok) => setTimeout(ok, 15000))]);
+  sub.unsubscribe();
+  if (role === 'plan-watch') say(result);
+  else say({ received, replan: refused(await client.mutations.replan({ groupId })) });
 }
 process.exit(0);
