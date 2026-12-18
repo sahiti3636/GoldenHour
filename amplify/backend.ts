@@ -5,14 +5,18 @@ import { data } from './data/resource';
 import { joinGroup } from './functions/join-group/resource';
 import { planFunction } from './functions/plan/resource';
 import { storage } from './storage/resource';
+import { sunNightly } from './functions/sun-nightly/resource';
+import { CfnSchedule } from 'aws-cdk-lib/aws-scheduler';
+import { Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { BucketDeployment, Source } from 'aws-cdk-lib/aws-s3-deployment';
 import { fileURLToPath } from 'node:url';
 
 /**
  * Golden Hour backend (Amplify Gen 2): Cognito sign-in, AppSync + DynamoDB for groups, the joinGroup
- * Lambda, the plan Lambda and S3 for the shared data files. Lambda logs go to CloudWatch.
+ * Lambda, the plan Lambda, S3 for the shared data files and a nightly sun-times run (EventBridge
+ * Scheduler + Lambda). Lambda logs go to CloudWatch.
  */
-const backend = defineBackend({ auth, data, joinGroup, planFunction, storage });
+const backend = defineBackend({ auth, data, joinGroup, planFunction, storage, sunNightly });
 
 // Password rule: at least 8 characters, nothing else required. Easier for older users than
 // Cognito's default (upper case, lower case, number and symbol).
@@ -73,7 +77,7 @@ const bucket = backend.storage.resources.bucket;
 new BucketDeployment(backend.storage.stack, 'SharedData', {
   sources: [
     Source.asset(fileURLToPath(new URL('../data', import.meta.url)), {
-      exclude: ['*', '!graph.json', '!spots.geojson', '!sunIntervals.json'],
+      exclude: ['*', '!graph.json', '!spots.geojson', '!sunIntervals.json', '!buildings.geojson'],
     }),
   ],
   destinationBucket: bucket,
@@ -81,4 +85,41 @@ new BucketDeployment(backend.storage.stack, 'SharedData', {
   prune: false,
 });
 plan.addEnvironment('DATA_BUCKET', bucket.bucketName);
-plan.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ['s3:GetObject'], resources: [bucket.arnForObjects('data/*')] }));
+plan.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ['s3:GetObject'], resources: [bucket.arnForObjects('data/*'), bucket.arnForObjects('nightly/*')] }),
+);
+// Without ListBucket, S3 answers "access denied" instead of "no such key" before the first nightly run.
+plan.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ['s3:ListBucket'], resources: [bucket.bucketArn], conditions: { StringLike: { 's3:prefix': ['nightly/*'] } } }),
+);
+
+// Nightly sun times: read the inputs, write nightly/sunIntervals.json. Nothing else.
+const nightly = backend.sunNightly;
+nightly.addEnvironment('DATA_BUCKET', bucket.bucketName);
+nightly.resources.lambda.addToRolePolicy(
+  new PolicyStatement({
+    actions: ['s3:GetObject'],
+    resources: [bucket.arnForObjects('data/spots.geojson'), bucket.arnForObjects('data/buildings.geojson'), bucket.arnForObjects('nightly/sunIntervals.json')],
+  }),
+);
+nightly.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ['s3:PutObject'], resources: [bucket.arnForObjects('nightly/sunIntervals.json')] }),
+);
+nightly.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ['s3:ListBucket'], resources: [bucket.bucketArn], conditions: { StringLike: { 's3:prefix': ['nightly/*'] } } }),
+);
+// EventBridge Scheduler: every night at 00:30 in India. One invoke a day; two retries if it fails.
+const nightlyStack = nightly.stack;
+const schedulerRole = new Role(nightlyStack, 'SunNightlySchedulerRole', { assumedBy: new ServicePrincipal('scheduler.amazonaws.com') });
+nightly.resources.lambda.grantInvoke(schedulerRole);
+new CfnSchedule(nightlyStack, 'SunNightlySchedule', {
+  description: 'GoldenHour: next 7 days of sun times, nightly',
+  scheduleExpression: 'cron(30 0 * * ? *)',
+  scheduleExpressionTimezone: 'Asia/Kolkata',
+  flexibleTimeWindow: { mode: 'OFF' },
+  target: {
+    arn: nightly.resources.lambda.functionArn,
+    roleArn: schedulerRole.roleArn,
+    retryPolicy: { maximumRetryAttempts: 2, maximumEventAgeInSeconds: 3600 },
+  },
+});

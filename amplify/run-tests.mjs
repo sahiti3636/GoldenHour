@@ -4,7 +4,7 @@ import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 
-const tests = ['amplify/functions/plan/core.test.ts'];
+const tests = ['amplify/functions/plan/core.test.ts', 'amplify/functions/sun-nightly/core.test.ts'];
 mkdirSync('node_modules/.cache', { recursive: true });
 for (const entry of tests) {
   const outfile = 'node_modules/.cache/' + entry.replace(/[/.]/g, '_') + '.mjs';
