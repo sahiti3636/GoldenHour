@@ -4,12 +4,15 @@ import { auth } from './auth/resource';
 import { data } from './data/resource';
 import { joinGroup } from './functions/join-group/resource';
 import { planFunction } from './functions/plan/resource';
+import { storage } from './storage/resource';
+import { BucketDeployment, Source } from 'aws-cdk-lib/aws-s3-deployment';
+import { fileURLToPath } from 'node:url';
 
 /**
  * Golden Hour backend (Amplify Gen 2): Cognito sign-in, AppSync + DynamoDB for groups, the joinGroup
- * Lambda and the plan Lambda. Lambda logs go to CloudWatch.
+ * Lambda, the plan Lambda and S3 for the shared data files. Lambda logs go to CloudWatch.
  */
-const backend = defineBackend({ auth, data, joinGroup, planFunction });
+const backend = defineBackend({ auth, data, joinGroup, planFunction, storage });
 
 // Password rule: at least 8 characters, nothing else required. Easier for older users than
 // Cognito's default (upper case, lower case, number and symbol).
@@ -63,3 +66,19 @@ plan.resources.lambda.addToRolePolicy(
 plan.resources.lambda.addToRolePolicy(
   new PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:PutItem'], resources: [tables['PlanRecord'].tableArn] }),
 );
+
+// Shared data files in S3. Uploaded from the repo on every deploy (other objects are left alone);
+// the plan Lambda reads them once per container.
+const bucket = backend.storage.resources.bucket;
+new BucketDeployment(backend.storage.stack, 'SharedData', {
+  sources: [
+    Source.asset(fileURLToPath(new URL('../data', import.meta.url)), {
+      exclude: ['*', '!graph.json', '!spots.geojson', '!sunIntervals.json'],
+    }),
+  ],
+  destinationBucket: bucket,
+  destinationKeyPrefix: 'data/',
+  prune: false,
+});
+plan.addEnvironment('DATA_BUCKET', bucket.bucketName);
+plan.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ['s3:GetObject'], resources: [bucket.arnForObjects('data/*')] }));

@@ -18,11 +18,17 @@ export type { SharedSpot, SunInterval };
 export { planDetailed } from '../../planner/plan.ts';
 export { applyDelay } from '../../planner/delay.ts';
 
-const baseGraph = graphJson as unknown as Graph;
-export const sharedSpots = (spotsJson as unknown as { features: { properties: SharedSpot }[] }).features.map(
+/**
+ * The backend's plan Lambda loads the same three files from S3 and puts them here before this module
+ * runs, so a new sunIntervals.json needs no redeploy. In the browser this is unset and the copies
+ * bundled at build time are used.
+ */
+const loaded = (globalThis as { GOLDENHOUR_DATA?: { graph?: unknown; spots?: unknown; sun?: unknown } }).GOLDENHOUR_DATA;
+const baseGraph = (loaded?.graph ?? graphJson) as unknown as Graph;
+export const sharedSpots = ((loaded?.spots ?? spotsJson) as unknown as { features: { properties: SharedSpot }[] }).features.map(
   (f) => f.properties,
 );
-const sunRecords = sunJson as unknown as SunInterval[];
+const sunRecords = (loaded?.sun ?? sunJson) as unknown as SunInterval[];
 
 const spotIndex = new Map(sharedSpots.map((s) => [s.spotId, s]));
 /** The shared bench record for an OSM id, in either spelling ("osm:1" or "osm-1"). */

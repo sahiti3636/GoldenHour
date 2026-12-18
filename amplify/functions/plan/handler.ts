@@ -10,7 +10,12 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import type { AppSyncIdentityCognito, AppSyncResolverEvent } from 'aws-lambda';
-import { replan, runningLate, type GroupRow, type MemberRow } from './core.ts';
+import type { GroupRow, MemberRow } from './core.ts';
+import { loadData } from './data.ts';
+
+// Once per container: read the data files from S3, then load the planner, which reads them as it starts.
+// (esbuild keeps ./core.ts unevaluated until this import runs.)
+const ready = loadData().then(async (source) => ({ source, ...(await import('./core.ts')) }));
 
 // Plans have optional fields; leave them out rather than fail on undefined.
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}), { marshallOptions: { removeUndefinedValues: true } });
@@ -58,6 +63,7 @@ export const handler = async (event: Event) => {
     if (!group || !(group.memberIds ?? []).includes(me)) throw new Refused('You are not in this group.');
     const rows = await members(groupId);
 
+    const { replan, runningLate, source } = await ready;
     let shared;
     if (op === 'replan') shared = replan(group, rows);
     else if (op === 'runningLate') {
@@ -103,7 +109,7 @@ export const handler = async (event: Event) => {
       updatedAt: now,
     };
     await db.send(new PutCommand({ TableName: T.plan, Item: record }));
-    console.log(JSON.stringify({ event: op, status: shared.plan.status, moved: shared.plan.changed, people: rows.length, ms: Date.now() - t0 }));
+    console.log(JSON.stringify({ event: op, status: shared.plan.status, moved: shared.plan.changed, people: rows.length, data: source, ms: Date.now() - t0 }));
     return record;
   } catch (e) {
     if (e instanceof Refused) throw e;
