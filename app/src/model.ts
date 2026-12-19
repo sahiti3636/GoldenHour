@@ -753,6 +753,91 @@ export function benchTaken(request: Request, from: Spot, opts: { reporter?: stri
   };
 }
 
+/* ------------------------------------------------------------- sun checks */
+
+export type Seen = 'sun' | 'shade';
+/**
+ * Someone at a bench says whether it is in the sun, and the prediction for that minute is kept with
+ * it, so the comparison stays fair even if the sun times are recomputed later. `edgeAt` is the
+ * nearest predicted change between sun and shade that day (minutes after midnight), if any.
+ */
+export type SunCheck = {
+  spotId: string;
+  date: string;
+  minute: number;
+  saw: Seen;
+  predicted: Seen;
+  edgeAt: number | null;
+  /** Where the prediction came from: Person 1's engine file, or the simulation's estimate. */
+  source: 'engine' | 'simulation';
+  /** Who checked (friend id), in a shared group. */
+  by?: string | null;
+};
+export type Verdict = 'match' | 'miss' | 'close';
+/** Within this many minutes of a predicted change, a check is too close to call either way. */
+export const CLOSE_MIN = 5;
+
+/** The prediction for one bench at one minute: building shade only, without anyone's reports. */
+export function predictAt(spot: Spot, date: string, minute: number): Pick<SunCheck, 'predicted' | 'edgeAt' | 'source'> {
+  const windows = modelWindows(spot, date);
+  let edgeAt: number | null = null;
+  for (const w of windows)
+    for (const e of [w.startMin, w.endMin]) if (edgeAt === null || Math.abs(e - minute) < Math.abs(edgeAt - minute)) edgeAt = e;
+  return { predicted: windowAt(windows, minute) ? 'sun' : 'shade', edgeAt, source: sunSource(date) };
+}
+
+export const makeCheck = (spot: Spot, date: string, minute: number, saw: Seen): SunCheck => ({
+  spotId: spot.id,
+  date,
+  minute,
+  saw,
+  ...predictAt(spot, date, minute),
+});
+
+/** Matched, didn't match, or too close to a predicted change to judge (either way). */
+export const verdict = (c: SunCheck): Verdict =>
+  c.edgeAt !== null && Math.abs(c.edgeAt - c.minute) <= CLOSE_MIN ? 'close' : c.saw === c.predicted ? 'match' : 'miss';
+
+/** Counts, overall and by bench. Counts, not percentages: a handful of checks proves little. */
+export function checkSummary(checks: SunCheck[]) {
+  const zero = () => ({ match: 0, miss: 0, close: 0, total: 0 });
+  const all = zero();
+  const bySpot = new Map<string, ReturnType<typeof zero>>();
+  for (const c of checks) {
+    const v = verdict(c);
+    const one = bySpot.get(c.spotId) ?? zero();
+    bySpot.set(c.spotId, one);
+    for (const t of [all, one]) {
+      t[v]++;
+      t.total++;
+    }
+  }
+  return { ...all, bySpot };
+}
+
+/** One line per check, for whoever recalibrates the engine. Times are in India. */
+export function checksCsv(checks: SunCheck[]) {
+  const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const rows = [...checks]
+    .sort((a, b) => (a.date + hhmm(a.minute) < b.date + hhmm(b.minute) ? -1 : 1))
+    .map((c) => {
+      const s = spotById(c.spotId);
+      return [
+        c.date,
+        hhmm(c.minute),
+        s.name,
+        s.spotId,
+        c.saw,
+        c.predicted,
+        verdict(c),
+        c.edgeAt === null ? '' : hhmm(c.edgeAt),
+        c.edgeAt === null ? '' : String(c.minute - c.edgeAt),
+        c.source,
+      ].join(',');
+    });
+  return ['date,time,bench,bench_id,saw,predicted,result,nearest_predicted_change,minutes_after_change,source', ...rows].join('\n') + '\n';
+}
+
 /** Other times today when the same group gets the full break at this spot. */
 export function otherTimes(
   spot: Spot,

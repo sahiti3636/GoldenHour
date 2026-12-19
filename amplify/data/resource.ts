@@ -87,6 +87,31 @@ const schema = a.schema({
     .secondaryIndexes((index) => [index('groupId').name('byGroup')])
     .authorization((allow) => [allow.owner().to(['create', 'read', 'delete']), allow.ownersDefinedIn('memberIds').to(['read'])]),
 
+  /**
+   * A sun check: someone at a bench said whether it was in the sun, next to what was predicted for
+   * that minute. Written only by the plan Lambda (checkSun), which sets the time and the prediction;
+   * members can read their group's checks.
+   */
+  SunCheck: a
+    .model({
+      groupId: a.id().required(),
+      /** The shared bench id, "osm:<nodeId>". */
+      spotId: a.string().required(),
+      date: a.date().required(),
+      minute: a.integer().required(),
+      saw: a.enum(['sun', 'shade']),
+      predicted: a.enum(['sun', 'shade']),
+      /** The nearest predicted change between sun and shade that day, minutes after midnight. */
+      edgeAt: a.integer(),
+      /** "engine" (Person 1's sun times) or "simulation" (the app's estimate). */
+      source: a.string(),
+      /** The friend id of whoever checked. */
+      by: a.string(),
+      memberIds: membersField(),
+    })
+    .secondaryIndexes((index) => [index('groupId').name('byGroup')])
+    .authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['read'])]),
+
   /** One row of the "Which one are you?" list shown after joining. */
   JoinMember: a.customType({
     id: a.id().required(),
@@ -137,6 +162,17 @@ const schema = a.schema({
     .mutation()
     .arguments({ groupId: a.id().required() })
     .returns(a.ref('PlanRecord'))
+    .handler(a.handler.function(planFunction))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * "Is this bench in the sun right now?" Saved with the prediction for this minute. A shade answer
+   * hides that bench's sun for a while in the group's plans that day (the app then asks for a replan).
+   */
+  checkSun: a
+    .mutation()
+    .arguments({ groupId: a.id().required(), spotId: a.string().required(), saw: a.string().required() })
+    .returns(a.ref('SunCheck'))
     .handler(a.handler.function(planFunction))
     .authorization((allow) => [allow.authenticated()]),
 

@@ -60,8 +60,11 @@ const byCreated = (a: MemberRow, b: MemberRow) => ((a.createdAt ?? '') < (b.crea
 /** The benches found taken on the group's day. Marks from another day no longer count. */
 export const takenOf = (group: GroupRow) => (group.takenDate === group.date ? [...(group.takenSpotIds ?? [])] : []);
 
-/** The group as the app's Request, in the same friend order every phone uses. */
-export function requestOf(group: GroupRow, members: MemberRow[]) {
+/**
+ * The group as the app's Request, in the same friend order every phone uses. `reports`: the group's
+ * shade answers from sun checks on its day; each hides that bench's sun for a while (M.REPORT_MIN).
+ */
+export function requestOf(group: GroupRow, members: MemberRow[], reports: M.Report[] = []) {
   const rows = [...members].sort(byCreated);
   const request: M.Request = {
     date: group.date,
@@ -70,7 +73,7 @@ export function requestOf(group: GroupRow, members: MemberRow[]) {
     runKm: group.runKm ?? 2,
     friends: rows.map((m) => ({ id: m.friendId, name: m.name, place: m.place, from: m.from, until: m.until, pace: m.pace ?? 'Normal', stepFree: m.stepFree })),
     delay: null,
-    reports: [],
+    reports,
     taken: takenOf(group),
   };
   const delays = Object.fromEntries(rows.filter((m) => m.delayMin).map((m) => [m.friendId, m.delayMin!]));
@@ -78,16 +81,16 @@ export function requestOf(group: GroupRow, members: MemberRow[]) {
 }
 
 /** replan: the planner's choice, keeping the agreed bench while it still fits. */
-export function replan(group: GroupRow, members: MemberRow[]): SharedPlan {
-  const { request, delays } = requestOf(group, members);
+export function replan(group: GroupRow, members: MemberRow[], reports: M.Report[] = []): SharedPlan {
+  const { request, delays } = requestOf(group, members, reports);
   if (!request.friends.length) throw new Error('This group has nobody in it yet.');
   const { plan } = M.sharedPlan(request, group.currentSpotId ?? null, delays);
   return { reason: 'replan', late: null, delays, spot: M.spotByShared(plan.spotId)?.id ?? null, plan, takenSpots: takenOf(group) };
 }
 
 /** runningLate: one friend leaves `minutes` later. */
-export function runningLate(group: GroupRow, members: MemberRow[], memberId: string, minutes: number): SharedPlan {
-  const { request, delays, rows } = requestOf(group, members);
+export function runningLate(group: GroupRow, members: MemberRow[], memberId: string, minutes: number, reports: M.Report[] = []): SharedPlan {
+  const { request, delays, rows } = requestOf(group, members, reports);
   const row = rows.find((m) => m.id === memberId);
   if (!row) throw new Error('That person is not in this group.');
   const { plan } = M.sharedLate(request, group.currentSpotId ?? null, delays, row.friendId, minutes);
@@ -108,8 +111,8 @@ export function runningLate(group: GroupRow, members: MemberRow[], memberId: str
  * midnight in India) when the group meets today, else null (the planned meeting time is used).
  * `added`: minutes to add to each friend's delay, so later plans keep timing them from where they are.
  */
-export function benchTaken(group: GroupRow, members: MemberRow[], reporter: string | null, now: number | null) {
-  const { request, delays } = requestOf(group, members);
+export function benchTaken(group: GroupRow, members: MemberRow[], reporter: string | null, now: number | null, reports: M.Report[] = []) {
+  const { request, delays } = requestOf(group, members, reports);
   const from = M.spotByShared(group.currentSpotId ?? null);
   if (!from) throw new Error('There is no agreed bench yet.');
   const move = M.benchTaken({ ...request, delays }, from, { reporter, now });
@@ -151,3 +154,27 @@ export function leaveTimes(group: GroupRow, members: MemberRow[], shared: Shared
   });
   return out;
 }
+
+/** A stored sun check (the SunCheck table, without its keys). */
+export type CheckRow = { spotId: string; date: string; minute: number; saw: M.Seen; predicted: M.Seen; edgeAt: number | null; source: string; by: string | null };
+
+/**
+ * checkSun: what someone saw at a bench, with the prediction for this minute. `spotId` is the shared
+ * bench id; only the app's benches can be checked. Null when the bench is not one of them.
+ */
+export function sunCheck(spotId: string, saw: string, date: string, minute: number, by: string | null) {
+  const spot = M.spots.find((s) => s.spotId === spotId);
+  if (!spot || (saw !== 'sun' && saw !== 'shade')) return null;
+  const c = M.makeCheck(spot, date, minute, saw);
+  const row: CheckRow = { spotId, date, minute, saw, predicted: c.predicted, edgeAt: c.edgeAt, source: c.source, by };
+  return { row, verdict: M.verdict(c), spot };
+}
+
+/** The shade answers among a group's sun checks on `date`, as the planner's reports. */
+export const shadeReports = (checks: CheckRow[], date: string): M.Report[] =>
+  checks
+    .filter((c) => c.saw === 'shade' && c.date === date)
+    .flatMap((c) => {
+      const spot = M.spots.find((s) => s.spotId === c.spotId);
+      return spot ? [{ spotId: spot.id, date: c.date, minute: c.minute }] : [];
+    });

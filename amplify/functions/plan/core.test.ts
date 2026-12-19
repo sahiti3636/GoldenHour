@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import * as M from '../../../app/src/model.ts';
-import { benchTaken, leaveTimes, replan, runningLate, takenOf, type GroupRow, type MemberRow } from './core.ts';
+import { benchTaken, leaveTimes, replan, runningLate, shadeReports, sunCheck, takenOf, type GroupRow, type MemberRow } from './core.ts';
 
 const group: GroupRow = { id: 'g1', name: 'Chai before class', date: '2026-12-17', breakMin: 10, mode: 'break', runKm: 2, currentSpotId: null };
 const members: MemberRow[] = M.defaultFriends().map((f, i) => ({
@@ -71,5 +71,24 @@ assert.notEqual(replan(marked, withAdded).spot, 'courtyard');
 assert.notEqual(runningLate(marked, withAdded, kabir.id, 6).spot, 'courtyard');
 assert.deepEqual(takenOf({ ...marked, date: '2026-12-18' }), []);
 assert.throws(() => benchTaken(group, members, null, null), /no agreed bench/);
+
+
+// Sun checks: the prediction for that minute is stored with what was seen.
+const court = M.spotById('courtyard').spotId;
+const sunny = sunCheck(court, 'sun', group.date, 500, 'asha')!;
+assert.equal(sunny.row.predicted, 'sun');
+assert.equal(sunny.verdict, 'match');
+assert.equal(sunny.row.source, 'engine');
+assert.equal(sunCheck(court, 'shade', group.date, 500, 'asha')!.verdict, 'miss');
+// Within 5 minutes of the predicted shade at 8:31 am: too close to call, either way.
+assert.equal(sunCheck(court, 'shade', group.date, 509, null)!.verdict, 'close');
+assert.equal(sunCheck(court, 'sun', group.date, 509, null)!.verdict, 'close');
+assert.equal(sunCheck('osm:0', 'sun', group.date, 500, null), null);
+assert.equal(sunCheck(court, 'cloudy', group.date, 500, null), null);
+// A shade answer at the courtyard before the break moves the group's plan; other days do not count.
+const shade = sunCheck(court, 'shade', group.date, 490, 'asha')!.row;
+const reports = shadeReports([shade, { ...shade, date: '2026-12-18' }, sunny.row], group.date);
+assert.deepEqual(reports, [{ spotId: 'courtyard', date: group.date, minute: 490 }]);
+assert.notEqual(replan(group, members, reports).spot, 'courtyard');
 
 console.log('Plan Lambda checks passed.');

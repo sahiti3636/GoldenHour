@@ -47,6 +47,7 @@ join.addEnvironment('GROUP_TABLE', tables['Group'].tableName);
 join.addEnvironment('MEMBER_TABLE', tables['Member'].tableName);
 join.addEnvironment('PLAN_TABLE', tables['PlanRecord'].tableName);
 join.addEnvironment('SHADE_TABLE', tables['ShadeReport'].tableName);
+join.addEnvironment('CHECK_TABLE', tables['SunCheck'].tableName);
 join.resources.lambda.addToRolePolicy(
   new PolicyStatement({
     actions: ['dynamodb:GetItem', 'dynamodb:UpdateItem'],
@@ -56,7 +57,7 @@ join.resources.lambda.addToRolePolicy(
 join.resources.lambda.addToRolePolicy(
   new PolicyStatement({
     actions: ['dynamodb:Query', 'dynamodb:UpdateItem'],
-    resources: ['Member', 'PlanRecord', 'ShadeReport'].flatMap((m) => [tables[m].tableArn, `${tables[m].tableArn}/index/byGroup`]),
+    resources: ['Member', 'PlanRecord', 'ShadeReport', 'SunCheck'].flatMap((m) => [tables[m].tableArn, `${tables[m].tableArn}/index/byGroup`]),
   }),
 );
 
@@ -77,6 +78,12 @@ plan.resources.lambda.addToRolePolicy(
 );
 plan.resources.lambda.addToRolePolicy(
   new PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:PutItem'], resources: [tables['PlanRecord'].tableArn] }),
+);
+// Sun checks: write one; read the group's checks (shade answers count in its plans).
+plan.addEnvironment('CHECK_TABLE', tables['SunCheck'].tableName);
+plan.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [tables['SunCheck'].tableArn] }));
+plan.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${tables['SunCheck'].tableArn}/index/byGroup`] }),
 );
 
 // Shared data files in S3. Uploaded from the repo on every deploy (other objects are left alone);

@@ -227,3 +227,33 @@ test('when no other bench fits, it says so plainly', () => {
   assert.equal(move.plan.status, 'shortfall');
   assert.match(move.plan.explanation, /^The courtyard is taken, and no other bench gives everyone the full 120 sunny minutes/);
 });
+
+/* Sun checks: what people see, against the prediction for that minute. */
+test('a sun check keeps the prediction for its minute and is judged fairly', () => {
+  const court = spot('courtyard');
+  const sunny = M.makeCheck(court, date, 500, 'sun');
+  assert.deepEqual([sunny.predicted, sunny.source, M.verdict(sunny)], ['sun', 'engine', 'match']);
+  assert.equal(M.verdict(M.makeCheck(court, date, 500, 'shade')), 'miss');
+  // Shade is predicted at 8:31 am: within 5 minutes either side, too close to call, whatever was seen.
+  assert.equal(M.makeCheck(court, date, 500, 'sun').edgeAt, 511);
+  for (const m of [506, 511, 516]) for (const saw of ['sun', 'shade']) assert.equal(M.verdict(M.makeCheck(court, date, m, saw)), 'close');
+  assert.equal(M.verdict(M.makeCheck(court, date, 517, 'shade')), 'match');
+  // The prediction ignores shade reports: it is what was predicted, not what was reported.
+  assert.equal(M.predictAt(court, date, 500).predicted, 'sun');
+});
+test('check counts are counts, by bench, and the CSV has one line per check', () => {
+  const court = spot('courtyard');
+  const list = [
+    M.makeCheck(court, date, 500, 'sun'),
+    M.makeCheck(court, date, 500, 'shade'),
+    M.makeCheck(court, date, 510, 'sun'),
+    M.makeCheck(spot('central'), date, 600, 'sun'),
+  ];
+  const t = M.checkSummary(list);
+  assert.deepEqual([t.total, t.match, t.miss, t.close], [4, 2, 1, 1]);
+  assert.deepEqual(t.bySpot.get('courtyard'), { match: 1, miss: 1, close: 1, total: 3 });
+  const csv = M.checksCsv(list).trim().split('\n');
+  assert.equal(csv.length, 5);
+  assert.equal(csv[0], 'date,time,bench,bench_id,saw,predicted,result,nearest_predicted_change,minutes_after_change,source');
+  assert.match(csv[1], /^2026-12-17,08:20,Courtyard,osm:\d+,(sun|shade),sun,(match|miss),08:31,-11,engine$/);
+});

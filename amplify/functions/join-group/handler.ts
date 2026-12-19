@@ -2,7 +2,7 @@
  * joinGroup(groupId, inviteCode) and claimMember(groupId, memberId).
  *
  * joinGroup checks the invite code, then adds the caller's sign-in id to `memberIds` on the group and
- * on every Member, PlanRecord and ShadeReport of that group, so the caller can read them.
+ * on every Member, PlanRecord, ShadeReport and SunCheck of that group, so the caller can read them.
  * claimMember lets a member take over one friend's row ("This is me"), so only they can change it.
  *
  * Member and ShadeReport rows count only when one of the group's members owns them: anyone signed in
@@ -22,6 +22,7 @@ const T = {
   member: process.env.MEMBER_TABLE!,
   plan: process.env.PLAN_TABLE!,
   shade: process.env.SHADE_TABLE!,
+  check: process.env.CHECK_TABLE!,
 };
 /** Most people in one group: the app allows 8 friends, plus room for helpers. */
 const MAX_MEMBERS = 12;
@@ -106,8 +107,8 @@ export const handler = async (event: Event) => {
       if (!members.includes(me)) {
         if (members.length >= MAX_MEMBERS) throw new Refused('This group is full.');
         await addMember(T.group, groupId, me);
-        // Plans are written only by the plan Lambda; member rows and shade reports must be a member's own.
-        for (const item of await byGroup(T.plan, groupId)) await addMember(T.plan, item.id, me);
+        // Plans and sun checks are written only by the plan Lambda; member rows and shade reports must be a member's own.
+        for (const table of [T.plan, T.check]) for (const item of await byGroup(table, groupId)) await addMember(table, item.id, me);
         for (const table of [T.member, T.shade]) {
           for (const item of inGroup(await byGroup(table, groupId), members)) await addMember(table, item.id, me);
         }

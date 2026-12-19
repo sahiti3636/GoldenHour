@@ -76,6 +76,26 @@ export function addDashboard(w: Watched) {
       8,
     ),
   );
+  // Sun checks: what people saw at a bench against the prediction. Read from the plan Lambda's own
+  // log lines ({"event":"sun-check","result":…}), so no extra metrics.
+  d.addWidgets(
+    new LogQueryWidget({
+      title: 'Sun checks against the prediction (counts)',
+      width: 12,
+      height: 6,
+      logGroupNames: [`/aws/lambda/${w.lambdas.plan.functionName}`],
+      view: LogQueryVisualizationType.BAR,
+      queryLines: ['filter event = "sun-check"', 'stats count(*) as checks by result'],
+    }),
+    new LogQueryWidget({
+      title: 'Sun checks by prediction source (counts)',
+      width: 12,
+      height: 6,
+      logGroupNames: [`/aws/lambda/${w.lambdas.plan.functionName}`],
+      view: LogQueryVisualizationType.TABLE,
+      queryLines: ['filter event = "sun-check"', 'stats count(*) as checks by source, result', 'sort source, result'],
+    }),
+  );
   d.addWidgets(
     new LogQueryWidget({
       title: 'Latest Lambda errors',

@@ -89,6 +89,14 @@ if (!role) {
   check('A\'s phone receives the move', at.spot === t.spot, at.at ? `${at.at - t.sentAt} ms after B tapped` : 'nothing within 15 s');
   check('Later plans leave the taken bench out', t.replanned && t.replanned !== 'central', t.replanned);
 
+  // Sun checks: A says the courtyard is sunny; the backend adds the time and the prediction.
+  const sc = JSON.parse(await run('check-a', share.groupId));
+  check('A sun check is saved with the prediction for that minute', sc.saved && /^(sun|shade)$/.test(sc.predicted), `${sc.predicted} predicted at ${sc.time}`);
+  const sb = JSON.parse(await run('checks-b', share.groupId));
+  check('B, in the group, sees the check', sb.count >= 1, `${sb.count} seen`);
+  const scx = JSON.parse(await run('checks-c', share.groupId));
+  check('Stranger cannot read or add sun checks', scx.count === 0 && scx.add === 'refused');
+
   // Emails (Step 6). GH_INVITE_TO, if set, gets one real invite: use an SES-verified inbox you own.
   const inv = JSON.parse(await run('invite', share.groupId));
   check('Invite to a test address is refused', /does not look right/.test(inv.reserved), inv.reserved);
@@ -113,7 +121,7 @@ const { Amplify } = await import('aws-amplify');
 const { signIn, signOut, getCurrentUser } = await import('aws-amplify/auth');
 const { generateClient } = await import('aws-amplify/data');
 Amplify.configure(outputs);
-const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', 'taken-b': 'B', stranger: 'C', 'stranger-watch': 'C', places: 'C', invite: 'A', 'stranger-invite': 'C' }[role];
+const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', 'taken-b': 'B', 'check-a': 'A', 'checks-b': 'B', 'checks-c': 'C', stranger: 'C', 'stranger-watch': 'C', places: 'C', invite: 'A', 'stranger-invite': 'C' }[role];
 await signOut().catch(() => {});
 await signIn({ username: process.env[`GH_${user}_EMAIL`], password: process.env[`GH_${user}_PASS`] });
 const me = await getCurrentUser();
@@ -205,6 +213,22 @@ if (role === 'plan-b') {
   const sentAt = Date.now();
   const late = spotOf(await client.mutations.runningLate({ groupId, memberId: kabir.id, minutes: 6 }));
   say({ first: first?.spot, firstWhy: first?.plan.explanation, late: late?.spot, lateWhy: late?.plan.explanation, friends: (late?.plan.friends ?? []).map((f) => f.name), sentAt });
+}
+
+if (role === 'check-a') {
+  const [groupId] = rest;
+  // The group's agreed bench (shared id), from its plan.
+  const plan = await client.models.PlanRecord.get({ id: groupId });
+  const spotId = (plan.data?.plan ? json(plan.data.plan) : null)?.plan?.spotId;
+  const r = await client.mutations.checkSun({ groupId, spotId, saw: 'sun' });
+  const c = r.data;
+  say({ saved: !r.errors && !!c, predicted: c?.predicted, time: c ? `${Math.floor(c.minute / 60)}:${String(c.minute % 60).padStart(2, '0')}` : r.errors?.[0]?.message });
+}
+if (role === 'checks-b' || role === 'checks-c') {
+  const [groupId] = rest;
+  const list = await client.models.SunCheck.list({ filter: { groupId: { eq: groupId } } });
+  const add = role === 'checks-c' ? refused(await client.mutations.checkSun({ groupId, spotId: 'osm:0', saw: 'sun' })) : null;
+  say({ count: list.data?.length ?? 0, add });
 }
 
 if (role === 'taken-b') {

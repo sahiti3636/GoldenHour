@@ -89,13 +89,27 @@ try {
   await at('plan');
   await has('9 min break');
 
-  // Reporting shade never moves the group by itself.
-  await act('report');
+  // Reporting shade (planning ahead) never moves the group by itself.
+  await act('check');
+  await has('Is it in direct sun right now, at 7:40 am?');
   await act('report-yes');
   await at('short');
   await act('switch');
   await at('plan');
-  await page.goBack();
+
+  // A sun check: kept with the prediction for 7:40 am, and counted under Prediction checks.
+  await act('check');
+  await page.locator('[data-act="check-yes"][data-v="sun"]').click();
+  await act('check');
+  await page.locator('[data-act="check-yes"][data-v="shade"]').click();
+  await page.goto(url + '#map');
+  await at('map');
+  await act('layers');
+  await act('checks');
+  await has('Prediction checks');
+  await has('2 checks.');
+  assert.equal(await page.locator('.checklist li').count(), 2);
+  await page.keyboard.press('Escape');
   await at('map').catch(() => {});
 
   for (const mode of ['run', 'destination']) {

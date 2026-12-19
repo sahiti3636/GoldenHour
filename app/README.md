@@ -30,6 +30,7 @@ With a backend the app adds, for signed-in people:
 - **Sign in** with an emailed code, or with a password.
 - **Share this group**: an invite link to copy or email. Friends sign in and tap their name. Each person changes only their own details, and every change reaches the others within about a second.
 - **One plan for everyone**: Find our sunny spot, Running late and Bench taken ask the plan Lambda, and every phone shows the same answer.
+- **Shared sun checks**: everyone in the group sees each other's checks (below).
 - **Address search** for a starting point near the parks.
 - **Emails**: "meeting moved", and "time to leave" at each person's own leave time. Each person can turn these off under Email me in their own details.
 
@@ -61,6 +62,18 @@ Start walk opens a live view with pause, finish and a cue for the next change be
 
 If the agreed bench is occupied, one tap on **Bench taken** finds another. The team planner's `evaluateOptions()` scores every free bench unchanged, for sun, opening hours, seats and everyone's deadlines. Among those that still give everyone the full break, the app picks the one with the least extra walking for the whole group, then the least for any one person, then the planner's own order. The person who tapped, and anyone whose planned arrival has passed, walk over from the taken bench; the others still come from their start. On the meeting day "now" is the real time; on any other day (a demo) it is the planned meeting time, when everyone is there. Who is already there is worked out from the plan's times, not from anyone's location. The taken bench is left out of every plan for the rest of that day. In a shared group the plan Lambda does this, and every phone gets the move. Code: `benchTaken()` in [src/model.ts](src/model.ts).
 
+## Sun checks
+
+Sun times are predictions, so the app lets people check them. At a bench, **Check the sun** asks one question: is it in direct sun right now? The answer is kept with the prediction for that minute, from the building-shade sun times without anyone's reports, so the comparison stays fair even if the sun times are recomputed later. Each check is one of:
+
+- **Matched**: what was seen is what was predicted.
+- **Didn't match**: shown with the nearest predicted change, which tells whether shade came earlier or later than predicted.
+- **Too close to call**: within 5 minutes of a predicted change between sun and shade, whatever was seen.
+
+**Prediction checks** (under Map layers, and on each bench) shows the counts, overall and by bench, each bench's predicted sun with the checks on it, and a CSV download for whoever recalibrates the shadow engine. It shows counts, not percentages: a few checks prove little either way. An "In shade" answer on the day also hides that bench's sun for 45 minutes, as a shade report does, and the plan is checked again. To try a plan ahead of time, the same sheet can still mark a bench shaded at the plan's time; that stays on the phone.
+
+In a shared group the plan Lambda records each check (`checkSun`), with the server's own time and its own sun times; the group's members can read them, nobody else can. Without a backend, checks stay on the phone. There are no real checks yet: the screen starts empty until someone checks the benches on site. Code: `makeCheck()`, `verdict()` and `checkSummary()` in [src/model.ts](src/model.ts).
+
 ## Street view and looks
 
 Street view on the map lets you stand on any mapped road, path or building front. Drag to look around, tap ahead or use the arrows to move, and use W, S, A, D or the arrow keys on a keyboard. Escape returns to the map. Google Street View opens the same position and heading online. Coverage varies and no Google imagery is in the app.
@@ -80,9 +93,9 @@ The palette button switches between Light, Dark and Festive, with Fog as a separ
 
 ## Limits
 
-- Sun times are clear-sky estimates from buildings only and have not been checked on site. Low confidence marks spots where ESA land cover shows trees around the bench.
+- Sun times are clear-sky estimates from buildings only. Sun checks compare them with what people see, but none have been made on site yet. Low confidence marks spots where ESA land cover shows trees around the bench.
 - The hostels and other starting points are sample locations in `src/model.ts`. Bench positions and seats come from OpenStreetMap. Spot names are descriptive.
-- Without a backend, plans and delays stay in one browser. Shade reports always do.
+- Without a backend, plans, delays and sun checks stay in one browser. Shade reports made to try a plan ahead of time always do.
 - Tree shadows in the 3D view are for looks. They do not change sun times.
 - Step-free is not an accessibility survey. Rounds you take alone still use the simulation's map and only avoid ways mapped as steps.
 

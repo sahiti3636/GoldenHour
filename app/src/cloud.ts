@@ -149,11 +149,12 @@ type ModelApi = {
   observeQuery(opts: Row): { subscribe(o: { next(v: { items: Row[] }): void; error(e: unknown): void }): { unsubscribe(): void } };
 };
 type Client = {
-  models: Record<'Group' | 'Member', ModelApi> & { PlanRecord: { get(k: Row): Promise<Result<Row>> } };
+  models: Record<'Group' | 'Member' | 'SunCheck', ModelApi> & { PlanRecord: { get(k: Row): Promise<Result<Row>> } };
   queries: Record<'searchPlaces', (args: Row) => Promise<Result<{ label: string; lon: number; lat: number }[]>>>;
   mutations: Record<'joinGroup' | 'claimMember', (args: Row) => Promise<Result<{ groupId: string; name: string; members: JoinMember[] }>>> &
     Record<'replan' | 'runningLate' | 'benchTaken', (args: Row) => Promise<Result<Row>>> &
-    Record<'inviteByEmail', (args: Row) => Promise<Result<boolean>>>;
+    Record<'inviteByEmail', (args: Row) => Promise<Result<boolean>>> &
+    Record<'checkSun', (args: Row) => Promise<Result<Row>>>;
   subscriptions: Record<'onPlanChanged', (args: Row) => { subscribe(o: { next(v: Row): void; error(e: unknown): void }): { unsubscribe(): void } }>;
 };
 let client: Client | null = null;
@@ -361,6 +362,45 @@ export function watchPlan(groupId: string, on: (u: PlanUpdate) => void, fail: (e
   api()
     .models.PlanRecord.get({ id: groupId })
     .then((r) => { const u = toUpdate(r.data); if (u) on(u); }, fail);
+  return () => sub.unsubscribe();
+}
+
+/* --------------------------------------------------------------- sun checks */
+
+/** A sun check as stored (see amplify/data/resource.ts). `spotId` is the shared bench id. */
+export type CloudCheck = {
+  id: string;
+  spotId: string;
+  date: string;
+  minute: number;
+  saw: 'sun' | 'shade';
+  predicted: 'sun' | 'shade';
+  edgeAt: number | null;
+  source: 'engine' | 'simulation';
+  by: string | null;
+};
+const toCheck = (r: Row): CloudCheck => ({
+  id: r.id,
+  spotId: r.spotId,
+  date: r.date,
+  minute: r.minute,
+  saw: r.saw,
+  predicted: r.predicted,
+  edgeAt: r.edgeAt ?? null,
+  source: r.source,
+  by: r.by ?? null,
+});
+
+/** "Is this bench in the sun right now?" The backend sets the time and the prediction. */
+export async function checkSun(groupId: string, spotId: string, saw: 'sun' | 'shade') {
+  return toCheck(ok(await api().mutations.checkSun({ groupId, spotId, saw }))!);
+}
+
+/** Calls `on` with the group's sun checks, now and after every new one. */
+export function watchChecks(groupId: string, on: (checks: CloudCheck[]) => void, fail: (e: unknown) => void): () => void {
+  const sub = api()
+    .models.SunCheck.observeQuery({ filter: { groupId: { eq: groupId } } })
+    .subscribe({ next: ({ items }) => on(items.map(toCheck)), error: fail });
   return () => sub.unsubscribe();
 }
 

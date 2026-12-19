@@ -50,6 +50,8 @@ type Saved = {
   note: { spotId: string; text: string } | null;
   shorten: number | null;
   reports: M.Report[];
+  /** Sun checks made on this phone outside a shared group (a shared group's are on the backend). */
+  checks: M.SunCheck[];
   saved: string[];
   layers: Layers;
   look: Look;
@@ -92,6 +94,7 @@ const fresh = (): Saved => ({
   note: null,
   shorten: null,
   reports: [],
+  checks: [],
   saved: [],
   layers: { trees: true, edge: true, benches: false, sunPath: false },
   look: 'light',
@@ -384,7 +387,8 @@ function spotScreen() {
                 : 'Clear sky and building shade only. Trees and clouds are not counted.'
             }</span></div>`
       }
-      <div class="actions"><button class="line" data-act="report">${icon('flag')}Report shade</button>
+      ${checkLink(s)}
+      <div class="actions"><button class="line" data-act="check">${icon('sun')}Check the sun</button>
       <button class="main" data-act="meet">${state.spotId === s.id && !rounding() ? `See ${state.alone ? 'my' : 'our'} plan` : state.alone ? 'Walk here' : 'Meet here'}${icon('next')}</button></div>
     </div>
   </div>`;
@@ -427,7 +431,7 @@ function planScreen() {
       <h2>${state.alone ? 'Your times' : 'Friend arrivals'}</h2>${arrivalRows(p)}
       <div class="actions"><button class="line" data-act="late">${icon('clock')}Running late</button>
       <button class="line" data-act="taken">${icon('bench')}Bench taken</button></div>
-      <div class="actions">${state.alone ? `<button class="main" data-act="start" data-v="to-${p.spot.id}">${icon('walk')}Start walk</button>` : `<button class="main" data-act="report">${icon('flag')}Report shade</button>`}</div>
+      <div class="actions">${state.alone ? `<button class="main" data-act="start" data-v="to-${p.spot.id}">${icon('walk')}Start walk</button>` : `<button class="main" data-act="check">${icon('sun')}Check the sun</button>`}</div>
       ${credit}
     </div>
   </div>`;
@@ -1031,6 +1035,14 @@ function startWatch() {
   if (!state.cloud || !signedIn || stopWatch) return;
   const groupId = state.cloud.groupId;
   const stopPlans = C.watchPlan(groupId, usePlan, () => {});
+  const stopChecks = C.watchChecks(
+    groupId,
+    (list) => {
+      groupChecks = list.flatMap((c) => fromCloud(c) ?? []);
+      if (screen === 'spot') render(true);
+    },
+    () => {},
+  );
   const stopGroup = C.watchGroup(
     groupId,
     (snap) => {
@@ -1048,6 +1060,7 @@ function startWatch() {
   );
   stopWatch = () => {
     stopPlans();
+    stopChecks();
     stopGroup();
   };
 }
@@ -1402,13 +1415,99 @@ function lateSheet() {
 }
 const reportSpot = () => (screen === 'spot' ? spotById(viewing) : spotById(state.spotId));
 const reportMinute = () => (screen === 'spot' ? minute : current().start);
-function reportSheet() {
+/* ------------------------------------------------------------- sun checks */
+// "Is this bench in the sun right now?" Each answer is kept with the prediction for that minute
+// (M.makeCheck), so people can see how often the predictions are right. In a shared group the
+// backend sets the time and the prediction, and the group's members see each other's checks.
+
+/** The shared group's checks, as the app's SunCheck (the app's bench ids). */
+let groupChecks: (M.SunCheck & { id: string })[] = [];
+const fromCloud = (c: C.CloudCheck) => {
+  const s = M.spots.find((x) => x.spotId === c.spotId);
+  return s ? { ...c, spotId: s.id } : null;
+};
+const allChecks = (): M.SunCheck[] => {
+  const seen = new Set<string>();
+  return [...(state.cloud ? groupChecks : []), ...state.checks].filter((c) => {
+    const key = [c.spotId, c.date, c.minute, c.saw].join('|');
+    return !seen.has(key) && !!seen.add(key);
+  });
+};
+const tally = (t: { match: number; miss: number; close: number }) => {
+  const judged = t.match + t.miss;
+  const close = t.close ? `${judged ? ', ' : ''}${t.close} too close to call` : '';
+  return (judged ? `${t.match} of ${judged} matched the prediction` : '') + close;
+};
+function checkLink(s: M.Spot) {
+  const t = M.checkSummary(allChecks().filter((c) => c.spotId === s.id));
+  return t.total
+    ? `<button class="link" data-act="checks">${icon('check')}<span>Sun checks here<small>${tally(t)}</small></span>${icon('right')}</button>`
+    : '';
+}
+const thanks = (c: M.SunCheck) => {
+  const v = M.verdict(c);
+  return v === 'match'
+    ? `Thanks. ${c.saw === 'sun' ? 'Sunny' : 'Shade'}, as predicted.`
+    : v === 'miss'
+      ? `Thanks. The prediction said ${c.predicted}, so this is noted as a miss.`
+      : `Thanks. A change was predicted at ${clock(c.edgeAt!)}, so this one is too close to call.`;
+};
+function checkSheet() {
   const s = reportSpot();
+  const today = M.bengaluruNow();
+  const [rise, set] = M.daylight(today.date);
+  // The old "report shade", for trying a plan ahead of time. It stays on this phone.
+  const practice = `<p class="muted try">Planning ahead? <button data-act="report-yes">Mark ${s.the} shaded at ${clock(reportMinute())}</button> to see how the plan changes. This stays on this phone.</p>`;
   sheet(
-    'Report shade',
-    `<p>Mark ${s.the} as shaded at <b>${clock(reportMinute())}</b>? Its sun is hidden for ${M.REPORT_MIN} minutes and your plan is checked again.</p>
-    <p class="muted">Reports stay on this device.</p>
-    <div class="actions"><button class="line" data-act="close">Cancel</button><button class="main" data-act="report-yes">${icon('flag')}Report shade</button></div>`,
+    'Check the sun',
+    today.minute >= rise && today.minute <= set
+      ? `<p>Are you at ${s.the}? Is it in direct sun right now, at ${clock(today.minute)}?</p>
+    <div class="actions"><button class="line" data-act="check-yes" data-v="shade">${icon('flag')}In shade</button><button class="main" data-act="check-yes" data-v="sun">${icon('sun')}Sunny</button></div>
+    <p class="muted">Your answer is kept with the prediction for this minute. ${sharing() ? 'Your group sees it.' : 'It stays on this phone.'}</p>${practice}`
+      : `<p>Sun checks are made at a bench in daylight. It is ${clock(today.minute)} now.</p>${practice}`,
+  );
+}
+function checksSheet() {
+  const list = allChecks();
+  if (!list.length)
+    return sheet(
+      'Prediction checks',
+      `<p>No checks yet.</p><p>At a bench, tap <b>Check the sun</b> and say whether it is sunny or in shade. Each check is kept with the prediction for that minute, so you can see how often the predictions are right.</p>
+      <p class="muted">Checks within ${M.CLOSE_MIN} minutes of a predicted change between sun and shade are too close to call.</p>`,
+    );
+  const sum = M.checkSummary(list);
+  const block = (s: M.Spot) => {
+    const mine = list.filter((c) => c.spotId === s.id).sort((a, b) => (a.date + clock(a.minute) < b.date + clock(b.minute) ? 1 : -1));
+    const date = mine[0].date;
+    const [rise, set] = M.daylight(date);
+    const pos = (m: number) => Math.min(100, Math.max(0, (100 * (m - rise)) / (set - rise)));
+    const windows = M.modelWindows(s, date);
+    const dots = mine
+      .filter((c) => c.date === date)
+      .map((c) => `<em class="${M.verdict(c)}" style="left:${pos(c.minute)}%" title="${clock(c.minute)}: saw ${c.saw}"></em>`)
+      .join('');
+    const word = { match: 'Matched', miss: "Didn't match", close: 'Too close to call' };
+    return `<section class="checks"><h3>${s.name}<small>${tally(sum.bySpot.get(s.id)!)}</small></h3>
+      <p class="muted">Predicted sun, ${dayName(date).toLowerCase() === 'today' ? 'today' : dayName(date)}:</p>
+      <div class="timeline" role="img" aria-label="Predicted sun ${windows.map((w) => clock(w.startMin) + ' to ' + clock(w.endMin)).join(', ') || 'at no time'}">
+        ${windows.map((w) => `<i style="left:${pos(w.startMin)}%;width:${pos(w.endMin) - pos(w.startMin)}%"></i>`).join('')}${dots}</div>
+      <div class="marks"><span class="start" style="left:0">${clock(rise)}</span><span class="end" style="left:100%">${clock(set)}</span></div>
+      <ul class="checklist">${mine
+        .slice(0, 6)
+        .map((c) => {
+          const v = M.verdict(c);
+          const edge = v !== 'match' && c.edgeAt !== null ? ` · change predicted at ${clock(c.edgeAt)}` : '';
+          return `<li class="${v}"><i></i><span><b>${dayName(c.date)}, ${clock(c.minute)}</b>Saw ${c.saw}, predicted ${c.predicted}${edge}</span><em>${word[v]}</em></li>`;
+        })
+        .join('')}</ul></section>`;
+  };
+  sheet(
+    'Prediction checks',
+    `<p class="tally"><b>${tally(sum)}</b></p>
+    <p class="muted">${sum.total} ${sum.total === 1 ? 'check' : 'checks'}. Each is what someone saw at a bench, next to the prediction for that minute. Checks within ${M.CLOSE_MIN} minutes of a predicted change are too close to call. A few checks prove little either way.</p>
+    ${M.spots.filter((s) => sum.bySpot.has(s.id)).map(block).join('')}
+    <div class="actions"><button class="main" data-act="checks-csv">${icon('out')}Download as CSV</button></div>
+    <p class="muted">${state.cloud ? "Your group's checks are seen only by its members." : 'Checks stay on this phone.'}</p>`,
   );
 }
 function takenSheet() {
@@ -1454,13 +1553,14 @@ function layersSheet() {
       (WALK
         ? `<a class="link" href="GoldenHour-Walk.html" target="_blank" rel="noopener">${icon('walk')}<span>Walk the park<small>Open the immersive 3D walk</small></span>${icon('right')}</a>`
         : '') +
+      `<button class="link" data-act="checks">${icon('check')}<span>Prediction checks<small>What people saw at the benches, against the prediction</small></span>${icon('right')}</button>` +
       `<button class="link" data-act="credits">${icon('info')}<span>Data and credits<small>Sources and what the model leaves out</small></span>${icon('right')}</button>`,
   );
 }
 const creditsSheet = () =>
   sheet(
     'Data and credits',
-    `<div class="prose"><p>Sun times are clear-sky estimates from building footprints and heights at Swabhiman Park, HSR Layout, Bengaluru. They leave out tree shade, clouds, terrain and sun lower than 5 degrees. They have not been checked on site. ${
+    `<div class="prose"><p>Sun times are clear-sky estimates from building footprints and heights at Swabhiman Park, HSR Layout, Bengaluru. They leave out tree shade, clouds, terrain and sun lower than 5 degrees. Prediction checks (under Map layers) compare them with what people see at the benches. ${
       M.sunSource(state.date) === 'engine'
         ? "Bench sun times for this date come from the team's shadow engine."
         : "The team's shadow engine has not covered this date yet, so bench sun times are the 3D model's own estimate."
@@ -1794,7 +1894,52 @@ const actions: Record<string, (v: string) => void> = {
     go('plan');
     toast((state.alone ? 'You now arrive at ' : 'Meeting moved to ') + clock(current().meet));
   },
-  report: reportSheet,
+  check: checkSheet,
+  checks: checksSheet,
+  'checks-csv'() {
+    const url = URL.createObjectURL(new Blob([M.checksCsv(allChecks())], { type: 'text/csv' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'goldenhour-sun-checks.csv' });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+  'check-yes'(v) {
+    const s = reportSpot();
+    const saw = v as M.Seen;
+    const today = M.bengaluruNow();
+    closeSheet();
+    // In shade on the day itself: the bench's sun is hidden for a while, as a shade report does.
+    const shade = () => {
+      if (saw !== 'shade' || state.date !== today.date) return false;
+      const entry = { spotId: s.id, date: today.date, minute: today.minute };
+      state.reports = [...state.reports.filter((r) => r.spotId !== s.id || r.date !== today.date), entry];
+      return true;
+    };
+    if (sharing()) {
+      const groupId = state.cloud!.groupId;
+      C.checkSun(groupId, s.spotId, saw)
+        .then((c) => {
+          const mine = fromCloud(c);
+          if (mine) {
+            groupChecks = [...groupChecks.filter((x) => x.id !== mine.id), mine];
+            toast(thanks(mine));
+          }
+          if (!shade()) return render(true);
+          // The group's plan counts the shade answer; asking for a plan sends it to every phone.
+          if (s.id !== state.spotId) return render(true);
+          return C.replan(groupId).then((u) => {
+            if (u) usePlan(u, true);
+            go('plan');
+          });
+        })
+        .catch((e) => toast(C.problem(e)));
+      return;
+    }
+    const c = M.makeCheck(s, today.date, today.minute, saw);
+    state.checks = [...state.checks, c].slice(-500);
+    toast(thanks(c));
+    if (shade() && screen !== 'spot') go('plan');
+    else render(true);
+  },
   'report-yes'() {
     const s = reportSpot();
     const entry = { spotId: s.id, date: state.date, minute: reportMinute() };

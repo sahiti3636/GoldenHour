@@ -455,3 +455,23 @@ fieldset input:focus-visible + span { outline: 2.5px solid #b87412; outline-offs
 /* The invite sheet: link, buttons, then "email it" below them */
 #inviteForm { margin-top: 18px; }
 #inviteForm .soft { width: 100%; }
+
+/* Sun checks */
+.try button { font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.tally { font-size: 18px; margin-bottom: 4px; }
+.checks { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.checks h3 { display: flex; flex-direction: column; margin: 0 0 4px; font-size: 17px; }
+.checks h3 small { font-size: 13.5px; font-weight: 450; color: var(--muted); }
+.checks .timeline em { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; border: 2px solid #fffaf5; }
+.checks .timeline em.match { background: #3d7a4a; }
+.checks .timeline em.miss { background: #b4523f; }
+.checks .timeline em.close { background: #8a7f78; }
+.checklist { list-style: none; margin: 8px 0 0; padding: 0; }
+.checklist li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.checklist li span { flex: 1; }
+.checklist li b { display: block; font-size: 14px; }
+.checklist li i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.checklist li em { font-style: normal; font-weight: 600; font-size: 13px; }
+.checklist .match i { background: #3d7a4a; }
+.checklist .miss i { background: #b4523f; }
+.checklist .close i { background: #8a7f78; }
