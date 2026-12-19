@@ -180,6 +180,25 @@ Adds `minutes` to that friend's `delayMin`, leaves `currentSpotId` as it was, ca
 - **Bench stays:** `The courtyard still works with Kabir arriving at 8:21 am. Meet at 8:21 am and stay until 8:33 am, with 2 minutes to spare.`
 - **Nothing fits:** the late friend's arrival, then the shortfall explanation.
 
+## How late can each friend be? (`planner/slack.ts`)
+
+`delayRoom(request, intervals, graph, spots)` returns, for each friend, on top of any delay they already have:
+
+- `keepMin`: the most minutes late with the plan's bench still giving the full break,
+- `nextSpotId`: the bench the planner moves the group to one minute after that,
+- `anyMin`: the most minutes late with some bench still giving the full break,
+- an `explanation`, such as "Kabir can be up to 3 minutes late and the courtyard still works. Later than that, the group moves to the garden. Up to 9 minutes late, a bench still works."
+
+A friend's delay only moves their own arrival, and an option fits when the latest arrival plus the break is no later than its end. So each option fits up to one delay and never after it, and so do a bench and the whole park. The limits are found by binary search with the planner's own `evaluateOptions`, so they always agree with `plan()`. The tests check every delay up to the deadline against `plan()`, on the worked example and on the real HSR Layout data. The app shows these limits on the plan screen.
+
+## Replanning mid-walk (checkpoints)
+
+A `Friend` may carry `checkpoint: { nodeId, atMin }`: where they are on the way and when. The walk to the bench then starts at the checkpoint at `atMin` (plus `delayMin`). The walk home is still from the bench to the friend's own home (`startNodeId`), so `routeTo` starts at the checkpoint and `routeBack` ends at home. A checkpoint at home at the departure time gives exactly the same plan as none.
+
+In the app, when someone reports running late, everyone already on the way at the minute that person was due to leave gets a checkpoint. It is the next graph node they reach on their planned route, or the bench if they are already there. The app does not track anyone: positions come from the planned walks. Each checkpoint's minute is timed with the planner's own walk from that node, so anyone who carries on to the same bench arrives at exactly the same minute as before. On 17 December, with Kabir 6 minutes late, Asha is already walking towards the courtyard. Routed from where she is, she reaches the central walk at 8:18 am, not 8:15 am as from home.
+
+Shared groups do not use checkpoints yet. The plan Lambda plans from home, and phones drop their checkpoints when a shared plan arrives. Storing the checkpoints with the group's plan is the remaining step.
+
 ## Using `plan()` and `applyDelay()` from a Lambda
 
 Both are pure: data in, data out, with no file reads, clock, randomness or `Date`, and no dependencies. Import `planner/plan.ts` and `planner/delay.ts`; they only import `planner/route.ts` and the types in `contract/types.ts`. Load `data/graph.json`, the `properties` of each feature in `data/spots.geojson`, and the engine's `data/sunIntervals.json` once per cold start, and pass them in. Neither function changes its inputs. Imports use `.js` extensions (NodeNext), which work with esbuild, tsx, Vitest and plain Node.

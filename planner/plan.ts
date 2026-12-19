@@ -10,7 +10,8 @@
  * each of the spot's opening intervals separately:
  *
  *   arrive_i   = departMin_i + delayMin_i + minutesTo(spot)
- *   walkBack_i = minutesTo(spot)                 (same route reversed)
+ *                (with a checkpoint: checkpoint.atMin + delayMin_i + minutes from the checkpoint)
+ *   walkBack_i = minutes from the spot to the friend's home (startNodeId)
  *   leaveBy_i  = deadlineMin_i - walkBack_i
  *   start      = max(all arrive_i, sun.startMin, open.startMin)
  *   end        = min(all leaveBy_i, sun.endMin, open.endMin)
@@ -71,7 +72,23 @@ function validate(request: PlanRequest, graph: Graph): void {
       throw new Error(`${f.name}'s deadline (${f.deadlineMin}) is earlier than their departure (${f.departMin})`);
     }
     if (!Number.isFinite(f.delayMin) || f.delayMin < 0) throw new Error(`${f.name}'s delay must be 0 or more minutes, got ${f.delayMin}`);
+    if (f.checkpoint) {
+      if (!nodeIds.has(f.checkpoint.nodeId)) throw new Error(`${f.name}'s checkpoint "${f.checkpoint.nodeId}" is not in the graph`);
+      if (!Number.isFinite(f.checkpoint.atMin)) throw new Error(`${f.name}'s checkpoint time must be a number of minutes, got ${f.checkpoint.atMin}`);
+    }
   }
+}
+
+/** When the friend sets off towards the bench: from home, or from their checkpoint. */
+export const setOffMin = (f: PlanRequest["friends"][number]) => (f.checkpoint ? f.checkpoint.atMin : f.departMin) + f.delayMin;
+
+/** Searches from each friend's home, and from each friend's checkpoint (the home search when there is none). */
+export function friendReaches(request: PlanRequest, graph: Graph): { to: Map<string, Reach>[]; home: Map<string, Reach>[] } {
+  const ix = buildIndex(graph);
+  const home = request.friends.map((f) => travelFrom(ix, f.startNodeId, f.paceMPerMin, f.stepFree));
+  const to = request.friends.map((f, i) =>
+    f.checkpoint && f.checkpoint.nodeId !== f.startNodeId ? travelFrom(ix, f.checkpoint.nodeId, f.paceMPerMin, f.stepFree) : home[i]);
+  return { to, home };
 }
 
 // ---------------------------------------------------------------- options
@@ -95,24 +112,30 @@ function limitOf(end: number, leaveBys: number[], names: string[], sunEnd: numbe
   return { kind: "closing" };
 }
 
-/** Every option for every reachable spot, in spotId order. */
-export function evaluateOptions(request: PlanRequest, reaches: Map<string, Reach>[], intervals: SunInterval[], spots: Spot[]): Option[] {
+/**
+ * Every option for every reachable spot, in spotId order. `reaches` are the searches each friend walks
+ * to the spot on; `home` are the searches from their homes, for the walk back (the same when nobody
+ * has a checkpoint).
+ */
+export function evaluateOptions(request: PlanRequest, reaches: Map<string, Reach>[], intervals: SunInterval[], spots: Spot[],
+  home: Map<string, Reach>[] = reaches): Option[] {
   const sun = sunBySpot(intervals, request.date);
   const names = request.friends.map((f) => f.name);
   const out: Option[] = [];
   const ordered = [...spots].sort((a, b) => (a.spotId < b.spotId ? -1 : a.spotId > b.spotId ? 1 : 0));
   for (const spot of ordered) {
-    // Drop the spot if any friend has no allowed route to it.
+    // Drop the spot if any friend has no allowed route to it, or back home from it.
     const minutes = reaches.map((r) => r.get(spot.nodeId)?.minutes);
-    if (minutes.some((m) => m === undefined)) continue;
+    const back = home.map((r) => r.get(spot.nodeId)?.minutes);
+    if (minutes.some((m) => m === undefined) || back.some((m) => m === undefined)) continue;
     // Too few seats for the group. Unknown seats (null) are kept.
     if (spot.seats !== null && spot.seats < request.friends.length) continue;
     const record = sun.get(spot.spotId);
     if (!record) continue;
 
     const friends: FriendTiming[] = request.friends.map((f, i) => {
-      const walk = minutes[i]!;
-      return { arriveMin: f.departMin + f.delayMin + walk, walkBackMin: walk, leaveByMin: f.deadlineMin - walk };
+      const walkBack = back[i]!;
+      return { arriveMin: setOffMin(f) + minutes[i]!, walkBackMin: walkBack, leaveByMin: f.deadlineMin - walkBack };
     });
     const latestArrive = Math.max(...friends.map((t) => t.arriveMin));
     const earliestLeave = Math.min(...friends.map((t) => t.leaveByMin));
@@ -187,24 +210,24 @@ function limitPhrase(o: Option, names: string[]): string {
 
 // ---------------------------------------------------------------- output
 
-function friendPlans(request: PlanRequest, reaches: Map<string, Reach>[], o: Option): FriendPlan[] {
-  return request.friends.map((f, i) => {
-    const routeTo = pathTo(reaches[i], o.spot.nodeId)!;
-    return {
-      name: f.name,
-      arriveMin: o.friends[i].arriveMin,
-      walkBackMin: o.friends[i].walkBackMin,
-      leaveByMin: o.friends[i].leaveByMin,
-      routeTo,
-      routeBack: [...routeTo].reverse(),
-    };
-  });
+function friendPlans(request: PlanRequest, r: Reaches, o: Option): FriendPlan[] {
+  return request.friends.map((f, i) => ({
+    name: f.name,
+    arriveMin: o.friends[i].arriveMin,
+    walkBackMin: o.friends[i].walkBackMin,
+    leaveByMin: o.friends[i].leaveByMin,
+    // From home, or from the checkpoint; and always back to the friend's own home.
+    routeTo: pathTo(r.to[i], o.spot.nodeId)!,
+    routeBack: [...pathTo(r.home[i], o.spot.nodeId)!].reverse(),
+  }));
 }
+
+type Reaches = ReturnType<typeof friendReaches>;
 
 const changedFrom = (request: PlanRequest, spotId: string | null) =>
   request.currentSpotId !== null && request.currentSpotId !== spotId;
 
-function okPlan(request: PlanRequest, reaches: Map<string, Reach>[], o: Option): Plan {
+function okPlan(request: PlanRequest, reaches: Reaches, o: Option): Plan {
   const names = request.friends.map((f) => f.name);
   return {
     status: "ok",
@@ -228,9 +251,11 @@ function compareShortfall(a: Option, b: Option): number {
 }
 
 /** Why no option has any time at all, in one plain sentence. */
-function nothingFitsReason(request: PlanRequest, reaches: Map<string, Reach>[], intervals: SunInterval[], spots: Spot[]): string {
+function nothingFitsReason(request: PlanRequest, r: Reaches, intervals: SunInterval[], spots: Spot[]): string {
   const n = request.friends.length;
   const who = groupWord(n);
+  // A spot is usable by a friend when they can walk to it and back home from it.
+  const reaches = r.to.map((to, i) => ({ has: (id: string) => to.has(id) && r.home[i].has(id) }));
   const stuck = request.friends.filter((_, i) => !spots.some((s) => reaches[i].has(s.nodeId)));
   if (stuck.length > 0) {
     const f = stuck[0];
@@ -247,7 +272,7 @@ function nothingFitsReason(request: PlanRequest, reaches: Map<string, Reach>[], 
   return `No bench has any sunny time that ${who} can share before you need to head home.`;
 }
 
-function shortfallPlan(request: PlanRequest, reaches: Map<string, Reach>[], options: Option[], intervals: SunInterval[], spots: Spot[]): Plan {
+function shortfallPlan(request: PlanRequest, reaches: Reaches, options: Option[], intervals: SunInterval[], spots: Spot[]): Plan {
   const names = request.friends.map((f) => f.name);
   const who = groupWord(names.length);
   const best = options.filter((o) => o.available > 0).sort(compareShortfall)[0];
@@ -285,10 +310,9 @@ function shortfallPlan(request: PlanRequest, reaches: Map<string, Reach>[], opti
 export function planDetailed(request: PlanRequest, intervals: SunInterval[], graph: Graph, spots: Spot[]):
   { plan: Plan; options: Option[] } {
   validate(request, graph);
-  const ix = buildIndex(graph);
-  // One search per friend, not one per bench.
-  const reaches = request.friends.map((f) => travelFrom(ix, f.startNodeId, f.paceMPerMin, f.stepFree));
-  const options = evaluateOptions(request, reaches, intervals, spots);
+  // One search per friend (two with a checkpoint), not one per bench.
+  const reaches = friendReaches(request, graph);
+  const options = evaluateOptions(request, reaches.to, intervals, spots, reaches.home);
 
   const feasible = options.filter((o) => o.feasible).sort(compareOptions);
   if (feasible.length > 0) {

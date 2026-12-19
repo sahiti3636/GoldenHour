@@ -105,8 +105,11 @@ export function router(graph: Graph) {
       const r = reach(from, paceMPerMin, stepFree);
       const hit = r.get(to);
       if (!hit) return null;
-      const path = pathTo(r, to)!.map((id) => at.get(id)!);
-      return { metres: hit.metres, minutes: hit.minutes, path };
+      const nodes = pathTo(r, to)!;
+      const path = nodes.map((id) => at.get(id)!);
+      // Metres from the start to each node on the way, for working out where a walker is at a given minute.
+      const along = nodes.map((id) => r.get(id)!.metres);
+      return { metres: hit.metres, minutes: hit.minutes, path, nodes, along };
     },
   };
 }

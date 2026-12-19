@@ -43,6 +43,8 @@ type Saved = {
   spotId: string;
   delay: M.Delay | null;
   shorten: number | null;
+  /** Friends already on the way after a mid-walk replan (see M.checkpointsAt). */
+  checkpoints: Record<string, M.Checkpoint> | null;
   reports: M.Report[];
   saved: string[];
   layers: Layers;
@@ -82,6 +84,7 @@ const fresh = (): Saved => ({
   spotId: '',
   delay: null,
   shorten: null,
+  checkpoints: null,
   reports: [],
   saved: [],
   layers: { trees: true, edge: true, benches: false, sunPath: false },
@@ -97,7 +100,7 @@ try {
 if (!state.date || state.date < now.date) {
   // Once the group's window has passed, plan for tomorrow.
   const past = now.minute > (state.alone ? state.solo.until - 20 : Math.min(...state.friends.map((f) => f.from)));
-  Object.assign(state, { date: M.addDays(now.date, past ? 1 : 0), spotId: '', delay: null, shorten: null });
+  Object.assign(state, { date: M.addDays(now.date, past ? 1 : 0), spotId: '', delay: null, shorten: null, checkpoints: null });
   state.reports = state.reports.filter((r) => r.date >= now.date);
   state.live = null;
   state.solo.leave = null;
@@ -120,7 +123,9 @@ let screen: Screen = 'setup',
   viewing = state.spotId || 'lakeside',
   cameFrom: Screen = 'map',
   minute = 500,
-  pending: M.Delay | null = null;
+  pending: M.Delay | null = null,
+  /** Where the others are on the way when the pending delay is reported (mid-walk replanning). */
+  pendingStops: { at: number; checkpoints: Record<string, M.Checkpoint> } | null = null;
 
 /** Everyone in the plan. On your own, that is just you. */
 const ME = 'me';
@@ -138,6 +143,7 @@ const request = (over: Partial<M.Request> = {}): M.Request => ({
   mode: mode(),
   runKm: state.runKm,
   delay: state.delay,
+  checkpoints: state.checkpoints,
   reports: state.reports,
   ...over,
 });
@@ -383,6 +389,24 @@ const arrivalRows = (p: M.Plan) =>
     )
     .join('')}</ul>`;
 
+/** How late each person can be before the bench changes, and before no bench works (planner/slack.ts). */
+function slackRows(p: M.Plan) {
+  if (!p.feasible) return '';
+  const rows = M.howLate(request(), p.spot).map(({ friend, keepMin, anyMin, next, explanation }) => {
+    if (keepMin === null || anyMin === null) return '';
+    const here = keepMin === 0 ? 'On time' : `Up to ${keepMin} min`;
+    const later = next
+      ? `Then ${next.the}, up to ${anyMin} min late`
+      : anyMin > keepMin
+        ? `A bench still works up to ${anyMin} min late`
+        : 'Later, no bench gives the full break';
+    return `<li title="${esc(explanation)}"><i style="background:${colorOf(friend)}"></i><b>${nameOf(friend)}</b><span>${here}</span><small>${later}</small></li>`;
+  });
+  return `<h2>${state.alone ? 'How late can you be?' : 'How late can each person be?'}</h2>
+      <p class="muted">${state.delay || state.checkpoints ? (state.alone ? 'How much later than this plan you can be' : 'How much later than this plan each person can be') : state.alone ? 'How late you can leave' : 'How late each person can leave'} and still have the full break at ${p.spot.the}.</p>
+      <ul class="slack">${rows.join('')}</ul>`;
+}
+
 function planScreen() {
   const p = current();
   const you = crew().find((f) => f.id === (state.alone ? ME : state.you)) ?? crew()[0];
@@ -409,6 +433,7 @@ function planScreen() {
       <p class="strip">${icon('clock')}${p.shade === null ? 'No direct sun at that time' : 'Shade reaches at ' + clock(p.shade)}</p>
       ${extra.map((t) => `<p class="strip plain">${icon('info')}${t}</p>`).join('')}
       <h2>${state.alone ? 'Your times' : 'Friend arrivals'}</h2>${arrivalRows(p)}
+      ${slackRows(p)}
       <div class="actions"><button class="line" data-act="late">${icon('clock')}Running late</button>
       ${state.alone ? `<button class="main" data-act="start" data-v="to-${p.spot.id}">${icon('walk')}Start walk</button>` : `<button class="main" data-act="report">${icon('flag')}Report shade</button>`}</div>
       ${credit}
@@ -419,15 +444,24 @@ function planScreen() {
 function lateScreen() {
   const delay = pending!;
   const who = crew().find((f) => f.id === delay.id)!;
-  const old = current({ delay });
-  const next = old.feasible ? null : alternative({ delay })!;
+  const stops = pendingStops?.checkpoints ?? state.checkpoints;
+  const old = current({ delay, checkpoints: stops });
+  const next = old.feasible ? null : alternative({ delay, checkpoints: stops })!;
+  // Who is already on the way when the delay is reported. Their new routes start from where they are.
+  const walking = pendingStops
+    ? crew().filter((f) => f.id !== delay.id && pendingStops!.checkpoints[f.id] && !state.checkpoints?.[f.id])
+    : [];
+  const names = walking.map((f) => esc(f.name)).join(', ').replace(/, ([^,]+)$/, ' and $1');
+  const onWay = walking.length
+    ? `<p class="strip plain">${icon('walk')}<span>At ${clock(pendingStops!.at)}, when ${does(who, 'was', 'were')} due to leave, ${names} ${walking.length === 1 ? 'is' : 'are'} already on the way. Any new route starts from where they are and still ends at their own home.</span></p>`
+    : '';
   const shown = next ?? old;
   const length = state.shorten ?? state.breakMin;
   const arrive = shown.arrivals.find((a) => a.friend.id === who.id)!.arrive;
   const tile = (p: M.Plan, on: boolean) =>
     `<div class="tile${on ? ' on' : ''}">${photo(p.spot)}<b>${p.spot.name}</b><span>${Math.min(p.sunny, length)} min of sun</span></div>`;
   // The team planner's own words (applyDelay), where they fit; the app's wording otherwise.
-  const planned = M.lateExplanation(request({ delay: null }), delay, spotById(state.spotId));
+  const planned = M.lateExplanation(request({ delay: null, checkpoints: stops }), delay, spotById(state.spotId));
   const reason = planned
     ? esc(planned)
     : next
@@ -447,6 +481,7 @@ function lateScreen() {
     <p class="alert">${icon('clock')}<span>${does(who, 'is', 'are')} <b>${delay.min} min</b> late, now arriving <b>${clock(arrive)}</b>.</span></p>
     <div class="swap${next ? '' : ' single'}">${tile(old, !next)}${next ? icon('next') + tile(next, true) : ''}</div>
     <p class="why">${icon('info')}<span>${reason}</span></p>
+    ${onWay}
     <h2>New plan</h2>
     <ul class="lines"><li>${icon('bench')}<span>${state.alone ? 'Arrive at' : 'Meet at'} ${shown.spot.name}</span><b>${clock(shown.meet)}</b></li>
     <li>${icon('hourglass')}<span>Latest stay</span><b>${clock(shown.latestStay)}</b></li></ul>
@@ -467,7 +502,7 @@ function shortScreen() {
   const you = (name: string) => (state.alone ? name.replace(/^You/, 'you') : name);
   const last = you(esc(p.last.friend.name)),
     first = esc(p.first.friend.name);
-  const leaveBy = p.first.friend.until - p.first.minutes;
+  const leaveBy = p.first.friend.until - p.first.backMinutes;
   const why =
     p.limit === 'route' || p.limit === 'seats'
       ? esc(p.explanation)
@@ -742,7 +777,7 @@ async function openMap() {
     map?.setLines([{ path: r.path, color: '#e59a1f', lit: r.lit }]);
   } else {
     const p = current();
-    const lines = p.arrivals.map((a) => ({ path: a.walk.path, color: colorOf(a.friend) }));
+    const lines = p.arrivals.map((a) => ({ path: a.route, color: colorOf(a.friend) }));
     cast = p.arrivals.map((a) => ({
       id: a.friend.id,
       label: state.alone ? 'You' : a.friend.name.trim().slice(0, 1).toUpperCase(),
@@ -912,7 +947,7 @@ function drawRoute() {
   const p = current();
   const at = drawMap(
     canvas,
-    p.arrivals.map((a) => ({ path: a.walk.path, color: colorOf(a.friend) })),
+    p.arrivals.map((a) => ({ path: a.route, color: colorOf(a.friend) })),
     p.spot.p,
     state.mode === 'run' && !state.alone ? M.parkLoop : undefined,
   )!;
@@ -952,7 +987,7 @@ function openSpot(id: string) {
 /** Choose the best spot for the current request, then show it on the map. */
 function find() {
   onWalk = playing = walkView = false;
-  Object.assign(state, { delay: null, shorten: null });
+  Object.assign(state, { delay: null, shorten: null, checkpoints: null });
   if (rounding()) {
     Object.assign(state.solo, { pick: '', leave: null });
     const r = round();
@@ -1047,6 +1082,8 @@ function usePlan(u: C.PlanUpdate, mine = false) {
     spotId: p.spot ?? state.spotId,
     delay: lateId ? { id: lateId, min: p.delays[lateId] } : null,
     shorten: null,
+    // The backend plans from home: it does not know where anyone is on the way.
+    checkpoints: null,
   });
   store();
   if (['map', 'plan', 'late', 'short', 'spot'].includes(screen)) {
@@ -1438,7 +1475,7 @@ const creditsSheet = () =>
 /* ----------------------------------------------------------------- actions */
 
 const changed = () => {
-  Object.assign(state, { spotId: '', delay: null, shorten: null });
+  Object.assign(state, { spotId: '', delay: null, shorten: null, checkpoints: null });
   Object.assign(state.solo, { pick: '', leave: null });
 };
 const tune = (over: Partial<Solo>) => {
@@ -1720,20 +1757,23 @@ const actions: Record<string, (v: string) => void> = {
         .catch((e) => toast(C.problem(e)));
       return;
     }
-    if (!current({ delay: pending }).feasible && !alternative({ delay: pending })) {
-      state.delay = pending;
+    // Mid-walk replanning: anyone already on the way when this is reported carries on from where they are.
+    pendingStops = state.spotId && !state.alone ? M.checkpointsAt(request(), spotById(state.spotId), pending.id) : null;
+    const over = { delay: pending, checkpoints: pendingStops?.checkpoints ?? state.checkpoints };
+    if (!current(over).feasible && !alternative(over)) {
+      Object.assign(state, over);
       return go('short');
     }
     go('late');
   },
   keep() {
-    state.delay = pending;
+    Object.assign(state, { delay: pending, checkpoints: pendingStops?.checkpoints ?? state.checkpoints });
     const ok = current().feasible;
     go('plan');
     if (ok) toast(state.alone ? 'Your times are updated' : "Everyone's times are updated");
   },
   accept(v) {
-    Object.assign(state, { delay: pending, spotId: v });
+    Object.assign(state, { delay: pending, spotId: v, checkpoints: pendingStops?.checkpoints ?? state.checkpoints });
     go('plan');
     toast('Moved to ' + spotById(v).the);
   },
@@ -1751,7 +1791,7 @@ const actions: Record<string, (v: string) => void> = {
   shift(v) {
     if (state.alone) Object.assign(state.solo, { from: state.solo.from + +v, until: state.solo.until + +v });
     else state.friends = state.friends.map((f) => ({ ...f, from: f.from + +v, until: f.until + +v }));
-    Object.assign(state, { delay: null, shorten: null });
+    Object.assign(state, { delay: null, shorten: null, checkpoints: null });
     closeSheet();
     go('plan');
     toast((state.alone ? 'You now arrive at ' : 'Meeting moved to ') + clock(current().meet));

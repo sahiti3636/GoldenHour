@@ -454,3 +454,11 @@ fieldset input:focus-visible + span { outline: 2.5px solid #b87412; outline-offs
 /* The invite sheet: link, buttons, then "email it" below them */
 #inviteForm { margin-top: 18px; }
 #inviteForm .soft { width: 100%; }
+/* How late can each person be? */
+.slack { font-size: 14px; }
+.slack li { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; gap: 2px 9px; align-items: center; padding: 8px 4px; }
+.slack li + li { border-top: 1px solid var(--line); }
+.slack i { width: 9px; height: 9px; border-radius: 50%; }
+.slack b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.slack span { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.slack small { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }

@@ -108,6 +108,74 @@ test('other times are feasible and respect the filter', () => {
   assert.ok(list.length);
   assert.ok(list.every((o) => o.shift > 0 && o.plan.feasible));
 });
+/* How late can each person be? (planner/slack.ts) */
+test('how late each friend can be matches the plan minute by minute', () => {
+  const cy = spot('courtyard');
+  const rows = M.howLate(ask(), cy);
+  assert.deepEqual(rows.map((r) => [r.friend.id, r.keepMin]), [['asha', 5], ['kabir', 5], ['riya', 5]]);
+  for (const r of rows) {
+    for (let d = 1; d <= r.anyMin + 1; d++) {
+      const delay = { id: r.friend.id, min: d };
+      assert.equal(M.evaluate(cy, ask({ delay })).feasible, d <= r.keepMin, `${r.friend.id} ${d} min at the courtyard`);
+      const best = M.groupPlan(ask({ delay }), cy);
+      assert.equal(best.status, d <= r.anyMin ? 'ok' : 'shortfall', `${r.friend.id} ${d} min anywhere`);
+      if (d === r.keepMin + 1) assert.equal(best.spotId, r.next.spotId, `${r.friend.id} moves to ${r.next.id}`);
+    }
+  }
+  // The story: Kabir 6 minutes late is one past his limit, and the group moves to the central walk.
+  assert.equal(rows.find((r) => r.friend.id === 'kabir').next.id, 'central');
+});
+
+/* Replanning mid-walk */
+test('friends already on the way are placed on their planned route', () => {
+  const cy = spot('courtyard');
+  const { at, checkpoints } = M.checkpointsAt(ask(), cy, 'kabir');
+  assert.equal(M.clock(at), '8:11 am'); // when Kabir was due to leave
+  // Asha left at 8:05 and Riya at 8:10: both are walking. Kabir has not left.
+  assert.deepEqual(Object.keys(checkpoints).sort(), ['asha', 'riya']);
+  const plan = M.evaluate(cy, ask());
+  for (const id of ['asha', 'riya']) {
+    const c = checkpoints[id];
+    const a = plan.arrivals.find((x) => x.friend.id === id);
+    assert.ok(c.atMin >= at && c.atMin <= a.arrive, id + ' is reached between the report and arrival');
+    assert.deepEqual(c.walked[0], a.walk.path[0], id + ' walked from home');
+    assert.ok(a.walk.path.some((p) => M.gap(p, c.walked.at(-1)) < 0.01), id + ' checkpoint is on the planned route');
+  }
+});
+test('carrying on to the same bench keeps every arrival to the minute', () => {
+  const cy = spot('courtyard');
+  const { checkpoints } = M.checkpointsAt(ask(), cy, 'kabir');
+  const before = M.evaluate(cy, ask()).arrivals.map((a) => [a.friend.id, a.arrive, a.home]);
+  const after = M.evaluate(cy, ask({ checkpoints })).arrivals.map((a) => [a.friend.id, a.arrive, a.home]);
+  assert.deepEqual(after, before);
+});
+test('a mid-walk replan routes on from the checkpoint and back to each home', () => {
+  const cy = spot('courtyard');
+  const { checkpoints } = M.checkpointsAt(ask(), cy, 'kabir');
+  const delay = { id: 'kabir', min: 6 };
+  const p = M.rank(ask({ delay, checkpoints }))[0];
+  assert.equal(p.spot.id, 'central');
+  assert.equal(M.groupPlan(ask({ delay, checkpoints }), cy).spotId, p.spot.spotId);
+  const asha = p.arrivals.find((a) => a.friend.id === 'asha');
+  // From her checkpoint on the way to the courtyard she reaches the central walk at 8:18, not 8:15 as from home.
+  assert.equal(M.clock(asha.arrive), '8:18 am');
+  assert.equal(M.clock(M.rank(ask({ delay }))[0].arrivals.find((a) => a.friend.id === 'asha').arrive), '8:15 am');
+  const home = M.placeByName(asha.friend.place).p;
+  assert.ok(M.gap(asha.route[0], home) < 1 && M.gap(asha.back.path[0], home) < 1, 'starts and ends at home');
+  assert.ok(M.gap(asha.route.at(-1), p.spot.p) < 1 && M.gap(asha.back.path.at(-1), p.spot.p) < 1, 'reaches the bench');
+  assert.equal(asha.home, p.end + asha.backMinutes);
+  // The planner's explanation for the move is the same one the app shows.
+  assert.match(M.lateExplanation(ask({ checkpoints }), delay, cy), /^Kabir now arrives at 8:22 am, leaving 9 sunny minutes at the courtyard\./);
+  // The walk is continuous: home, checkpoint, central walk, home.
+  const track = M.trackFor(asha, p, ask({ delay, checkpoints }));
+  let last = track.p[0];
+  for (let m = asha.leave; m <= asha.home; m += 0.1) {
+    const { p: q } = M.trackAt(track, m);
+    assert.ok(M.gap(q, last) < 15, 'jump at ' + m);
+    last = q;
+  }
+});
+
 test('clock and durations', () => {
   assert.deepEqual([0, 720, 785].map(M.clock), ['12:00 am', '12:00 pm', '1:05 pm']);
   assert.deepEqual([54, 60, 505].map(M.duration), ['54 min', '1 h', '8 h 25 min']);
