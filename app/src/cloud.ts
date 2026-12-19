@@ -152,7 +152,7 @@ type Client = {
   models: Record<'Group' | 'Member', ModelApi> & { PlanRecord: { get(k: Row): Promise<Result<Row>> } };
   queries: Record<'searchPlaces', (args: Row) => Promise<Result<{ label: string; lon: number; lat: number }[]>>>;
   mutations: Record<'joinGroup' | 'claimMember', (args: Row) => Promise<Result<{ groupId: string; name: string; members: JoinMember[] }>>> &
-    Record<'replan' | 'runningLate', (args: Row) => Promise<Result<Row>>> &
+    Record<'replan' | 'runningLate' | 'benchTaken', (args: Row) => Promise<Result<Row>>> &
     Record<'inviteByEmail', (args: Row) => Promise<Result<boolean>>>;
   subscriptions: Record<'onPlanChanged', (args: Row) => { subscribe(o: { next(v: Row): void; error(e: unknown): void }): { unsubscribe(): void } }>;
 };
@@ -316,8 +316,12 @@ export async function inviteByEmail(groupId: string, email: string) {
 
 /** A plan as the plan Lambda saves it (PlanRecord.plan). */
 export type SharedPlan = {
-  reason: 'replan' | 'late';
+  reason: 'replan' | 'late' | 'taken';
   late: { friendId: string; minutes: number } | null;
+  /** On "bench taken": the taken bench (app id), who tapped, who was already there, extra metres in all. */
+  taken?: { spot: string; by: string | null; atBench: string[]; extraM: number } | null;
+  /** Benches found taken that day (shared ids). */
+  takenSpots?: string[];
   delays: Record<string, number>;
   /** The app's spot id, or null when no bench fits. */
   spot: string | null;
@@ -342,6 +346,11 @@ export async function runningLate(groupId: string, friendId: string, minutes: nu
   const memberId = rows.get(friendId);
   if (!memberId) throw new Error('That person is not in the shared group yet.');
   return toUpdate(ok(await api().mutations.runningLate({ groupId, memberId, minutes })));
+}
+
+/** The agreed bench is taken: everyone moves to the free bench with the least extra walking. */
+export async function benchTaken(groupId: string) {
+  return toUpdate(ok(await api().mutations.benchTaken({ groupId })));
 }
 
 /** Calls `on` with the group's current plan, then with every new one. Returns a function that stops listening. */

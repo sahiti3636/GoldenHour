@@ -62,6 +62,16 @@ try {
   await at('plan');
   await has('Meet at Central Walk');
 
+  // Bench taken: one tap moves the plan to another bench, and says why.
+  await act('taken');
+  await act('taken-yes');
+  await at('plan');
+  await has('The central walk is taken. Moving to the');
+  assert.ok(!(await page.locator('#phone').innerText()).includes('Meet at Central Walk'));
+  await page.reload();
+  await at('plan');
+  await has('The central walk is taken.');
+
   await act('go', 'map');
   await at('map');
   await act('go', 'setup');

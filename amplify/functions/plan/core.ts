@@ -15,6 +15,9 @@ export type GroupRow = {
   mode?: M.Mode | null;
   runKm?: number | null;
   currentSpotId?: string | null;
+  /** Benches found taken (shared ids), on the day `takenDate`. */
+  takenSpotIds?: string[] | null;
+  takenDate?: string | null;
 };
 export type MemberRow = {
   id: string;
@@ -28,14 +31,23 @@ export type MemberRow = {
   delayMin?: number | null;
   /** Who owns the row: "sub::username". */
   owner?: string | null;
+  /** True once a signed-in person has said "this is me". */
+  claimed?: boolean | null;
   createdAt?: string;
 };
 
 /** What the app shows and every phone receives. Saved as PlanRecord.plan. */
 export type SharedPlan = {
-  reason: 'replan' | 'late';
+  reason: 'replan' | 'late' | 'taken';
   /** On a late report: who, and how many more minutes. */
   late: { friendId: string; minutes: number } | null;
+  /**
+   * On "bench taken": the app's id of the taken bench, who tapped (friend id, or null), the friends
+   * already there (they walk over from it), and the extra walking for the whole group in metres.
+   */
+  taken?: { spot: string; by: string | null; atBench: string[]; extraM: number } | null;
+  /** Benches found taken that day (shared ids). Every plan leaves them out. */
+  takenSpots?: string[];
   /** Each friend's total delay in minutes, by friend id. */
   delays: Record<string, number>;
   /** The app's spot id ("courtyard"), or null on a shortfall without a bench. */
@@ -44,6 +56,9 @@ export type SharedPlan = {
 };
 
 const byCreated = (a: MemberRow, b: MemberRow) => ((a.createdAt ?? '') < (b.createdAt ?? '') ? -1 : (a.createdAt ?? '') > (b.createdAt ?? '') ? 1 : 0);
+
+/** The benches found taken on the group's day. Marks from another day no longer count. */
+export const takenOf = (group: GroupRow) => (group.takenDate === group.date ? [...(group.takenSpotIds ?? [])] : []);
 
 /** The group as the app's Request, in the same friend order every phone uses. */
 export function requestOf(group: GroupRow, members: MemberRow[]) {
@@ -56,6 +71,7 @@ export function requestOf(group: GroupRow, members: MemberRow[]) {
     friends: rows.map((m) => ({ id: m.friendId, name: m.name, place: m.place, from: m.from, until: m.until, pace: m.pace ?? 'Normal', stepFree: m.stepFree })),
     delay: null,
     reports: [],
+    taken: takenOf(group),
   };
   const delays = Object.fromEntries(rows.filter((m) => m.delayMin).map((m) => [m.friendId, m.delayMin!]));
   return { request, delays, rows };
@@ -66,7 +82,7 @@ export function replan(group: GroupRow, members: MemberRow[]): SharedPlan {
   const { request, delays } = requestOf(group, members);
   if (!request.friends.length) throw new Error('This group has nobody in it yet.');
   const { plan } = M.sharedPlan(request, group.currentSpotId ?? null, delays);
-  return { reason: 'replan', late: null, delays, spot: M.spotByShared(plan.spotId)?.id ?? null, plan };
+  return { reason: 'replan', late: null, delays, spot: M.spotByShared(plan.spotId)?.id ?? null, plan, takenSpots: takenOf(group) };
 }
 
 /** runningLate: one friend leaves `minutes` later. */
@@ -81,7 +97,39 @@ export function runningLate(group: GroupRow, members: MemberRow[], memberId: str
     delays: { ...delays, [row.friendId]: (delays[row.friendId] ?? 0) + minutes },
     spot: M.spotByShared(plan.spotId)?.id ?? null,
     plan,
+    takenSpots: takenOf(group),
   };
+}
+
+/**
+ * benchTaken: the agreed bench is taken. The app's benchTaken() picks the bench that still gives
+ * everyone the full break with the least extra walking; those already at the bench walk over from it.
+ * `reporter` is the friend id of the person who tapped; `now` is the time of the tap (minutes after
+ * midnight in India) when the group meets today, else null (the planned meeting time is used).
+ * `added`: minutes to add to each friend's delay, so later plans keep timing them from where they are.
+ */
+export function benchTaken(group: GroupRow, members: MemberRow[], reporter: string | null, now: number | null) {
+  const { request, delays } = requestOf(group, members);
+  const from = M.spotByShared(group.currentSpotId ?? null);
+  if (!from) throw new Error('There is no agreed bench yet.');
+  const move = M.benchTaken({ ...request, delays }, from, { reporter, now });
+  const total = { ...delays };
+  for (const [id, m] of Object.entries(move.added)) total[id] = (total[id] ?? 0) + m;
+  const shared: SharedPlan = {
+    reason: 'taken',
+    late: null,
+    taken: {
+      spot: from.id,
+      by: reporter,
+      atBench: move.atBench,
+      extraM: Object.values(move.extraM).reduce((a, b) => a + b, 0),
+    },
+    delays: total,
+    spot: move.to?.id ?? null,
+    plan: move.plan,
+    takenSpots: [...new Set([...takenOf(group), from.spotId])],
+  };
+  return { shared, added: move.added };
 }
 
 /**
@@ -96,7 +144,8 @@ export function leaveTimes(group: GroupRow, members: MemberRow[], shared: Shared
   const out: Record<string, number> = {};
   rows.forEach((m, i) => {
     const f = plan.friends[i];
-    if (!f) return;
+    // Nobody already at the taken bench needs a "time to leave" email.
+    if (!f || shared.taken?.atBench.includes(m.friendId)) return;
     const start = m.from + (shared.delays[m.friendId] ?? 0);
     out[m.id] = start + Math.max(0, plan.meetMin! - f.arriveMin);
   });

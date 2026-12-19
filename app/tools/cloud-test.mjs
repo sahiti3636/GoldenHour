@@ -77,7 +77,17 @@ if (!role) {
   check('A\'s phone receives it within about a second', a.at > 0 && a.at - b.sentAt < 2000);
   const c = JSON.parse(await cWatch);
   check('Stranger cannot ask for a plan', c.replan === 'refused');
+  check('Stranger cannot mark the bench taken', c.taken === 'refused');
   check('Stranger receives no plans', c.received === 0, `${c.received} received`);
+
+  // Bench taken (B taps it at the central walk): everyone moves to a free bench, A's phone too.
+  const aTaken = run('plan-watch', share.groupId, 'taken');
+  await new Promise((ok) => run.last.once('msg', ok));
+  const t = JSON.parse(await run('taken-b', share.groupId));
+  check('Bench taken: moves from the central walk to another bench', t.spot && t.spot !== 'central', t.why);
+  const at = JSON.parse(await aTaken);
+  check('A\'s phone receives the move', at.spot === t.spot, at.at ? `${at.at - t.sentAt} ms after B tapped` : 'nothing within 15 s');
+  check('Later plans leave the taken bench out', t.replanned && t.replanned !== 'central', t.replanned);
 
   // Emails (Step 6). GH_INVITE_TO, if set, gets one real invite: use an SES-verified inbox you own.
   const inv = JSON.parse(await run('invite', share.groupId));
@@ -103,7 +113,7 @@ const { Amplify } = await import('aws-amplify');
 const { signIn, signOut, getCurrentUser } = await import('aws-amplify/auth');
 const { generateClient } = await import('aws-amplify/data');
 Amplify.configure(outputs);
-const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', stranger: 'C', 'stranger-watch': 'C', places: 'C', invite: 'A', 'stranger-invite': 'C' }[role];
+const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', 'taken-b': 'B', stranger: 'C', 'stranger-watch': 'C', places: 'C', invite: 'A', 'stranger-invite': 'C' }[role];
 await signOut().catch(() => {});
 await signIn({ username: process.env[`GH_${user}_EMAIL`], password: process.env[`GH_${user}_PASS`] });
 const me = await getCurrentUser();
@@ -197,8 +207,17 @@ if (role === 'plan-b') {
   say({ first: first?.spot, firstWhy: first?.plan.explanation, late: late?.spot, lateWhy: late?.plan.explanation, friends: (late?.plan.friends ?? []).map((f) => f.name), sentAt });
 }
 
-if (role === 'plan-watch' || role === 'stranger-watch') {
+if (role === 'taken-b') {
   const [groupId] = rest;
+  await new Promise((ok) => setTimeout(ok, 1000));
+  const sentAt = Date.now();
+  const r = spotOf(await client.mutations.benchTaken({ groupId }));
+  const again = spotOf(await client.mutations.replan({ groupId }));
+  say({ spot: r?.spot, why: r?.plan.explanation, replanned: again?.spot, sentAt });
+}
+
+if (role === 'plan-watch' || role === 'stranger-watch') {
+  const [groupId, want = 'late'] = rest;
   let received = 0,
     result = { spot: null, at: 0 };
   let done;
@@ -207,7 +226,7 @@ if (role === 'plan-watch' || role === 'stranger-watch') {
     next: (raw) => {
       received++;
       const p = planOf(raw);
-      if (p?.reason === 'late') {
+      if (p?.reason === want) {
         result = { spot: p.spot, at: Date.now() };
         done();
       }
@@ -220,7 +239,7 @@ if (role === 'plan-watch' || role === 'stranger-watch') {
   await Promise.race([finished, new Promise((ok) => setTimeout(ok, 15000))]);
   sub.unsubscribe();
   if (role === 'plan-watch') say(result);
-  else say({ received, replan: refused(await client.mutations.replan({ groupId })) });
+  else say({ received, replan: refused(await client.mutations.replan({ groupId })), taken: refused(await client.mutations.benchTaken({ groupId })) });
 }
 if (role === 'invite' || role === 'stranger-invite') {
   const groupId = rest[0];

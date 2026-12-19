@@ -42,6 +42,12 @@ type Saved = {
   cloud: { groupId: string; link: string } | null;
   spotId: string;
   delay: M.Delay | null;
+  /** More minutes for each friend, by friend id: a shared group's delays, or a move after a bench was taken. */
+  delays: Record<string, number>;
+  /** Benches found taken on `date` (shared ids); plans leave them out. */
+  taken: string[];
+  /** Why the plan moved, shown on the plan while it is at that bench. */
+  note: { spotId: string; text: string } | null;
   shorten: number | null;
   reports: M.Report[];
   saved: string[];
@@ -81,6 +87,9 @@ const fresh = (): Saved => ({
   cloud: null,
   spotId: '',
   delay: null,
+  delays: {},
+  taken: [],
+  note: null,
   shorten: null,
   reports: [],
   saved: [],
@@ -97,7 +106,7 @@ try {
 if (!state.date || state.date < now.date) {
   // Once the group's window has passed, plan for tomorrow.
   const past = now.minute > (state.alone ? state.solo.until - 20 : Math.min(...state.friends.map((f) => f.from)));
-  Object.assign(state, { date: M.addDays(now.date, past ? 1 : 0), spotId: '', delay: null, shorten: null });
+  Object.assign(state, { date: M.addDays(now.date, past ? 1 : 0), spotId: '', delay: null, delays: {}, taken: [], note: null, shorten: null });
   state.reports = state.reports.filter((r) => r.date >= now.date);
   state.live = null;
   state.solo.leave = null;
@@ -131,14 +140,18 @@ const crew = (): M.Friend[] => {
 const mode = (): M.Mode => (state.alone ? (state.dest === 'any' ? 'break' : 'destination') : state.mode);
 const rounding = () => state.alone && state.solo.mode !== 'destination';
 
+/** In a shared group, every delay comes from the group's plan (`delays`); `delay` only remembers the last report. */
+const grouped = () => !!state.cloud && !state.alone;
 const request = (over: Partial<M.Request> = {}): M.Request => ({
   date: state.date,
   friends: crew(),
   breakMin: state.shorten ?? state.breakMin,
   mode: mode(),
   runKm: state.runKm,
-  delay: state.delay,
+  delay: grouped() ? null : state.delay,
+  delays: state.delays,
   reports: state.reports,
+  taken: state.taken,
   ...over,
 });
 const current = (over?: Partial<M.Request>) => M.evaluate(spotById(state.spotId), request(over));
@@ -184,6 +197,8 @@ function liveRound() {
 const $ = <E extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<E>(sel)!;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const minutes = (n: number) => n + (n === 1 ? ' minute' : ' minutes');
+/** The first two sentences: "The courtyard is taken. Moving to the central walk adds …". */
+const firstSentences = (text: string) => text.split(/(?<=\.) /).slice(0, 2).join(' ');
 const colors = ['#c98a1e', '#8a4fb0', '#4c7a4a', '#3d78a8', '#b4523f', '#6d6a2e', '#7b5a48', '#48657a'];
 const colorOf = (f: M.Friend) => colors[Math.max(0, state.friends.findIndex((x) => x.id === f.id)) % colors.length];
 const nameOf = (f: M.Friend) => esc(f.name) + (f.id === state.you ? ' (You)' : '');
@@ -407,10 +422,12 @@ function planScreen() {
         <div>${icon('clock')}<dt>Latest stay</dt><dd>${clock(p.latestStay)}</dd></div>
         <div>${icon('hourglass')}<dt>Min to spare</dt><dd>${p.spare} min</dd></div></dl>
       <p class="strip">${icon('clock')}${p.shade === null ? 'No direct sun at that time' : 'Shade reaches at ' + clock(p.shade)}</p>
+      ${state.note?.spotId === p.spot.id ? `<p class="strip plain moved">${icon('bench')}${esc(state.note.text)}</p>` : ''}
       ${extra.map((t) => `<p class="strip plain">${icon('info')}${t}</p>`).join('')}
       <h2>${state.alone ? 'Your times' : 'Friend arrivals'}</h2>${arrivalRows(p)}
       <div class="actions"><button class="line" data-act="late">${icon('clock')}Running late</button>
-      ${state.alone ? `<button class="main" data-act="start" data-v="to-${p.spot.id}">${icon('walk')}Start walk</button>` : `<button class="main" data-act="report">${icon('flag')}Report shade</button>`}</div>
+      <button class="line" data-act="taken">${icon('bench')}Bench taken</button></div>
+      <div class="actions">${state.alone ? `<button class="main" data-act="start" data-v="to-${p.spot.id}">${icon('walk')}Start walk</button>` : `<button class="main" data-act="report">${icon('flag')}Report shade</button>`}</div>
       ${credit}
     </div>
   </div>`;
@@ -952,7 +969,7 @@ function openSpot(id: string) {
 /** Choose the best spot for the current request, then show it on the map. */
 function find() {
   onWalk = playing = walkView = false;
-  Object.assign(state, { delay: null, shorten: null });
+  Object.assign(state, { delay: null, delays: {}, taken: [], note: null, shorten: null });
   if (rounding()) {
     Object.assign(state.solo, { pick: '', leave: null });
     const r = round();
@@ -1043,9 +1060,13 @@ function usePlan(u: C.PlanUpdate, mine = false) {
   planAt = u.at;
   const p = u.plan;
   const lateId = p.late?.friendId ?? Object.keys(p.delays)[0];
+  const moved = p.reason === 'taken' && p.taken;
   Object.assign(state, {
     spotId: p.spot ?? state.spotId,
     delay: lateId ? { id: lateId, min: p.delays[lateId] } : null,
+    delays: { ...p.delays },
+    taken: p.takenSpots ?? state.taken,
+    note: moved && p.spot ? { spotId: p.spot, text: firstSentences(p.plan.explanation) } : state.note,
     shorten: null,
   });
   store();
@@ -1053,7 +1074,12 @@ function usePlan(u: C.PlanUpdate, mine = false) {
     if (state.spotId) minute = current().start;
     render(true);
   }
-  if (p.reason === 'late' && p.late) {
+  if (moved) {
+    const who = state.friends.find((f) => f.id === p.taken!.by);
+    const said = who ? (who.id === state.you ? 'You said' : esc(who.name) + ' says') : 'Someone says';
+    toast(`${said} ${spotById(p.taken!.spot).the} is taken. ${p.spot ? 'Moved to ' + spotById(p.spot).the + '.' : 'No other bench fits.'}`);
+    if (!p.spot) sheet('No other bench fits', `<p>${esc(p.plan.explanation)}</p><div class="actions"><button class="main" data-act="close">OK</button></div>`);
+  } else if (p.reason === 'late' && p.late) {
     const who = state.friends.find((f) => f.id === p.late!.friendId);
     const where = p.spot ? spotById(p.spot).the : 'no bench';
     toast(`${who ? who.name : 'Someone'} is running late. ${p.plan.changed ? 'Moved to' : 'Still meeting at'} ${where}.`);
@@ -1383,6 +1409,16 @@ function reportSheet() {
     `<p>Mark ${s.the} as shaded at <b>${clock(reportMinute())}</b>? Its sun is hidden for ${M.REPORT_MIN} minutes and your plan is checked again.</p>
     <p class="muted">Reports stay on this device.</p>
     <div class="actions"><button class="line" data-act="close">Cancel</button><button class="main" data-act="report-yes">${icon('flag')}Report shade</button></div>`,
+  );
+}
+function takenSheet() {
+  const s = spotById(state.spotId);
+  const all = state.alone ? 'you' : 'everyone';
+  sheet(
+    'Bench taken?',
+    `<p>Is ${s.the} taken? GoldenHour finds the free bench with the least extra walking that still gives ${all} the full ${state.shorten ?? state.breakMin} minutes of sun.</p>
+    <p class="muted">${state.alone ? 'You walk over from ' + s.the + '.' : 'Anyone already there walks over from it. ' + (sharing() ? 'Everyone in the group gets the new plan.' : '')}</p>
+    <div class="actions"><button class="line" data-act="close">Cancel</button><button class="main" data-act="taken-yes">${icon('bench')}Find another bench</button></div>`,
   );
 }
 function timesSheet() {
@@ -1728,12 +1764,14 @@ const actions: Record<string, (v: string) => void> = {
   },
   keep() {
     state.delay = pending;
+    if (grouped() && pending) state.delays = { ...state.delays, [pending.id]: pending.min };
     const ok = current().feasible;
     go('plan');
     if (ok) toast(state.alone ? 'Your times are updated' : "Everyone's times are updated");
   },
   accept(v) {
     Object.assign(state, { delay: pending, spotId: v });
+    if (grouped() && pending) state.delays = { ...state.delays, [pending.id]: pending.min };
     go('plan');
     toast('Moved to ' + spotById(v).the);
   },
@@ -1765,6 +1803,39 @@ const actions: Record<string, (v: string) => void> = {
     if (screen === 'spot') render(true);
     else go('plan');
     toast('Thanks. ' + s.name + ' is marked as shaded');
+  },
+  taken: takenSheet,
+  'taken-yes'() {
+    closeSheet();
+    if (sharing()) {
+      toast('Telling the group…');
+      C.benchTaken(state.cloud!.groupId)
+        .then((u) => {
+          if (!u) return;
+          usePlan(u, true);
+          go('plan');
+        })
+        .catch((e) => toast(C.problem(e)));
+      return;
+    }
+    // On this phone: the person using it is at the bench. On the day itself, "now" is the real time.
+    const from = spotById(state.spotId);
+    const today = M.bengaluruNow();
+    const move = M.benchTaken(request(), from, {
+      reporter: state.alone ? ME : state.you,
+      now: state.date === today.date ? today.minute : null,
+    });
+    state.taken = [...new Set([...state.taken, from.spotId])];
+    if (!move.to) {
+      store();
+      return sheet('No other bench fits', `<p>${esc(move.plan.explanation)}</p><div class="actions"><button class="main" data-act="close">OK</button></div>`);
+    }
+    const delays = { ...state.delays };
+    for (const [id, m] of Object.entries(move.added)) delays[id] = (delays[id] ?? 0) + m;
+    Object.assign(state, { spotId: move.to.id, delays, shorten: null, note: { spotId: move.to.id, text: firstSentences(move.plan.explanation) } });
+    minute = current().start;
+    go('plan');
+    toast('Moved to ' + move.to.the);
   },
   'undo-report'() {
     state.reports = state.reports.filter((r) => r.spotId !== viewing || r.date !== state.date);

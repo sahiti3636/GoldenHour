@@ -1,5 +1,5 @@
 /**
- * replan(groupId) and runningLate(groupId, memberId, minutes).
+ * replan(groupId), runningLate(groupId, memberId, minutes) and benchTaken(groupId).
  *
  * Reads the group and its members from DynamoDB, asks the planner (./core.ts), saves the plan as the
  * group's PlanRecord and returns it. AppSync then sends it to every member subscribed to
@@ -16,7 +16,7 @@ import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, UpdateCom
 import type { AppSyncIdentityCognito, AppSyncResolverEvent } from 'aws-lambda';
 import type { GroupRow, MemberRow } from './core.ts';
 import { loadData } from './data.ts';
-import { inGroup } from '../notify/core.ts';
+import { inGroup, nowIST } from '../notify/core.ts';
 
 // Once per container: read the data files from S3, then load the planner, which reads them as it starts.
 // (esbuild keeps ./core.ts unevaluated until this import runs.)
@@ -68,9 +68,17 @@ export const handler = async (event: Event) => {
     if (!group || !(group.memberIds ?? []).includes(me)) throw new Refused('You are not in this group.');
     const rows = inGroup(await members(groupId), group.memberIds);
 
-    const { replan, runningLate, leaveTimes, source } = await ready;
+    const { replan, runningLate, benchTaken, takenOf, leaveTimes, source } = await ready;
     let shared;
+    let added: Record<string, number> = {};
     if (op === 'replan') shared = replan(group, rows);
+    else if (op === 'benchTaken') {
+      if (!group.currentSpotId) throw new Refused('There is no agreed bench yet. Find a spot first.');
+      // The person who tapped is at the bench. On the group's own day, "now" is the real time.
+      const reporter = rows.find((m) => m.owner === me && m.claimed)?.friendId ?? null;
+      const today = nowIST();
+      ({ shared, added } = benchTaken(group, rows, reporter, group.date === today.date ? today.minute : null));
+    }
     else if (op === 'runningLate') {
       const minutes = Math.round(Number(event.arguments.minutes));
       if (!Number.isFinite(minutes) || minutes < 1 || minutes > 120) throw new Refused('Choose between 1 and 120 minutes.');
@@ -79,6 +87,28 @@ export const handler = async (event: Event) => {
     } else throw new Error('Unknown operation');
 
     const now = new Date().toISOString();
+    // After "bench taken", those already there are timed from it from now on.
+    for (const row of rows) {
+      if (!added[row.friendId]) continue;
+      await db.send(
+        new UpdateCommand({
+          TableName: T.member,
+          Key: { id: row.id },
+          UpdateExpression: 'SET delayMin = :d, updatedAt = :now',
+          ExpressionAttributeValues: { ':d': shared.delays[row.friendId], ':now': now },
+        }),
+      );
+    }
+    if (shared.taken) {
+      await db.send(
+        new UpdateCommand({
+          TableName: T.group,
+          Key: { id: groupId },
+          UpdateExpression: 'SET takenSpotIds = :t, takenDate = :d, updatedAt = :now',
+          ExpressionAttributeValues: { ':t': shared.takenSpots ?? takenOf(group), ':d': group.date, ':now': now },
+        }),
+      );
+    }
     if (shared.late) {
       const row = rows.find((m) => m.id === event.arguments.memberId)!;
       await db.send(

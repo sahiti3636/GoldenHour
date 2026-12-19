@@ -13,7 +13,7 @@ The app works without it. A build with no `amplify_outputs.json` has no sign-in 
  group, friends, "this is me" ─── GraphQL ────►  AppSync ──► DynamoDB: Group, Member, PlanRecord, ShadeReport
  live updates ◄────────────── subscriptions ───  AppSync
  joinGroup / claimMember ─────────────────────►  Lambda join-group   (checks the invite code)
- replan / runningLate ────────────────────────►  Lambda plan ──► planner/plan.ts, planner/delay.ts
+ replan / runningLate / benchTaken ───────────►  Lambda plan ──► planner/plan.ts, planner/delay.ts
                                                      │  reads graph, benches, sun times from S3
                                                      ▼
                                                  PlanRecord ──stream──► Lambda notify ──► SES "meeting moved"
@@ -32,7 +32,7 @@ The app works without it. A build with no `amplify_outputs.json` has no sign-in 
 | Sign-in | [auth/resource.ts](auth/resource.ts), [backend.ts](backend.ts) | Email and an emailed code, or email and password (at least 8 characters). Codes come from SES. |
 | Data | [data/resource.ts](data/resource.ts) | The four tables and the GraphQL operations. Every record carries `memberIds`; only members can read it. A fifth, small table (`InviteQuota`, in [backend.ts](backend.ts)) counts each person's invites per day; only notify uses it, and rows delete themselves after two days. |
 | join-group | [functions/join-group/](functions/join-group/) | Joins with the invite code (constant-time check, at most 12 members) and "this is me". |
-| plan | [functions/plan/](functions/plan/) | `replan` and `runningLate`. Calls the team planner unchanged through `app/src/model.ts`, saves the PlanRecord, and every member receives it. |
+| plan | [functions/plan/](functions/plan/) | `replan`, `runningLate` and `benchTaken`. Calls the team planner unchanged through `app/src/model.ts`, saves the PlanRecord, and every member receives it. `benchTaken` moves the group to the free bench with the least extra walking and leaves the taken bench out for the rest of that day (`Group.takenSpotIds`). |
 | Data files | [storage/resource.ts](storage/resource.ts) | S3 bucket. `data/` is uploaded from the repo on each deploy; `nightly/` is written by sun-nightly. |
 | sun-nightly | [functions/sun-nightly/](functions/sun-nightly/) | Runs Person 1's shadow engine for the next 7 days, every night at 00:30 IST. |
 | place-search | [functions/place-search/](functions/place-search/) | Address search within 1.5 km of the parks. The app joins the chosen point to the walking graph if it is within 300 m of a mapped street. |
@@ -79,7 +79,7 @@ GH_A_EMAIL=… GH_A_PASS=… GH_B_EMAIL=… GH_B_PASS=… GH_C_EMAIL=… GH_C_PA
   node app/tools/cloud-test.mjs amplify_outputs.json
 ```
 
-It checks 28 things: a stranger cannot read, join or plan for a group, and a row a stranger saves naming the group is ignored; a member sees another's change within a second; the planner's answers; invite refusals; and address search. Add `GH_INVITE_TO=<a verified inbox you own>` to send one real invite.
+It checks 32 things: a stranger cannot read, join or plan for a group (or mark its bench taken), and a row a stranger saves naming the group is ignored; a member sees another's change within a second; the planner's answers; "bench taken" moves every phone and keeps the bench out of later plans; invite refusals; and address search. Add `GH_INVITE_TO=<a verified inbox you own>` to send one real invite.
 
 Lock files are made with npm 10. The app's lock passes `npm@10 ci --dry-run`. The root uses `npm install` in `amplify.yml`, because `@aws-amplify/backend` pins clashing OpenTelemetry versions that `npm ci` refuses.
 

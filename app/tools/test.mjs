@@ -184,3 +184,46 @@ test('the planner plans from a searched address', () => {
   assert.ok(near && Number.isFinite(near.arrive));
   assert.equal(M.placeByName(home).name, home);
 });
+
+/* Bench taken. */
+const total = (m) => Object.values(m.extraM).reduce((a, b) => a + b, 0);
+test('a taken bench moves everyone to the free bench with the least extra walking', () => {
+  const from = spot('courtyard');
+  const move = M.benchTaken(ask(), from);
+  assert.ok(move.to && move.to.id !== 'courtyard');
+  assert.equal(move.plan.status, 'ok');
+  assert.match(move.plan.explanation, /^The courtyard is taken\. Moving to /);
+  // Brute force: allow one other bench at a time. None that fits needs less walking.
+  for (const s of M.spots) {
+    if (s.id === 'courtyard') continue;
+    const only = M.benchTaken(ask({ taken: M.spots.filter((x) => x.id !== s.id && x.id !== 'courtyard').map((x) => x.spotId) }), from);
+    if (only.to) assert.ok(Math.round(total(only) / 10) >= Math.round(total(move) / 10), `${s.id} walks less`);
+  }
+  // The new plan gives the full break, and the app shows the same times as the planner.
+  const p = M.evaluate(move.to, ask({ delays: move.added, taken: [from.spotId] }));
+  assert.ok(p.feasible);
+  assert.equal(p.start, move.plan.meetMin);
+});
+test('friends already at the taken bench walk over from it; the rest come from home', () => {
+  const from = spot('courtyard');
+  // At the meeting time everyone is there.
+  assert.deepEqual(M.benchTaken(ask(), from).atBench.sort(), ['asha', 'kabir', 'riya']);
+  // Before anyone has left, only the person who tapped is there, and nobody else's start moves.
+  const early = M.benchTaken(ask(), from, { reporter: 'riya', now: 470 });
+  assert.deepEqual(early.atBench, ['riya']);
+  assert.ok(Object.keys(early.added).every((id) => id === 'riya'));
+});
+test('a taken bench is left out of every later plan that day', () => {
+  const taken = [spot('courtyard').spotId];
+  assert.notEqual(M.rank(ask({ taken }))[0].spot.id, 'courtyard');
+  assert.notEqual(M.groupPlan(ask({ taken })).spotId, taken[0]);
+  assert.notEqual(M.sharedLate(ask({ taken }), null, {}, 'kabir', 6).plan.spotId, taken[0]);
+  // Every bench taken: the app still has spots to show.
+  assert.ok(M.rank(ask({ taken: M.spots.map((s) => s.spotId) })).length > 0);
+});
+test('when no other bench fits, it says so plainly', () => {
+  const move = M.benchTaken(ask({ breakMin: 120 }), spot('courtyard'));
+  assert.equal(move.to, null);
+  assert.equal(move.plan.status, 'shortfall');
+  assert.match(move.plan.explanation, /^The courtyard is taken, and no other bench gives everyone the full 120 sunny minutes/);
+});

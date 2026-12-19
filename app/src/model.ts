@@ -6,8 +6,8 @@
 import { benches, buildings, land, roads, segDist, width } from '../../simulation/district.ts';
 import { route } from '../../simulation/promenade/path.ts';
 import { daylight, intervalsForSpot, local, shadowTest, sunAt, type Point } from '../../simulation/solar.ts';
-import type { PlanRequest } from '../../contract/types.ts';
-import { compareOptions, type Option } from '../../planner/plan.ts';
+import type { Plan as PlannerPlan, PlanRequest } from '../../contract/types.ts';
+import { compareOptions, evaluateOptions, type Option } from '../../planner/plan.ts';
 import {
   applyDelay,
   engineSun,
@@ -418,7 +418,11 @@ export type Request = {
   mode: Mode;
   runKm: number;
   delay?: Delay | null;
+  /** More minutes before each friend can arrive, by friend id: a shared group's delays, or a move after a bench was taken. */
+  delays?: Record<string, number>;
   reports?: Report[];
+  /** Shared ids ("osm:…") of benches found taken that day. They are left out of every choice. */
+  taken?: string[];
 };
 
 export const activityMinutes = ({ mode, runKm, friends }: Request) =>
@@ -436,6 +440,11 @@ const sunOf = (s: Spot, date: string, reports?: Report[]): SunInterval => ({
   intervals: sunWindows(s, date, reports),
   confidence: engineSun(s.spotId, date)?.confidence ?? 'low',
 });
+/** The spots still free: all but those found taken (all of them, if every one is). */
+export function openSpots(request: Pick<Request, 'taken'>) {
+  const list = spots.filter((s) => !request.taken?.includes(s.spotId));
+  return list.length ? list : spots;
+}
 
 /**
  * The app's request in the planner's terms. Friend names are made unique because the planner keys on
@@ -459,7 +468,7 @@ export function plannerRequest(request: Request, currentSpotId: string | null = 
         name,
         startNodeId: nodeOf(f.place),
         departMin: f.from,
-        delayMin: (request.delay?.id === f.id ? request.delay.min : 0) + run,
+        delayMin: (request.delay?.id === f.id ? request.delay.min : 0) + (request.delays?.[f.id] ?? 0) + run,
         deadlineMin: Math.max(f.until, f.from),
         paceMPerMin: paceMPerMin(f.pace),
         stepFree: f.stepFree,
@@ -544,7 +553,8 @@ export function evaluate(spot: Spot, request: Request): Plan {
 /** The planner's own choice across every spot, as its Plan. */
 export function groupPlan(request: Request, current: Spot | null = null) {
   const req = plannerRequest(request, current?.spotId ?? null);
-  return planDetailed(req, spots.map((s) => sunOf(s, request.date, request.reports)), graph, spots.map(sharedOf)).plan;
+  const list = openSpots(request);
+  return planDetailed(req, list.map((s) => sunOf(s, request.date, request.reports)), graph, list.map(sharedOf)).plan;
 }
 
 /**
@@ -554,8 +564,9 @@ export function groupPlan(request: Request, current: Spot | null = null) {
  */
 export function sharedPlan(request: Request, currentSpotId: string | null, delays: Record<string, number> = {}) {
   const req = withDelays(plannerRequest({ ...request, delay: null }, currentSpotId), request, delays);
-  const sun = spots.map((s) => sunOf(s, request.date, request.reports));
-  return { request: req, plan: planDetailed(req, sun, graph, spots.map(sharedOf)).plan };
+  const list = openSpots(request);
+  const sun = list.map((s) => sunOf(s, request.date, request.reports));
+  return { request: req, plan: planDetailed(req, sun, graph, list.map(sharedOf)).plan };
 }
 
 /** One friend reports `minutes` more delay: the planner keeps the agreed bench while the break still fits. */
@@ -569,8 +580,9 @@ export function sharedLate(
   const req = withDelays(plannerRequest({ ...request, delay: null }, currentSpotId), request, delays);
   const i = request.friends.findIndex((f) => f.id === friendId);
   if (i < 0) throw new Error('That friend is not in this group');
-  const sun = spots.map((s) => sunOf(s, request.date, request.reports));
-  return applyDelay(req, req.friends[i].name, minutes, sun, graph, spots.map(sharedOf));
+  const list = openSpots(request);
+  const sun = list.map((s) => sunOf(s, request.date, request.reports));
+  return applyDelay(req, req.friends[i].name, minutes, sun, graph, list.map(sharedOf));
 }
 
 function withDelays(req: PlanRequest, request: Request, delays: Record<string, number>): PlanRequest {
@@ -589,7 +601,7 @@ export function rank(request: Request): Plan[] {
   const chosen = groupPlan(request);
   const lead = chosen.status === 'ok' ? chosen.spotId : null;
   const byId = (a: Plan, b: Plan) => (a.spot.spotId < b.spot.spotId ? -1 : a.spot.spotId > b.spot.spotId ? 1 : 0);
-  return spots
+  return openSpots(request)
     .map((s) => evaluate(s, request))
     .sort((a, b) => {
       const la = a.spot.spotId === lead,
@@ -610,8 +622,135 @@ export function lateExplanation(request: Request, delay: Delay, current: Spot): 
   const base = plannerRequest({ ...request, delay: null }, current.spotId);
   const i = request.friends.findIndex((f) => f.id === delay.id);
   if (i < 0) return null;
-  const sun = spots.map((s) => sunOf(s, request.date, request.reports));
-  return applyDelay(base, base.friends[i].name, delay.min, sun, graph, spots.map(sharedOf)).plan.explanation;
+  const list = openSpots(request);
+  const sun = list.map((s) => sunOf(s, request.date, request.reports));
+  return applyDelay(base, base.friends[i].name, delay.min, sun, graph, list.map(sharedOf)).plan.explanation;
+}
+
+/* ------------------------------------------------------------ bench taken */
+
+/** What happens when the agreed bench is found taken. */
+export type BenchMove = {
+  /** The bench that was taken. */
+  from: Spot;
+  /** The new bench, or null when no other bench gives everyone the full break. */
+  to: Spot | null;
+  /** Friends counted as already at the taken bench (they walk over from it), by friend id. */
+  atBench: string[];
+  /** Minutes added to each friend's start so the plan times them from where they are, by friend id. */
+  added: Record<string, number>;
+  /** Extra walking for each friend, in metres, by friend id (negative: less than before). */
+  extraM: Record<string, number>;
+  /** The planner's plan at the new bench (status "shortfall" with no bench when nothing fits). */
+  plan: PlannerPlan;
+};
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const roundM = (m: number) => Math.round(m / 10) * 10;
+
+/**
+ * The agreed bench `from` is taken: find the bench that still gives everyone the full sunny break
+ * with the least extra walking. The team planner's evaluateOptions() scores every bench unchanged;
+ * only the order is new.
+ *
+ * Who is where: the person who tapped (`reporter`) is at the taken bench, and so is anyone whose
+ * planned arrival there has passed by `now`. They walk over from it; the others still come from
+ * their start. `now` is the time of the tap (minutes after midnight); without one (another day, as
+ * in a demo) it is the planned meeting time, when everyone is there.
+ *
+ * Friends at the bench are given the delay that makes the planner's arrival exactly "now plus the
+ * walk from the taken bench", while their walk home stays the one from the new bench, so every
+ * deadline check is the planner's own.
+ *
+ * Order: the full break fits; least extra walking for the whole group; least for any one person;
+ * then the planner's own order (checked benches first, earliest start, most spare minutes).
+ */
+export function benchTaken(request: Request, from: Spot, opts: { reporter?: string | null; now?: number | null } = {}): BenchMove {
+  const req = plannerRequest(request, from.spotId);
+  const sun = (s: Spot) => sunOf(s, request.date, request.reports);
+  const fromNode = sharedSpot(from.spotId).nodeId;
+  const home = req.friends.map((f) => routes.reach(f.startNodeId, f.paceMPerMin, f.stepFree));
+  const bench = req.friends.map((f) => routes.reach(fromNode, f.paceMPerMin, f.stepFree));
+  const arriveOld = req.friends.map((f, i) => f.departMin + f.delayMin + (home[i].get(fromNode)?.minutes ?? Infinity));
+  let now = opts.now ?? null;
+  if (now === null) {
+    const there = evaluateOptions(req, home, [sun(from)], [sharedOf(from)]).filter((o) => o.feasible).sort(compareOptions)[0];
+    now = there?.startMin ?? Math.max(...arriveOld.filter(Number.isFinite));
+  }
+  const at = req.friends.map((_, i) => request.friends[i].id === opts.reporter || arriveOld[i] <= now!);
+
+  type Pick = { spot: Spot; req: PlanRequest; option: Option; extra: number[]; total: number; worst: number };
+  const picks: Pick[] = [];
+  for (const spot of openSpots(request)) {
+    if (spot.id === from.id) continue;
+    const node = sharedSpot(spot.spotId).nodeId;
+    const delays: number[] = [];
+    const extra: number[] = [];
+    let reachable = true;
+    req.friends.forEach((f, i) => {
+      const h = home[i].get(node);
+      const b = bench[i].get(node);
+      if (!h || (at[i] && !b)) return void (reachable = false);
+      const before = home[i].get(fromNode)?.metres ?? h.metres;
+      if (at[i]) {
+        // Arrives at now + the walk over; walks home from the new bench.
+        delays.push(Math.max(f.delayMin, now! + b!.minutes - h.minutes - f.departMin));
+        extra.push(b!.metres + h.metres - before);
+      } else {
+        // Still on the way: nobody arrives before now.
+        delays.push(Math.max(f.delayMin, now! - f.departMin - h.minutes));
+        extra.push(2 * (h.metres - before));
+      }
+    });
+    if (!reachable) continue;
+    const moved: PlanRequest = { ...req, friends: req.friends.map((f, i) => ({ ...f, delayMin: delays[i] })) };
+    const option = evaluateOptions(moved, home, [sun(spot)], [sharedOf(spot)])
+      .filter((o) => o.feasible)
+      .sort(compareOptions)[0];
+    if (!option) continue;
+    picks.push({ spot, req: moved, option, extra, total: extra.reduce((a, b) => a + b, 0), worst: Math.max(...extra) });
+  }
+  picks.sort(
+    (a, b) =>
+      roundM(a.total) - roundM(b.total) ||
+      roundM(a.worst) - roundM(b.worst) ||
+      +b.option.checked - +a.option.checked ||
+      compareOptions(a.option, b.option),
+  );
+  const best = picks[0];
+  const atBench = request.friends.filter((_, i) => at[i]).map((f) => f.id);
+  const ids = request.friends.map((f) => f.id);
+  if (!best) {
+    const plan: PlannerPlan = {
+      status: 'shortfall',
+      spotId: null,
+      meetMin: null,
+      leaveByMin: null,
+      spareMin: null,
+      bestBreakMin: 0,
+      limit: null,
+      lowConfidence: false,
+      changed: true,
+      explanation: `${capital(from.the)} is taken, and no other bench gives ${request.friends.length > 1 ? 'everyone' : 'you'} the full ${request.breakMin} sunny minutes from here. Try a shorter break or another time.`,
+      friends: [],
+    };
+    return { from, to: null, atBench, added: {}, extraM: {}, plan };
+  }
+  const plan = planDetailed(best.req, [sun(best.spot)], graph, [sharedOf(best.spot)]).plan;
+  const more = roundM(best.total);
+  const walking =
+    more > 0
+      ? `Moving to ${best.spot.the} adds the least walking: about ${more} m more in all.`
+      : `Moving to ${best.spot.the} adds no extra walking.`;
+  plan.explanation = `${capital(from.the)} is taken. ${walking} ${plan.explanation}`;
+  return {
+    from,
+    to: best.spot,
+    atBench,
+    added: Object.fromEntries(ids.map((id, i) => [id, best.req.friends[i].delayMin - req.friends[i].delayMin]).filter(([, m]) => (m as number) > 0)),
+    extraM: Object.fromEntries(ids.map((id, i) => [id, Math.round(best.extra[i])])),
+    plan,
+  };
 }
 
 /** Other times today when the same group gets the full break at this spot. */

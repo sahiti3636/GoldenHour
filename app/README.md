@@ -29,7 +29,7 @@ With a backend the app adds, for signed-in people:
 
 - **Sign in** with an emailed code, or with a password.
 - **Share this group**: an invite link to copy or email. Friends sign in and tap their name. Each person changes only their own details, and every change reaches the others within about a second.
-- **One plan for everyone**: Find our sunny spot and Running late ask the plan Lambda, and every phone shows the same answer.
+- **One plan for everyone**: Find our sunny spot, Running late and Bench taken ask the plan Lambda, and every phone shows the same answer.
 - **Address search** for a starting point near the parks.
 - **Emails**: "meeting moved", and "time to leave" at each person's own leave time. Each person can turn these off under Email me in their own details.
 
@@ -56,6 +56,10 @@ Choose Just me on the first screen, then Take a Round, Walk to a Spot or Run. A 
 3. They are ranked by share of time in the sun, how close the length is, and how little ground is repeated.
 
 Start walk opens a live view with pause, finish and a cue for the next change between sun and shade. It moves at your chosen pace and does not use GPS.
+
+## Bench taken
+
+If the agreed bench is occupied, one tap on **Bench taken** finds another. The team planner's `evaluateOptions()` scores every free bench unchanged, for sun, opening hours, seats and everyone's deadlines. Among those that still give everyone the full break, the app picks the one with the least extra walking for the whole group, then the least for any one person, then the planner's own order. The person who tapped, and anyone whose planned arrival has passed, walk over from the taken bench; the others still come from their start. On the meeting day "now" is the real time; on any other day (a demo) it is the planned meeting time, when everyone is there. Who is already there is worked out from the plan's times, not from anyone's location. The taken bench is left out of every plan for the rest of that day. In a shared group the plan Lambda does this, and every phone gets the move. Code: `benchTaken()` in [src/model.ts](src/model.ts).
 
 ## Street view and looks
 

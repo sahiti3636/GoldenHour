@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import * as M from '../../../app/src/model.ts';
-import { leaveTimes, replan, runningLate, type GroupRow, type MemberRow } from './core.ts';
+import { benchTaken, leaveTimes, replan, runningLate, takenOf, type GroupRow, type MemberRow } from './core.ts';
 
 const group: GroupRow = { id: 'g1', name: 'Chai before class', date: '2026-12-17', breakMin: 10, mode: 'break', runKm: 2, currentSpotId: null };
 const members: MemberRow[] = M.defaultFriends().map((f, i) => ({
@@ -52,4 +52,24 @@ for (const [i, m] of [...members].entries()) {
 const lateLeaves = leaveTimes(agreed, members, late);
 assert.ok(lateLeaves[kabir.id] >= kabir.from + 6);
 console.log('leave times:', members.map((m) => `${m.name} ${M.clock(leaves[m.id])}`).join(', '));
+
+// Bench taken: the courtyard is taken at the meeting time (a demo day, so no clock): everyone is
+// there and walks over to the bench with the least extra walking, which keeps the full break.
+const taken = benchTaken(agreed, members, 'kabir', null);
+console.log('courtyard taken:', taken.shared.spot, '|', taken.shared.plan.explanation);
+assert.equal(taken.shared.reason, 'taken');
+assert.equal(taken.shared.plan.status, 'ok');
+assert.notEqual(taken.shared.spot, 'courtyard');
+assert.deepEqual(taken.shared.taken?.atBench.sort(), ['asha', 'kabir', 'riya']);
+assert.deepEqual(taken.shared.takenSpots, [first.plan.spotId]);
+// Nobody already at the bench gets a "time to leave" email.
+assert.equal(Object.keys(leaveTimes(agreed, members, taken.shared)).length, 0);
+// Once marked, later plans leave the taken bench out, but only on that day.
+const marked = { ...agreed, currentSpotId: taken.shared.plan.spotId, takenSpotIds: taken.shared.takenSpots, takenDate: group.date };
+const withAdded = members.map((m) => ({ ...m, delayMin: (m.delayMin ?? 0) + (taken.added[m.friendId] ?? 0) }));
+assert.notEqual(replan(marked, withAdded).spot, 'courtyard');
+assert.notEqual(runningLate(marked, withAdded, kabir.id, 6).spot, 'courtyard');
+assert.deepEqual(takenOf({ ...marked, date: '2026-12-18' }), []);
+assert.throws(() => benchTaken(group, members, null, null), /no agreed bench/);
+
 console.log('Plan Lambda checks passed.');

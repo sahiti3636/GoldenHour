@@ -33,6 +33,9 @@ const schema = a.schema({
       runKm: a.float(),
       /** The agreed bench, "osm:<nodeId>", or null before a plan is agreed. */
       currentSpotId: a.string(),
+      /** Benches found taken (shared ids), on the day `takenDate`. Plans leave them out that day. */
+      takenSpotIds: a.string().array(),
+      takenDate: a.date(),
       /** Secret part of the invite link. Only members can read it. */
       inviteCode: a.string().required(),
       memberIds: membersField(),
@@ -129,6 +132,14 @@ const schema = a.schema({
     .handler(a.handler.function(planFunction))
     .authorization((allow) => [allow.authenticated()]),
 
+  /** "Bench taken": the agreed bench is occupied. The planner moves everyone to the free bench with the least extra walking. */
+  benchTaken: a
+    .mutation()
+    .arguments({ groupId: a.id().required() })
+    .returns(a.ref('PlanRecord'))
+    .handler(a.handler.function(planFunction))
+    .authorization((allow) => [allow.authenticated()]),
+
   /** An address from searchPlaces. */
   PlaceResult: a.customType({ label: a.string().required(), lon: a.float().required(), lat: a.float().required() }),
 
@@ -151,7 +162,7 @@ const schema = a.schema({
   /** Every new plan for one group. Only its members can subscribe (checked against the Group). */
   onPlanChanged: a
     .subscription()
-    .for([a.ref('replan'), a.ref('runningLate')])
+    .for([a.ref('replan'), a.ref('runningLate'), a.ref('benchTaken')])
     .arguments({ groupId: a.id().required() })
     .handler(a.handler.custom({ dataSource: a.ref('Group'), entry: './onPlanChanged.js' }))
     .authorization((allow) => [allow.authenticated()]),
