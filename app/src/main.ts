@@ -308,7 +308,7 @@ function groupForm() {
         .map(
           (f) => `<li><button type="button" data-act="friend" data-v="${f.id}">${monogram(f)}
           <span><b>${nameOf(f)}</b><small>${esc(M.placeLabel(f.place))}</small></span>
-          <span><b>${clock(f.from)} – ${clock(f.until)}</b><small>${f.pace} · ${f.stepFree ? 'Step-free' : 'Step-free off'}</small></span>
+          <span><b>${clock(f.from)} – ${clock(f.until)}</b><small>${f.pace} · ${f.stepFree ? 'Step-free' : 'Step-free off'}${f.maxWalk ? ' · walks up to ' + f.maxWalk + ' min' : ''}</small></span>
           ${icon('right')}</button></li>`,
         )
         .join('')}</ul>
@@ -439,6 +439,9 @@ function planScreen() {
     extra.push(`Your ${mine.minutes} min walk is about ${Math.round(100 * M.sunShare(mine.walk, you.pace, state.date, mine.leave))}% in the sun.`);
   }
   if (p.shortOn) extra.push(`The map lists ${p.spot.seats} seats for ${crew().length} people.`);
+  // Fair walking: why the planner chose this bench over one that starts sooner.
+  const chosen = state.alone ? null : M.groupPlan(request());
+  if (chosen?.fairNote && chosen.spotId === p.spot.spotId) extra.push(esc(chosen.fairNote));
   return `
   <div class="plan">${bar('map')}
     <div class="lead"><h1>${state.alone ? 'Your walk' : 'You are ' + esc(you.name)}</h1><p>${state.alone ? `Leave at ${clock(p.arrivals[0].leave)} from ${esc(M.placeLabel(you.place))}` : `${esc(state.group || 'Your group')} · ${length} min ${run ? 'cool-down' : 'break'}`}</p></div>
@@ -454,6 +457,7 @@ function planScreen() {
       ${extra.map((t) => `<p class="strip plain">${icon('info')}${t}</p>`).join('')}
       <h2>${state.alone ? 'Your times' : 'Friend arrivals'}</h2>${arrivalRows(p)}
       ${slackRows(p)}
+      ${seenRows()}
       <div class="actions"><button class="line" data-act="late">${icon('clock')}Running late</button>
       <button class="line" data-act="taken">${icon('bench')}Bench taken</button></div>
       <div class="actions">${state.alone ? `<button class="main" data-act="start" data-v="to-${p.spot.id}">${icon('walk')}Start walk</button>` : `<button class="main" data-act="check">${icon('sun')}Check the sun</button>`}</div>
@@ -525,7 +529,7 @@ function shortScreen() {
     first = esc(p.first.friend.name);
   const leaveBy = p.first.friend.until - p.first.backMinutes;
   const why =
-    p.limit === 'route' || p.limit === 'seats'
+    p.limit === 'route' || p.limit === 'seats' || p.limit === 'far'
       ? esc(p.explanation)
       : p.limit === 'closing'
         ? p.sunny
@@ -539,6 +543,8 @@ function shortScreen() {
   const third =
     p.limit === 'route'
       ? [icon('walk'), 'Checked step-free route', 'None yet']
+      : p.limit === 'far'
+        ? [icon('walk'), 'Comfortable walk', crew().filter((f) => f.maxWalk).map((f) => `${esc(f.name)} ${f.maxWalk} min`).join(', ')]
       : p.limit === 'seats'
         ? [icon('bench'), 'Mapped seats', `${p.spot.seats} for ${crew().length}`]
         : p.limit === 'closing'
@@ -1049,7 +1055,9 @@ const localCopy = (): C.CloudGroup => ({
   breakMin: state.breakMin,
   mode: state.mode,
   runKm: state.runKm,
-  friends: state.friends.map(({ id, name, place, from, until, pace, stepFree }) => ({ id, name, place, from, until, pace, stepFree })),
+  friends: state.friends.map(({ id, name, place, from, until, pace, stepFree, maxWalk }) => ({
+    id, name, place, from, until, pace, stepFree, maxWalk: maxWalk ?? null,
+  })),
 });
 const same = (a: C.CloudGroup, b: C.CloudGroup) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -1065,6 +1073,9 @@ function useCopy(g: C.CloudGroup) {
 /** In a shared group: the friend ids this person claimed, and those of them with plan emails off. */
 let myRows = new Set<string>();
 let emailOff = new Set<string>();
+/** In a shared group: friends someone has claimed (people using the app), and the bench version each has seen. */
+let claimedIds = new Set<string>();
+let seenBy: Record<string, number> = {};
 
 function startWatch() {
   if (!state.cloud || !signedIn || stopWatch) return;
@@ -1081,9 +1092,12 @@ function startWatch() {
   const stopGroup = C.watchGroup(
     groupId,
     (snap) => {
-      const { mine, inviteCode, emailOff: off, ...g } = snap;
+      const { mine, inviteCode, emailOff: off, claimed, seen, ...g } = snap;
       myRows = new Set(mine);
       emailOff = new Set(off);
+      claimedIds = new Set(claimed);
+      seenBy = seen;
+      if (screen === 'plan' && same(g, cloudCopy ?? g)) render(true);
       if (state.cloud) state.cloud.link = C.inviteLink(groupId, inviteCode);
       const first = cloudCopy === null;
       cloudCopy = g;
@@ -1101,11 +1115,17 @@ function startWatch() {
 }
 
 /* The group's plan, from the backend's planner. Each phone applies the newest one it receives. */
-let planAt = '';
+let planAt = '',
+  planVersion = 0,
+  /** The plan version at which the agreed bench last changed: "Got it" refers to it. */
+  spotVersion = 0;
 const sharing = () => !!(C.online && signedIn && state.cloud && cloudCopy && !state.alone);
 function usePlan(u: C.PlanUpdate, mine = false) {
-  if (u.at <= planAt) return;
+  // A plan that arrives after a newer one (subscriptions do not promise order) is ignored.
+  if (u.version ? u.version <= planVersion : u.at <= planAt) return;
+  planVersion = Math.max(planVersion, u.version);
   planAt = u.at;
+  spotVersion = u.plan.spotVersion ?? spotVersion;
   const p = u.plan;
   const lateId = p.late?.friendId ?? Object.keys(p.delays)[0];
   const moved = p.reason === 'taken' && p.taken;
@@ -1134,6 +1154,30 @@ function usePlan(u: C.PlanUpdate, mine = false) {
     const where = p.spot ? spotById(p.spot).the : 'no bench';
     toast(`${who ? who.name : 'Someone'} is running late. ${p.plan.changed ? 'Moved to' : 'Still meeting at'} ${where}.`);
   } else if (!mine && p.spot && p.plan.status === 'ok') toast('The group plan: ' + spotById(p.spot).name);
+}
+
+/** A request to the group is on its way: a second tap waits for it instead of sending again. */
+let sending = false;
+/** After a refusal (the plan had moved on), show the group's latest plan. */
+function refreshPlan() {
+  if (!state.cloud) return;
+  C.latestPlan(state.cloud.groupId).then((u) => u && usePlan(u), () => {});
+}
+
+/** "Who has seen this bench": ticks for people using the app, and "Got it" for your own row. */
+function seenRows() {
+  if (!sharing() || !spotVersion) return '';
+  // Your own claimed rows (whoever made the group also owns the rows of friends not using the app yet).
+  const mineToAck = [...myRows].filter((id) => claimedIds.has(id) && (seenBy[id] ?? 0) < spotVersion);
+  const rows = state.friends.map((f) => {
+    const on = claimedIds.has(f.id);
+    const seen = on && (seenBy[f.id] ?? 0) >= spotVersion;
+    const status = !on ? 'Not on the app' : seen ? 'Seen' : 'Not yet';
+    return `<li class="${seen ? 'seen' : ''}"><i style="background:${colorOf(f)}"></i><b>${nameOf(f)}</b><span>${seen ? icon('check', 'gold') : ''}${status}</span></li>`;
+  });
+  return `<h2>Who has seen this bench</h2>
+      <ul class="seen-list">${rows.join('')}</ul>
+      ${mineToAck.length ? `<div class="actions"><button class="main" data-act="ack">${icon('check')}Got it</button></div>` : ''}`;
 }
 
 function schedulePush() {
@@ -1312,6 +1356,7 @@ function keepDraft() {
     until: time('until', draft.until),
     pace: (data.get('pace') as M.Pace) ?? draft.pace,
     stepFree: data.has('stepFree'),
+    maxWalk: data.has('maxWalk') ? Number(data.get('maxWalk')) || null : draft.maxWalk,
   };
 }
 async function searchAddress() {
@@ -1351,7 +1396,8 @@ function friendSheet() {
       <fieldset><legend>Walking pace</legend>${(['Leisure', 'Normal', 'Brisk'] as M.Pace[])
         .map((p) => `<label><input type="radio" name="pace" value="${p}"${p === f.pace ? ' checked' : ''} /><span>${p}</span></label>`)
         .join('')}</fieldset>
-      <label class="toggle"><span>Step-free route<small>Avoid mapped steps</small></span><input type="checkbox" name="stepFree"${f.stepFree ? ' checked' : ''} /></label>
+      <label>Comfortable walk<select name="maxWalk"><option value="">No limit</option>${M.WALK_LIMITS.map((n) => `<option value="${n}"${f.maxWalk === n ? ' selected' : ''}>Up to ${n} min each way</option>`).join('')}</select></label>
+      <label class="toggle"><span>Step-free route<small>Only paths checked as step-free</small></span><input type="checkbox" name="stepFree"${f.stepFree ? ' checked' : ''} /></label>
       ${C.emails && sharing() && myRows.has(f.id) && f.id === state.you
         ? `<label class="toggle"><span>Email me<small>When the meeting moves, and when it is time to leave</small></span><input type="checkbox" name="emailMe"${emailWanted ?? !emailOff.has(f.id) ? ' checked' : ''} /></label>`
         : ''}
@@ -1881,16 +1927,23 @@ const actions: Record<string, (v: string) => void> = {
     closeSheet();
     if (sharing()) {
       // Tell the group. The planner decides, and every phone moves to its answer.
-      const added = late.min - (state.delay?.id === late.id ? state.delay.min : 0);
+      if (sending) return toast('Still telling the group…');
+      const had = state.delays?.[late.id] ?? (state.delay?.id === late.id ? state.delay.min : 0);
+      const added = late.min - had;
       if (added <= 0) return toast('That is no later than before.');
       toast('Telling the group…');
-      C.runningLate(state.cloud!.groupId, late.id, added)
+      sending = true;
+      C.runningLate(state.cloud!.groupId, late.id, added, had)
         .then((u) => {
           if (!u) return;
           usePlan(u, true);
           go('plan');
         })
-        .catch((e) => toast(C.problem(e)));
+        .catch((e) => {
+          toast(C.problem(e));
+          refreshPlan();
+        })
+        .finally(() => (sending = false));
       return;
     }
     // Mid-walk replanning: anyone already on the way when this is reported carries on from where they are.
@@ -1990,17 +2043,32 @@ const actions: Record<string, (v: string) => void> = {
     toast('Thanks. ' + s.name + ' is marked as shaded');
   },
   taken: takenSheet,
+  ack() {
+    const ids = [...myRows].filter((id) => claimedIds.has(id) && (seenBy[id] ?? 0) < spotVersion);
+    const version = spotVersion;
+    seenBy = { ...seenBy, ...Object.fromEntries(ids.map((id) => [id, version])) };
+    render(true);
+    Promise.all(ids.map((id) => C.acknowledge(id, version)))
+      .then(() => toast('Thanks. The group can see you have it.'))
+      .catch((e) => toast(C.problem(e)));
+  },
   'taken-yes'() {
     closeSheet();
     if (sharing()) {
+      if (sending) return toast('Still telling the group…');
       toast('Telling the group…');
-      C.benchTaken(state.cloud!.groupId)
+      sending = true;
+      C.benchTaken(state.cloud!.groupId, spotById(state.spotId).spotId)
         .then((u) => {
           if (!u) return;
           usePlan(u, true);
           go('plan');
         })
-        .catch((e) => toast(C.problem(e)));
+        .catch((e) => {
+          toast(C.problem(e));
+          refreshPlan();
+        })
+        .finally(() => (sending = false));
       return;
     }
     // On this phone: the person using it is at the bench. On the day itself, "now" is the real time.
@@ -2128,6 +2196,7 @@ document.addEventListener('submit', (e) => {
     until: time('until'),
     pace: data.get('pace') as M.Pace,
     stepFree: data.has('stepFree'),
+    maxWalk: Number(data.get('maxWalk')) || null,
   };
   const problem = !f.name ? 'Add a name.' : !(f.until > f.from) ? 'Back by must be later than Free from.' : '';
   if (problem) {

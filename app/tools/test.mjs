@@ -176,6 +176,32 @@ test('a mid-walk replan routes on from the checkpoint and back to each home', ()
   }
 });
 
+/* Comfortable walks and fair walking */
+test("a friend's comfortable walk is never exceeded", () => {
+  // The courtyard is 11 minutes from Asha. With a 10-minute limit the group meets at the central walk.
+  const friends = M.defaultFriends().map((f) => (f.id === 'asha' ? { ...f, maxWalk: 10 } : f));
+  const p = M.rank(ask({ friends }))[0];
+  assert.equal(p.spot.id, 'central');
+  assert.equal(M.groupPlan(ask({ friends })).spotId, p.spot.spotId);
+  const asha = p.arrivals.find((a) => a.friend.id === 'asha');
+  assert.ok(asha.minutes <= 10 && asha.backMinutes <= 10);
+  const cy = M.evaluate(spot('courtyard'), ask({ friends }));
+  assert.equal(cy.feasible, false);
+  assert.equal(cy.limit, 'far');
+  assert.equal(cy.explanation, 'Asha can walk up to 10 minutes each way, and no bench is that close.');
+  // With room to spare the story is unchanged.
+  const roomy = M.defaultFriends().map((f) => (f.id === 'asha' ? { ...f, maxWalk: 12 } : f));
+  assert.equal(M.rank(ask({ friends: roomy }))[0].spot.id, 'courtyard');
+});
+test('every group plan asks the planner for fair walking', () => {
+  assert.equal(M.plannerRequest(ask()).fairMarginMin, M.FAIR_MARGIN_MIN);
+  // In the default story the courtyard is already fair to everyone, so nothing changes.
+  assert.equal(M.groupPlan(ask()).fairNote, undefined);
+  // A comfortable walk reaches the planner; no limit sends nothing.
+  const friends = M.defaultFriends().map((f) => (f.id === 'riya' ? { ...f, maxWalk: 15 } : f));
+  assert.deepEqual(M.plannerRequest(ask({ friends })).friends.map((f) => f.maxWalkMin), [undefined, undefined, 15]);
+});
+
 test('clock and durations', () => {
   assert.deepEqual([0, 720, 785].map(M.clock), ['12:00 am', '12:00 pm', '1:05 pm']);
   assert.deepEqual([54, 60, 505].map(M.duration), ['54 min', '1 h', '8 h 25 min']);

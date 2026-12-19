@@ -483,3 +483,12 @@ fieldset input:focus-visible + span { outline: 2.5px solid #b87412; outline-offs
 .checklist .match i { background: #3d7a4a; }
 .checklist .miss i { background: #b4523f; }
 .checklist .close i { background: #8a7f78; }
+/* Who has seen this bench */
+.seen-list { font-size: 14px; }
+.seen-list li { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 8px 4px; }
+.seen-list li + li { border-top: 1px solid var(--line); }
+.seen-list i { width: 9px; height: 9px; border-radius: 50%; }
+.seen-list b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.seen-list span { display: flex; align-items: center; gap: 5px; color: var(--muted); white-space: nowrap; }
+.seen-list .seen span { color: var(--ink); font-weight: 600; }
+.seen-list .icon { width: 16px; height: 16px; }

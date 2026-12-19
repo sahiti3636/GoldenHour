@@ -72,7 +72,8 @@ plan.resources.lambda.addToRolePolicy(
 );
 plan.resources.lambda.addToRolePolicy(
   new PolicyStatement({
-    actions: ['dynamodb:Query', 'dynamodb:UpdateItem'],
+    // GetItem: member rows are read again one by one with a consistent read before each plan is saved.
+    actions: ['dynamodb:Query', 'dynamodb:GetItem', 'dynamodb:UpdateItem'],
     resources: [tables['Member'].tableArn, `${tables['Member'].tableArn}/index/byGroup`],
   }),
 );

@@ -66,9 +66,9 @@ Delete a sandbox you no longer need with `npx ampx sandbox delete`.
 From the repository root:
 
 ```
-npm test && npm run typecheck                      # planner: 39 tests
-npm run typecheck:backend && npm run test:backend  # this folder: plan, nightly and email logic, offline
-cd app && npm test && npm run build                # app: 22 tests; build without a backend has no sign-in
+npm test && npm run typecheck                      # planner: 59 tests
+npm run typecheck:backend && npm run test:backend  # this folder: plan, several phones at once, nightly and email logic, offline
+cd app && npm test && npm run build                # app: 35 tests; build without a backend has no sign-in
 cd engine && npm run engine:test                   # only if the engine changed
 ```
 
@@ -79,9 +79,27 @@ GH_A_EMAIL=… GH_A_PASS=… GH_B_EMAIL=… GH_B_PASS=… GH_C_EMAIL=… GH_C_PA
   node app/tools/cloud-test.mjs amplify_outputs.json
 ```
 
-It checks 35 things: a stranger cannot read, join or plan for a group (or mark its bench taken, or read or add its sun checks), and a row a stranger saves naming the group is ignored; a member sees another's change within a second; the planner's answers; "bench taken" moves every phone and keeps the bench out of later plans; a sun check is saved with its prediction and seen by the group; invite refusals; and address search. Add `GH_INVITE_TO=<a verified inbox you own>` to send one real invite.
+It checks 43 things: a stranger cannot read, join or plan for a group (or mark its bench taken, or read or add its sun checks), and a row a stranger saves naming the group is ignored; a member sees another's change within a second; the planner's answers; "bench taken" moves every phone and keeps the bench out of later plans; a sun check is saved with its prediction and seen by the group; a repeated request is applied once, two people late at the same moment both count, and outdated requests are refused; "Got it" works only on your own row and others see it; invite refusals; and address search. Add `GH_INVITE_TO=<a verified inbox you own>` to send one real invite.
 
 Lock files are made with npm 10. The app's lock passes `npm@10 ci --dry-run`. The root uses `npm install` in `amplify.yml`, because `@aws-amplify/backend` pins clashing OpenTelemetry versions that `npm ci` refuses.
+
+## Several phones at once
+
+Friends act on their own phones, sometimes at the same moment, sometimes on a plan that has just changed, sometimes with a weak signal. The plan Lambda handles this in [functions/plan/commit.ts](functions/plan/commit.ts):
+
+- **One step per plan.** The group, the members' delays and the new PlanRecord are saved in one DynamoDB transaction, and only if the group's `planVersion` is still the one that was read. If another phone saved in between, the Lambda reads the group again and works the plan out again. When two people report late at the same moment, both delays end up in the plan instead of one overwriting the other.
+- **Each request at most once.** The app sends a `requestId` with `replan`, `runningLate` and `benchTaken`, and sends it once more if the connection drops before the answer. The last 20 ids are kept on the group (`recentRequests`). A repeated id returns the saved plan and applies nothing twice.
+- **No acting on an outdated plan.** `runningLate` carries `expectDelay`, how late that person was on the sending phone, and `benchTaken` carries `expectSpot`, the bench it showed. If the group has moved on, the request is refused with a plain sentence, and the app shows the latest plan. This stops two phones reporting the same person late from adding the lateness twice.
+- **Plans in order.** Every plan carries its `version` and `spotVersion` (the version at which the bench last changed). Phones ignore a plan older than the one they have, because subscriptions do not promise order.
+- **Current reads.** Member rows are listed through the `byGroup` index, which can lag a moment, then read again one by one with a strongly consistent read before each plan.
+
+`planVersion`, `spotVersion` and `recentRequests` are written only by the plan Lambda: members can read them but not change them.
+
+## Who has seen the bench
+
+When the agreed bench changes, each person using the app can tap **Got it**. This saves the bench's `spotVersion` as their `seenVersion` on their own Member row. Everyone's plan screen then shows Seen, Not yet, or Not on the app (friends nobody has claimed). Only the owner of a row can change it, so nobody can tick for someone else.
+
+Each friend's comfortable walk (`maxWalk`, minutes each way) is also stored on their Member row and reaches the planner, so shared plans respect it like plans on one phone.
 
 ## Security
 

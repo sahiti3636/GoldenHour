@@ -55,12 +55,20 @@ export interface Friend {
    * Record a checkpoint with delayMin 0: later delays add on top of it.
    */
   checkpoint?: { nodeId: string; atMin: number } | null;
+  /** Optional: the longest walk this friend is comfortable with, each way, in minutes. Never exceeded. */
+  maxWalkMin?: number | null;
 }
 
 export interface PlanRequest {
   groupId: string; date: string; breakMin: number;
   currentSpotId: string | null;
   friends: Friend[];
+  /**
+   * Optional fair walking. When set, prefer benches where nobody walks more than this many
+   * minutes further in total (there and back) than at their own nearest bench that fits.
+   * Off when absent, so the ranking is exactly as described in planner/plan.ts.
+   */
+  fairMarginMin?: number | null;
 }
 
 export interface FriendPlan {
@@ -80,4 +88,6 @@ export interface Plan {
   changed: boolean;              // spot differs from request.currentSpotId
   explanation: string;
   friends: FriendPlan[];
+  /** Set when fair walking chose this bench over one that starts sooner: why, in one sentence. */
+  fairNote?: string | null;
 }

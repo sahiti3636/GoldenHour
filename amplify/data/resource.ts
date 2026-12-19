@@ -38,6 +38,16 @@ const schema = a.schema({
       takenDate: a.date(),
       /** Secret part of the invite link. Only members can read it. */
       inviteCode: a.string().required(),
+      /**
+       * Plan versions, written only by the plan Lambda (members can read them). planVersion goes up by one
+       * with every saved plan, so a plan is saved only if nobody saved one in between; spotVersion is the
+       * version at which the agreed bench last changed, for "who has seen it". recentRequests holds the last
+       * request ids, so a repeated request is not applied twice.
+       */
+      // Members can only read these; the plan Lambda writes DynamoDB directly.
+      planVersion: a.integer().authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['read'])]),
+      spotVersion: a.integer().authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['read'])]),
+      recentRequests: a.string().array().authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['read'])]),
       memberIds: membersField(),
     })
     .authorization((allow) => [allow.ownersDefinedIn('memberIds').to(['create', 'read', 'update'])]),
@@ -59,6 +69,10 @@ const schema = a.schema({
       claimed: a.boolean().default(false),
       /** Plan emails ("meeting moved", "time to leave") for the person who claimed this row. On unless turned off. */
       emailMe: a.boolean(),
+      /** The longest walk this friend is comfortable with, each way, in minutes. None: no limit. */
+      maxWalk: a.integer(),
+      /** The group's spotVersion this person last said "Got it" to (who has seen the new bench). */
+      seenVersion: a.integer(),
       owner: ownerField(),
       memberIds: membersField(),
     })
@@ -70,6 +84,8 @@ const schema = a.schema({
     .model({
       groupId: a.id().required(),
       plan: a.json().required(),
+      /** The group's planVersion when this plan was saved. Phones apply only plans newer than the one they have. */
+      version: a.integer(),
       memberIds: membersField(),
     })
     .secondaryIndexes((index) => [index('groupId').name('byGroup')])
@@ -144,7 +160,7 @@ const schema = a.schema({
   /** Ask the planner for the group's plan. It keeps the agreed bench while the break still fits. */
   replan: a
     .mutation()
-    .arguments({ groupId: a.id().required() })
+    .arguments({ groupId: a.id().required(), requestId: a.string() })
     .returns(a.ref('PlanRecord'))
     .handler(a.handler.function(planFunction))
     .authorization((allow) => [allow.authenticated()]),
@@ -152,7 +168,9 @@ const schema = a.schema({
   /** "Running late": one member leaves `minutes` later; the planner decides whether the bench still works. */
   runningLate: a
     .mutation()
-    .arguments({ groupId: a.id().required(), memberId: a.id().required(), minutes: a.integer().required() })
+    // requestId: the same id again is not applied twice. expectDelay: how late this person was on the phone
+    // that sent it; if someone else changed it since, the request is refused rather than added twice.
+    .arguments({ groupId: a.id().required(), memberId: a.id().required(), minutes: a.integer().required(), requestId: a.string(), expectDelay: a.integer() })
     .returns(a.ref('PlanRecord'))
     .handler(a.handler.function(planFunction))
     .authorization((allow) => [allow.authenticated()]),
@@ -160,7 +178,8 @@ const schema = a.schema({
   /** "Bench taken": the agreed bench is occupied. The planner moves everyone to the free bench with the least extra walking. */
   benchTaken: a
     .mutation()
-    .arguments({ groupId: a.id().required() })
+    // expectSpot: the bench the phone showed as agreed (shared id). If the group has moved since, it is refused.
+    .arguments({ groupId: a.id().required(), requestId: a.string(), expectSpot: a.string() })
     .returns(a.ref('PlanRecord'))
     .handler(a.handler.function(planFunction))
     .authorization((allow) => [allow.authenticated()]),

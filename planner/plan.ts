@@ -26,15 +26,19 @@
  *  2. Otherwise the "checked" tier (Spot and SunInterval both checked), then
  *     the low-confidence tier, each ordered by earliest start, then most
  *     spare minutes, then spotId ascending.
- * Spots are dropped when any friend has no allowed route, when known seats
- * are fewer than the group, or when there is no sun record for the date.
+ *  3. Optional fair walking (request.fairMarginMin): within the tier, the first
+ *     option in that order where nobody walks, there and back, more than the
+ *     margin beyond their own shortest walk to any option that fits.
+ * Spots are dropped when any friend has no allowed route, when a walk either
+ * way is longer than that friend's maxWalkMin, when known seats are fewer than
+ * the group, or when there is no sun record for the date.
  */
 import type { FriendPlan, Graph, Plan, PlanRequest, Spot, SunInterval } from "../contract/types.js";
 import { buildIndex, pathTo, travelFrom, type Reach } from "./route.js";
 
 type Limit = NonNullable<Plan["limit"]>;
 
-interface FriendTiming { arriveMin: number; walkBackMin: number; leaveByMin: number }
+interface FriendTiming { arriveMin: number; walkToMin: number; walkBackMin: number; leaveByMin: number }
 
 /** One (spot, sunny interval, opening interval) combination. */
 export interface Option {
@@ -72,12 +76,16 @@ function validate(request: PlanRequest, graph: Graph): void {
       throw new Error(`${f.name}'s deadline (${f.deadlineMin}) is earlier than their departure (${f.departMin})`);
     }
     if (!Number.isFinite(f.delayMin) || f.delayMin < 0) throw new Error(`${f.name}'s delay must be 0 or more minutes, got ${f.delayMin}`);
+    if (f.maxWalkMin != null && !(f.maxWalkMin > 0)) throw new Error(`${f.name}'s walking limit must be more than 0 minutes, got ${f.maxWalkMin}`);
     if (f.checkpoint) {
       if (!nodeIds.has(f.checkpoint.nodeId)) throw new Error(`${f.name}'s checkpoint "${f.checkpoint.nodeId}" is not in the graph`);
       if (!Number.isFinite(f.checkpoint.atMin)) throw new Error(`${f.name}'s checkpoint time must be a number of minutes, got ${f.checkpoint.atMin}`);
     }
   }
 }
+
+/** A walk longer than the friend's own limit (each way). No limit: never too far. */
+const tooFar = (f: PlanRequest["friends"][number], minutes: number) => f.maxWalkMin != null && minutes > f.maxWalkMin;
 
 /** When the friend sets off towards the bench: from home, or from their checkpoint. */
 export const setOffMin = (f: PlanRequest["friends"][number]) => (f.checkpoint ? f.checkpoint.atMin : f.departMin) + f.delayMin;
@@ -128,6 +136,8 @@ export function evaluateOptions(request: PlanRequest, reaches: Map<string, Reach
     const minutes = reaches.map((r) => r.get(spot.nodeId)?.minutes);
     const back = home.map((r) => r.get(spot.nodeId)?.minutes);
     if (minutes.some((m) => m === undefined) || back.some((m) => m === undefined)) continue;
+    // Drop the spot if it is further than any friend's walking limit, either way.
+    if (request.friends.some((f, i) => tooFar(f, minutes[i]!) || tooFar(f, back[i]!))) continue;
     // Too few seats for the group. Unknown seats (null) are kept.
     if (spot.seats !== null && spot.seats < request.friends.length) continue;
     const record = sun.get(spot.spotId);
@@ -135,7 +145,7 @@ export function evaluateOptions(request: PlanRequest, reaches: Map<string, Reach
 
     const friends: FriendTiming[] = request.friends.map((f, i) => {
       const walkBack = back[i]!;
-      return { arriveMin: setOffMin(f) + minutes[i]!, walkBackMin: walkBack, leaveByMin: f.deadlineMin - walkBack };
+      return { arriveMin: setOffMin(f) + minutes[i]!, walkToMin: minutes[i]!, walkBackMin: walkBack, leaveByMin: f.deadlineMin - walkBack };
     });
     const latestArrive = Math.max(...friends.map((t) => t.arriveMin));
     const earliestLeave = Math.min(...friends.map((t) => t.leaveByMin));
@@ -227,7 +237,36 @@ type Reaches = ReturnType<typeof friendReaches>;
 const changedFrom = (request: PlanRequest, spotId: string | null) =>
   request.currentSpotId !== null && request.currentSpotId !== spotId;
 
-function okPlan(request: PlanRequest, reaches: Reaches, o: Option): Plan {
+/** A friend's walk to the spot and back home, in minutes at their own pace. */
+const roundTrip = (o: Option, i: number) => o.friends[i].walkToMin + o.friends[i].walkBackMin;
+
+/**
+ * Fair walking (request.fairMarginMin). Each friend's need is their shortest walk there and back
+ * among all the options that fit. An option is fair when nobody walks more than the margin beyond
+ * their own need. Walks are in minutes at each friend's pace, so a slower walker's longer walks
+ * weigh more. From `list`, already in ranking order, the first fair option wins; if none is fair,
+ * the first option. The note says why, when the soonest option was passed over.
+ */
+function fairPick(request: PlanRequest, list: Option[], feasible: Option[]): { pick: Option; note: string | null } {
+  const margin = request.fairMarginMin;
+  if (margin == null || !(margin >= 0)) return { pick: list[0], note: null };
+  const need = request.friends.map((_, i) => Math.min(...feasible.map((o) => roundTrip(o, i))));
+  const excess = (o: Option) => request.friends.map((_, i) => roundTrip(o, i) - need[i]);
+  const pick = list.find((o) => excess(o).every((x) => x <= margin)) ?? list[0];
+  const first = list[0];
+  if (pick === first) return { pick, note: null };
+  // The friend who would carry the most extra walking at the passed-over spot.
+  const ex = excess(first);
+  const i = ex.indexOf(Math.max(...ex));
+  const longer = roundTrip(first, i) - roundTrip(pick, i);
+  const sooner = pick.startMin - first.startMin;
+  const lead = sooner > 0
+    ? `${capitalise(first.spot.name)} could start ${minutesWord(sooner)} sooner`
+    : `${capitalise(first.spot.name)} would also work`;
+  return { pick, note: `${lead}, but ${request.friends[i].name}'s walk there and back would be ${minutesWord(longer)} longer.` };
+}
+
+function okPlan(request: PlanRequest, reaches: Reaches, o: Option, fairNote: string | null = null): Plan {
   const names = request.friends.map((f) => f.name);
   return {
     status: "ok",
@@ -239,8 +278,11 @@ function okPlan(request: PlanRequest, reaches: Reaches, o: Option): Plan {
     limit: o.limit,
     lowConfidence: !o.checked,
     changed: changedFrom(request, o.spot.spotId),
-    explanation: `Meet at ${o.spot.name} at ${formatTime(o.startMin)}. You can stay until ${formatTime(o.endMin)}. ${limitSentence(o, names)}`,
+    explanation:
+      `Meet at ${o.spot.name} at ${formatTime(o.startMin)}. You can stay until ${formatTime(o.endMin)}. ${limitSentence(o, names)}` +
+      (fairNote ? ` ${fairNote}` : ""),
     friends: friendPlans(request, reaches, o),
+    ...(fairNote ? { fairNote } : {}),
   };
 }
 
@@ -263,8 +305,22 @@ function nothingFitsReason(request: PlanRequest, r: Reaches, intervals: SunInter
       ? `${f.name} needs a step-free route, and no path to a bench has been checked as step-free yet.`
       : `${f.name} has no walking route to any bench.`;
   }
-  const together = spots.filter((s) => reaches.every((r) => r.has(s.nodeId)));
-  if (together.length === 0) return `No bench can be reached by ${who} on routes you can use.`;
+  // Within the friend's own walking limit, both ways.
+  const near = (i: number, s: Spot) => {
+    const f = request.friends[i];
+    return !tooFar(f, r.to[i].get(s.nodeId)!.minutes) && !tooFar(f, r.home[i].get(s.nodeId)!.minutes);
+  };
+  const far = request.friends.findIndex((_, i) => !spots.some((s) => reaches[i].has(s.nodeId) && near(i, s)));
+  if (far >= 0) {
+    const f = request.friends[far];
+    return `${f.name} can walk up to ${minutesWord(f.maxWalkMin!)} each way, and no bench is that close.`;
+  }
+  const together = spots.filter((s) => reaches.every((r, i) => r.has(s.nodeId) && near(i, s)));
+  if (together.length === 0) {
+    return request.friends.some((f) => f.maxWalkMin != null)
+      ? `No bench is within the walks ${who} are comfortable with.`
+      : `No bench can be reached by ${who} on routes you can use.`;
+  }
   const seated = together.filter((s) => s.seats === null || s.seats >= n);
   if (seated.length === 0) return `No bench that ${who} can reach has seats for ${NUMBER_WORDS[n] ?? n}.`;
   const sunny = new Set(intervals.filter((x) => x.date === request.date).map((x) => x.spotId));
@@ -320,8 +376,10 @@ export function planDetailed(request: PlanRequest, intervals: SunInterval[], gra
     const current = feasible.find((o) => o.spot.spotId === request.currentSpotId);
     if (current) return { plan: okPlan(request, reaches, current), options };
     // Prefer spots whose Spot and SunInterval are both checked; fall back to low confidence.
+    // Within that, fair walking (when asked for) passes over a spot where someone walks far more than they need to.
     const checked = feasible.filter((o) => o.checked);
-    return { plan: okPlan(request, reaches, checked.length > 0 ? checked[0] : feasible[0]), options };
+    const { pick, note } = fairPick(request, checked.length > 0 ? checked : feasible, feasible);
+    return { plan: okPlan(request, reaches, pick, note), options };
   }
   return { plan: shortfallPlan(request, reaches, options, intervals, spots), options };
 }

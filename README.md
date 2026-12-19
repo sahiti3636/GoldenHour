@@ -199,6 +199,19 @@ In the app, when someone reports running late, everyone already on the way at th
 
 Shared groups do not use checkpoints yet. The plan Lambda plans from home, and phones drop their checkpoints when a shared plan arrives. Storing the checkpoints with the group's plan is the remaining step.
 
+## Comfortable walks and fair walking
+
+Some friends cannot walk as far as others. Two optional inputs protect them:
+
+- **`Friend.maxWalkMin`**: the longest walk this friend is comfortable with, each way, in minutes. The planner never sends them further. A bench beyond it is dropped like an unreachable one, and if every bench is, the plan says so: "Asha can walk up to 10 minutes each way, and no bench is that close." With a checkpoint, both the walk on from the checkpoint and the walk home must fit.
+- **`PlanRequest.fairMarginMin`**: fair walking. Each friend's need is their shortest walk there and back among the benches that fit. The planner passes over a bench where anyone would walk more than the margin beyond their own need, and says why in `fairNote`: "The garden could start 7 minutes sooner, but Tara's walk there and back would be 22 minutes longer." Walks are in minutes at each friend's own pace, so a slower walker's longer walks count for more.
+
+Both are off unless set, so the ranking rules above, and the brief's tests, are unchanged. The app sets fair walking to 10 minutes for every group plan, and each friend's comfortable walk can be set to 5, 10, 15 or 20 minutes or no limit. On 17 December the courtyard is 11 minutes from Asha. With a 10-minute limit the group meets at the central walk instead.
+
+The featured benches in Swabhiman Park are only a few minutes apart, so fair walking rarely changes the choice there. It is a safeguard for groups spread further apart, such as across the three parks. The comfortable walk is the setting that matters most for older friends.
+
+In shared groups each friend's comfortable walk is stored on their Member record (`maxWalk`), and the plan Lambda passes it to the planner, so every phone gets the same plan. See [amplify/README.md](amplify/README.md) for how shared plans stay correct when several phones act at once, and for "who has seen the bench".
+
 ## Using `plan()` and `applyDelay()` from a Lambda
 
 Both are pure: data in, data out, with no file reads, clock, randomness or `Date`, and no dependencies. Import `planner/plan.ts` and `planner/delay.ts`; they only import `planner/route.ts` and the types in `contract/types.ts`. Load `data/graph.json`, the `properties` of each feature in `data/spots.geojson`, and the engine's `data/sunIntervals.json` once per cold start, and pass them in. Neither function changes its inputs. Imports use `.js` extensions (NodeNext), which work with esbuild, tsx, Vitest and plain Node.

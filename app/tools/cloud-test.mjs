@@ -6,6 +6,8 @@
 // Three confirmed test users: A shares a group, B joins it with the invite code, C is a stranger.
 // Checks that B joins and sees A's change live, and that C (and B, for A's row) are refused, and that a
 // row C saves naming the group is ignored (not offered when joining, not in the plan).
+// Then several phones at once (a repeated request, two late at the same moment, outdated requests) and
+// "who has seen the bench".
 // Then the plan Lambda, with the app's default demo group on 17 December 2026: B asks for a plan
 // (the courtyard), then reports Kabir 6 minutes late; A's phone must move to the central walk within
 // about a second, and the stranger must receive nothing.
@@ -97,6 +99,21 @@ if (!role) {
   const scx = JSON.parse(await run('checks-c', share.groupId));
   check('Stranger cannot read or add sun checks', scx.count === 0 && scx.add === 'refused');
 
+  // Several phones at once: a repeated request, two people late at the same moment, outdated requests.
+  const cc = JSON.parse(await run('concurrent-b', share.groupId));
+  check('A repeated request (same id) is applied once', cc.duplicateOnce, `Riya +${cc.riyaAdded} min after sending +3 twice`);
+  check('Two people late at the same moment both count', cc.bothCount, `Kabir +${cc.kabirAdded}, Riya +${cc.riyaAdded2}`);
+  check('Lateness sent from an outdated plan is refused, not added twice', /changed on another phone/.test(cc.stale), cc.stale);
+  check('"Bench taken" for a bench the group has already left is refused', /already moved/.test(cc.wrongBench), cc.wrongBench);
+  check('Every saved plan has a higher version', cc.versionsUp, cc.versions);
+
+  // Who has seen the bench: A says "Got it", B sees it, and nobody can tick for someone else.
+  const ack = JSON.parse(await run('ack-a', share.groupId, share.aRow));
+  check('A can say "Got it" on their own row', ack.own === 'allowed' && ack.spotVersion > 0, `bench version ${ack.spotVersion}`);
+  check('A cannot say "Got it" for Kabir (B\'s row)', ack.other === 'refused');
+  const seenB = JSON.parse(await run('seen-b', share.groupId));
+  check('B sees that A has seen the bench', seenB.aSeen === ack.spotVersion, `${seenB.aSeen}`);
+
   // Emails (Step 6). GH_INVITE_TO, if set, gets one real invite: use an SES-verified inbox you own.
   const inv = JSON.parse(await run('invite', share.groupId));
   check('Invite to a test address is refused', /does not look right/.test(inv.reserved), inv.reserved);
@@ -121,7 +138,7 @@ const { Amplify } = await import('aws-amplify');
 const { signIn, signOut, getCurrentUser } = await import('aws-amplify/auth');
 const { generateClient } = await import('aws-amplify/data');
 Amplify.configure(outputs);
-const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', 'taken-b': 'B', 'check-a': 'A', 'checks-b': 'B', 'checks-c': 'C', stranger: 'C', 'stranger-watch': 'C', places: 'C', invite: 'A', 'stranger-invite': 'C' }[role];
+const user = { share: 'A', change: 'A', 'plan-watch': 'A', 'join-and-watch': 'B', 'plan-b': 'B', 'taken-b': 'B', 'check-a': 'A', 'checks-b': 'B', 'concurrent-b': 'B', 'ack-a': 'A', 'seen-b': 'B', 'checks-c': 'C', stranger: 'C', 'stranger-watch': 'C', places: 'C', invite: 'A', 'stranger-invite': 'C' }[role];
 await signOut().catch(() => {});
 await signIn({ username: process.env[`GH_${user}_EMAIL`], password: process.env[`GH_${user}_PASS`] });
 const me = await getCurrentUser();
@@ -229,6 +246,58 @@ if (role === 'checks-b' || role === 'checks-c') {
   const list = await client.models.SunCheck.list({ filter: { groupId: { eq: groupId } } });
   const add = role === 'checks-c' ? refused(await client.mutations.checkSun({ groupId, spotId: 'osm:0', saw: 'sun' })) : null;
   say({ count: list.data?.length ?? 0, add });
+}
+
+if (role === 'concurrent-b') {
+  const [groupId] = rest;
+  const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const byFriend = async () => {
+    await pause(800); // reads through AppSync can lag a moment behind a write
+    return Object.fromEntries((await client.models.Member.list({ filter: { groupId: { eq: groupId } } })).data.map((m) => [m.friendId, m]));
+  };
+  const version = async () => (await client.models.PlanRecord.get({ id: groupId })).data?.version ?? 0;
+  const v0 = await version();
+  const before = await byFriend();
+  const { kabir, riya } = before;
+  // The same request twice at once (a double tap, or a retry after a dropped connection).
+  const same = crypto.randomUUID();
+  await Promise.all([1, 2].map(() => client.mutations.runningLate({ groupId, memberId: riya.id, minutes: 3, requestId: same })));
+  const once = await byFriend();
+  // Kabir and Riya late at the same moment, each from the lateness this phone shows.
+  const [ka, ra] = await Promise.all([
+    client.mutations.runningLate({ groupId, memberId: kabir.id, minutes: 2, requestId: crypto.randomUUID(), expectDelay: once.kabir.delayMin ?? 0 }),
+    client.mutations.runningLate({ groupId, memberId: riya.id, minutes: 2, requestId: crypto.randomUUID(), expectDelay: once.riya.delayMin ?? 0 }),
+  ]);
+  const both = await byFriend();
+  // From the lateness this phone showed before both changes: refused.
+  const stale = await client.mutations.runningLate({ groupId, memberId: kabir.id, minutes: 1, requestId: crypto.randomUUID(), expectDelay: once.kabir.delayMin ?? 0 });
+  const wrong = await client.mutations.benchTaken({ groupId, requestId: crypto.randomUUID(), expectSpot: 'osm:0' });
+  const v1 = await version();
+  const d = (row) => row?.delayMin ?? 0;
+  say({
+    duplicateOnce: d(once.riya) - d(before.riya) === 3, riyaAdded: d(once.riya) - d(before.riya),
+    bothCount: !ka.errors && !ra.errors && d(both.kabir) - d(once.kabir) === 2 && d(both.riya) - d(once.riya) === 2,
+    kabirAdded: d(both.kabir) - d(once.kabir), riyaAdded2: d(both.riya) - d(once.riya),
+    stale: stale.errors?.[0]?.message ?? 'allowed', wrongBench: wrong.errors?.[0]?.message ?? 'allowed',
+    versionsUp: v1 >= v0 + 3, versions: `${v0} -> ${v1}`,
+  });
+}
+
+if (role === 'ack-a') {
+  const [groupId, aRow] = rest;
+  const p = await client.models.PlanRecord.get({ id: groupId });
+  const spotVersion = (p.data?.plan ? json(p.data.plan) : null)?.spotVersion ?? 0;
+  const own = refused(await client.models.Member.update({ id: aRow, seenVersion: spotVersion }));
+  const kabir = (await client.models.Member.list({ filter: { groupId: { eq: groupId } } })).data.find((m) => m.friendId === 'kabir');
+  const other = refused(await client.models.Member.update({ id: kabir.id, seenVersion: spotVersion }));
+  say({ spotVersion, own, other });
+}
+
+if (role === 'seen-b') {
+  const [groupId] = rest;
+  await new Promise((ok) => setTimeout(ok, 1000));
+  const a = (await client.models.Member.list({ filter: { groupId: { eq: groupId } } })).data.find((m) => m.friendId === 'asha');
+  say({ aSeen: a?.seenVersion ?? null });
 }
 
 if (role === 'taken-b') {

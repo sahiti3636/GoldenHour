@@ -126,6 +126,8 @@ export type CloudFriend = {
   until: number;
   pace: 'Leisure' | 'Normal' | 'Brisk';
   stepFree: boolean;
+  /** The longest walk they are comfortable with, each way, in minutes, or null for no limit. */
+  maxWalk: number | null;
 };
 /** The shared part of a group plan. */
 export type CloudGroup = {
@@ -137,7 +139,15 @@ export type CloudGroup = {
   friends: CloudFriend[];
 };
 /** What a phone gets when anything in the group changes. `mine` lists the friend ids this person may change. */
-export type Snapshot = CloudGroup & { mine: string[]; inviteCode: string; emailOff: string[] };
+export type Snapshot = CloudGroup & {
+  mine: string[];
+  inviteCode: string;
+  emailOff: string[];
+  /** Friend ids someone has claimed ("this is me"): the people using the app. */
+  claimed: string[];
+  /** Friend id -> the spotVersion that person last said "Got it" to. */
+  seen: Record<string, number>;
+};
 export type JoinMember = { id: string; friendId: string; name: string; claimed: boolean };
 
 type Result<T> = { data: T | null; errors?: { message: string; errorType?: string }[] };
@@ -205,6 +215,7 @@ const memberInput = (f: CloudFriend) => ({
   until: f.until,
   pace: f.pace,
   stepFree: f.stepFree,
+  maxWalk: f.maxWalk ?? null,
 });
 
 /** Shares a group for the first time. `you` is the friend id of the person sharing it. */
@@ -257,9 +268,12 @@ export function watchGroup(groupId: string, on: (s: Snapshot) => void, fail: (e:
       inviteCode: group.inviteCode,
       friends: sorted.map((m) => ({
         id: m.friendId, name: m.name, place: m.place, from: m.from, until: m.until, pace: m.pace ?? 'Normal', stepFree: !!m.stepFree,
+        maxWalk: m.maxWalk ?? null,
       })),
       mine: sorted.filter(isMine).map((m) => m.friendId),
       emailOff: sorted.filter((m) => isMine(m) && m.emailMe === false).map((m) => m.friendId),
+      claimed: sorted.filter((m) => m.claimed).map((m) => m.friendId),
+      seen: Object.fromEntries(sorted.filter((m) => m.seenVersion != null).map((m) => [m.friendId, Number(m.seenVersion)])),
     });
   };
   myId().then((id) => ((me = id), emit()), fail);
@@ -327,31 +341,72 @@ export type SharedPlan = {
   /** The app's spot id, or null when no bench fits. */
   spot: string | null;
   plan: { status: 'ok' | 'shortfall'; explanation: string; changed: boolean; meetMin: number | null };
+  /** The group's plan version when this was saved, and the version at which the bench last changed. */
+  version?: number;
+  spotVersion?: number;
 };
-export type PlanUpdate = { at: string; plan: SharedPlan };
+/** A plan from the backend. `version` orders plans: a phone applies only a newer one than it has. */
+export type PlanUpdate = { at: string; version: number; plan: SharedPlan };
 
 /** a.json() fields arrive as JSON text (sometimes twice over) or as an object. */
 function json(v: unknown): any {
   while (typeof v === 'string') v = JSON.parse(v);
   return v;
 }
-const toUpdate = (r: Row | null): PlanUpdate | null => (r?.plan ? { at: r.updatedAt, plan: json(r.plan) } : null);
+const toUpdate = (r: Row | null): PlanUpdate | null => {
+  if (!r?.plan) return null;
+  const plan = json(r.plan) as SharedPlan;
+  return { at: r.updatedAt, version: Number(r.version ?? plan.version ?? 0), plan };
+};
+
+/**
+ * Sends a request with a new id, and once more with the same id if the connection drops before an
+ * answer comes back. The backend applies an id only once, so a retry never counts anything twice.
+ */
+async function sendOnce(send: (requestId: string) => Promise<Result<Row>>) {
+  const requestId = crypto.randomUUID();
+  let r: Result<Row>;
+  try {
+    r = await send(requestId);
+  } catch {
+    r = await send(requestId);
+  }
+  return toUpdate(ok(r));
+}
 
 /** Ask the planner for the group's plan; everyone receives it. */
 export async function replan(groupId: string) {
-  return toUpdate(ok(await api().mutations.replan({ groupId })));
+  return sendOnce((requestId) => api().mutations.replan({ groupId, requestId }));
 }
 
-/** One friend is late by `minutes` more. The planner decides whether the bench still works. */
-export async function runningLate(groupId: string, friendId: string, minutes: number) {
+/**
+ * One friend is late by `minutes` more. The planner decides whether the bench still works.
+ * `expectDelay` is how late this phone shows them now: if another phone changed it first, the
+ * backend refuses rather than adding the lateness twice.
+ */
+export async function runningLate(groupId: string, friendId: string, minutes: number, expectDelay: number) {
   const memberId = rows.get(friendId);
   if (!memberId) throw new Error('That person is not in the shared group yet.');
-  return toUpdate(ok(await api().mutations.runningLate({ groupId, memberId, minutes })));
+  return sendOnce((requestId) => api().mutations.runningLate({ groupId, memberId, minutes, requestId, expectDelay }));
 }
 
-/** The agreed bench is taken: everyone moves to the free bench with the least extra walking. */
-export async function benchTaken(groupId: string) {
-  return toUpdate(ok(await api().mutations.benchTaken({ groupId })));
+/**
+ * The agreed bench is taken: everyone moves to the free bench with the least extra walking.
+ * `expectSpot` is the bench this phone shows (shared id): if the group has moved since, it is refused.
+ */
+export async function benchTaken(groupId: string, expectSpot: string) {
+  return sendOnce((requestId) => api().mutations.benchTaken({ groupId, requestId, expectSpot }));
+}
+
+/** The group's latest saved plan, for when a request was refused because the plan had moved on. */
+export async function latestPlan(groupId: string) {
+  return toUpdate((await api().models.PlanRecord.get({ id: groupId })).data);
+}
+
+/** "Got it": this person has seen the bench as of `spotVersion`. Everyone sees the tick. */
+export async function acknowledge(friendId: string, spotVersion: number) {
+  const id = rows.get(friendId);
+  if (id) ok(await api().models.Member.update({ id, seenVersion: spotVersion }));
 }
 
 /** Calls `on` with the group's current plan, then with every new one. Returns a function that stops listening. */

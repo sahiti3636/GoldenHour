@@ -91,4 +91,8 @@ const reports = shadeReports([shade, { ...shade, date: '2026-12-18' }, sunny.row
 assert.deepEqual(reports, [{ spotId: 'courtyard', date: group.date, minute: 490 }]);
 assert.notEqual(replan(group, members, reports).spot, 'courtyard');
 
+// A comfortable walk saved on a member reaches the planner: the courtyard is 11 minutes from Asha.
+const limited = members.map((m) => (m.friendId === 'asha' ? { ...m, maxWalk: 10 } : m));
+assert.equal(replan(group, limited).spot, 'central');
+assert.equal(replan(group, members).spot, 'courtyard');
 console.log('Plan Lambda checks passed.');

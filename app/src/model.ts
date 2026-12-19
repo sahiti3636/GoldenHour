@@ -37,8 +37,17 @@ export type Friend = {
   until: number;
   pace: Pace;
   stepFree: boolean;
+  /** The longest walk this friend is comfortable with, each way, in minutes. None: no limit. */
+  maxWalk?: number | null;
 };
 export type Delay = { id: string; min: number };
+/**
+ * Fair walking for every group plan: the planner passes over a bench where anyone would walk more than
+ * this many minutes further, there and back, than at their own nearest bench that fits.
+ */
+export const FAIR_MARGIN_MIN = 10;
+/** Choices for a friend's comfortable walk, each way. */
+export const WALK_LIMITS = [5, 10, 15, 20];
 export type Report = { spotId: string; date: string; minute: number };
 
 export type Spot = {
@@ -400,8 +409,9 @@ export type Checkpoint = { nodeId: string; atMin: number; walked: Point[]; left:
  * shade, deadline, closing: as the planner names them. sun: no direct sun once everyone is there.
  * route: someone has no allowed route (a step-free need with no checked step-free path).
  * seats: the bench has fewer mapped seats than the group.
+ * far: the bench is further than someone's comfortable walk.
  */
-export type Limit = 'shade' | 'deadline' | 'sun' | 'closing' | 'route' | 'seats';
+export type Limit = 'shade' | 'deadline' | 'sun' | 'closing' | 'route' | 'seats' | 'far';
 export type Plan = {
   spot: Spot;
   arrivals: Arrival[];
@@ -476,6 +486,7 @@ export function plannerRequest(request: Request, currentSpotId: string | null = 
     date: request.date,
     breakMin: Math.max(1, request.breakMin),
     currentSpotId,
+    fairMarginMin: FAIR_MARGIN_MIN,
     friends: request.friends.map((f, i) => {
       const base = f.name.trim() || `Friend ${i + 1}`;
       let name = base;
@@ -491,6 +502,7 @@ export function plannerRequest(request: Request, currentSpotId: string | null = 
         paceMPerMin: paceMPerMin(f.pace),
         stepFree: f.stepFree,
         ...(cp ? { checkpoint: { nodeId: cp.nodeId, atMin: cp.atMin } } : {}),
+        ...(f.maxWalk ? { maxWalkMin: f.maxWalk } : {}),
       };
     }),
   };
@@ -546,6 +558,7 @@ function toPlan(spot: Spot, request: Request, req: PlanRequest, o: Option | unde
   const ready = meet + run;
   const leaveBy = first.friend.until - first.backMinutes;
   const seatsShort = spot.seats !== null && spot.seats < request.friends.length;
+  const tooFar = arrivals.some((a) => !!a.friend.maxWalk && (a.minutes > a.friend.maxWalk || a.backMinutes > a.friend.maxWalk));
   const lit = o !== undefined && o.available > 0;
   const start = lit ? o.startMin : ready;
   const end = start + request.breakMin;
@@ -557,7 +570,9 @@ function toPlan(spot: Spot, request: Request, req: PlanRequest, o: Option | unde
       ? 'route'
       : seatsShort
         ? 'seats'
-        : !o
+        : tooFar
+          ? 'far'
+          : !o
           ? 'sun'
           : o.limit.kind === 'shade'
             ? 'sun'

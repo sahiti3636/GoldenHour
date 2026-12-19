@@ -70,7 +70,7 @@ export function applyDelay(request: PlanRequest, friendName: string, minutes: nu
     }
     if (plan.status === "ok") {
       const chosen = options.find((o) => o.spot.spotId === plan.spotId && o.startMin === plan.meetMin && o.endMin === plan.leaveByMin)!;
-      explanation = `${why} ${newSpotSentence(chosen, names)} Meet there at ${formatTime(plan.meetMin!)}.`;
+      explanation = `${why} ${newSpotSentence(chosen, names)} Meet there at ${formatTime(plan.meetMin!)}.` + (plan.fairNote ? ` ${plan.fairNote}` : "");
     } else {
       explanation = `${why} ${plan.explanation}`;
     }

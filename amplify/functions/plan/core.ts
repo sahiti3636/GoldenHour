@@ -29,6 +29,8 @@ export type MemberRow = {
   pace?: M.Pace | null;
   stepFree: boolean;
   delayMin?: number | null;
+  /** The longest walk this friend is comfortable with, each way, in minutes. */
+  maxWalk?: number | null;
   /** Who owns the row: "sub::username". */
   owner?: string | null;
   /** True once a signed-in person has said "this is me". */
@@ -71,7 +73,9 @@ export function requestOf(group: GroupRow, members: MemberRow[], reports: M.Repo
     breakMin: group.breakMin,
     mode: group.mode ?? 'break',
     runKm: group.runKm ?? 2,
-    friends: rows.map((m) => ({ id: m.friendId, name: m.name, place: m.place, from: m.from, until: m.until, pace: m.pace ?? 'Normal', stepFree: m.stepFree })),
+    friends: rows.map((m) => ({
+      id: m.friendId, name: m.name, place: m.place, from: m.from, until: m.until, pace: m.pace ?? 'Normal', stepFree: m.stepFree, maxWalk: m.maxWalk ?? null,
+    })),
     delay: null,
     reports,
     taken: takenOf(group),
