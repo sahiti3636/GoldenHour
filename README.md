@@ -10,6 +10,17 @@ If one friend runs late, Golden Hour recomputes. It keeps the current bench when
 
 Demo site: HSR Layout Sector 3, Bengaluru 560102, around Swabhiman Park and the two Twin Parks. Built for AWS Winter Hacks 2026.
 
+## Try it
+
+Open **https://main.d3eszmxcprmrkb.amplifyapp.com** on a phone or a laptop. On a phone, tap **Install app** to put GoldenHour on the home screen (on iPhone, Safari shows how). Once installed it opens full screen and plans even with no signal.
+
+The demo story, with the sample group on 17 December 2026:
+
+1. **Find our sunny spot.** Asha, Kabir and Riya meet at the courtyard at 8:16 am. Shade reaches it at 8:31 am.
+2. **How late can each person be?** On the plan screen: each can be up to 5 minutes late at the courtyard.
+3. **Running late, Kabir, 6 minutes.** The courtyard no longer gives 10 sunny minutes, so the planner moves everyone to the central walk and says why. Asha and Riya, already on the way, are routed on from where they are.
+4. **Sign in and share the group** to do the same on several phones: every phone moves within about a second, and each person taps **Got it**.
+
 ## Repository layout
 
 | Folder | Owner | What it is |
@@ -18,11 +29,11 @@ Demo site: HSR Layout Sector 3, Bengaluru 560102, around Swabhiman Park and the 
 | `/contract` | shared | Data contract types ([contract/types.ts](contract/types.ts)) and mock inputs. |
 | `/data` | Person 2 | OpenStreetMap extract, data build script and generated spots and walking graph. |
 | `/planner` | Person 2 | Walking routes, the group planner, delay handling and the scenario finder. |
-| `/app` | Person 3 | The web app: group plans, going alone, 3D park, street view. See [app/README.md](app/README.md). |
+| `/app` | Person 3, with Person 2 | The web app: group plans, going alone, 3D park, street view, installable on phones. Person 2 joined it to the planner and made it installable. See [app/README.md](app/README.md). |
 | `/simulation` | Person 3 | The 3D district model and its solar code, used by the app. See [simulation/README.md](simulation/README.md). |
-| `/amplify` | Person 3 | The AWS backend: sign-in, shared groups, the planner in Lambda, nightly sun times, address search, emails, dashboard. See [amplify/README.md](amplify/README.md). |
+| `/amplify` | Person 3, with Person 2 | The AWS backend: sign-in, shared groups, the planner in Lambda, nightly sun times, address search, emails, dashboard. Person 2 added safe updates when several phones act at once, and "who has seen the bench". See [amplify/README.md](amplify/README.md). |
 
-The app is hosted on AWS Amplify Hosting, with an Amplify Gen 2 backend in [amplify/](amplify/), in ap-south-1. Signed-in friends share one group and one plan, which reaches every phone within about a second. The plan Lambda runs `plan()` and `applyDelay()` unchanged. Everything still works without the backend. See [amplify/README.md](amplify/README.md).
+The app is hosted on AWS Amplify Hosting, with an Amplify Gen 2 backend in [amplify/](amplify/), in ap-south-1. Signed-in friends share one group and one plan, which reaches every phone within about a second. The plan Lambda runs `plan()` and `applyDelay()` unchanged. Ten AWS services do real work: Amplify, Cognito, AppSync, DynamoDB, Lambda, S3, EventBridge Scheduler, Amazon Location, SES and CloudWatch. Everything still works without the backend. See [amplify/README.md](amplify/README.md).
 
 ## How the parts fit together
 
@@ -38,14 +49,14 @@ engine (Person 1) ─────────► data/sunIntervals.json  │
             app/src/shared.ts ──► app/src/model.ts ──► app screens
 ```
 
-- **Benches.** One id everywhere: `osm:<nodeId>`. All 97 benches in `data/spots.geojson` have a record in `data/sunIntervals.json` for each date it covers (17 to 20 December 2026). The simulation's 67 Swabhiman Park benches are the same OSM nodes, at the same positions, with the same seats. It writes the id as `osm-<nodeId>`, and the app converts it.
+- **Benches.** One id everywhere: `osm:<nodeId>`. All 97 benches in `data/spots.geojson` have a record in `data/sunIntervals.json` for each date it covers: 17 December 2026 to 31 January 2027, 46 days. On AWS, a nightly job also works out the next 7 days. The simulation's 67 Swabhiman Park benches are the same OSM nodes, at the same positions, with the same seats. It writes the id as `osm-<nodeId>`, and the app converts it.
 - **Sun times.** The app takes each bench's sunny minutes from Person 1's `data/sunIntervals.json`. For a date the file does not cover, it falls back to the simulation's own calculation. On 19 December the two agree to the minute for 40 of the 67 Swabhiman benches and within 5 minutes for 66. The largest difference is 14 minutes, at sunrise at the lakeside bench.
 - **Group plans.** The app's group plans come from `planDetailed()` and `applyDelay()`, routed on `data/graph.json`. This covers the chosen bench, meeting time, latest stay, spare minutes, a late friend's replan and the explanation when a step-free route is missing. The app's sample start points are added to a copy of the graph in [app/src/shared.ts](app/src/shared.ts), each joined to its nearest street node, the same way as homes A, B and C. A run before the break counts as time before the break can start.
 - **What stays in the app.** Going alone, sun along a route, the 3D views and street view still use the simulation's map and solar code.
 
 ## Commands
 
-Node 20 or later. Run from the repository root.
+Node 20 or later for the planner; the app and the backend need Node 22. Run from the repository root.
 
 ```
 npm install
@@ -60,9 +71,11 @@ Nothing here calls the network. The OSM extract was fetched once and is stored i
 Each other part has its own `package.json`. To check everything:
 
 ```
+npm run typecheck:backend && npm run test:backend   # the AWS backend's logic, offline (from the root)
 cd engine && npm ci && npm run engine:test && npm run engine:typecheck
 cd ../simulation && npm ci && npm test
 cd ../app && npm ci && npm test && npm run build    # npm start serves it on http://127.0.0.1:5180
+npm run test:install                                # in app/, after a build: installable, works offline
 ```
 
 The app bundles `data/` and `planner/` when it is built. Re-run `npm run build` in `app/` after changing either.
@@ -146,7 +159,8 @@ Each friend costs one `travelFrom` search. Then, for each spot, each of its sunn
 
 ```
 arrive_i   = departMin_i + delayMin_i + minutesTo(spot)
-walkBack_i = minutesTo(spot)                    (same route reversed)
+             (with a checkpoint: checkpoint.atMin + delayMin_i + minutes from the checkpoint)
+walkBack_i = minutes from the spot to the friend's home
 leaveBy_i  = deadlineMin_i - walkBack_i
 start      = max(all arrive_i, sun.startMin, open.startMin)
 end        = min(all leaveBy_i, sun.endMin, open.endMin)
@@ -158,15 +172,15 @@ spare      = available - breakMin               (0 means it fits exactly)
 Rules:
 
 - **No joining across a gap.** Sunny intervals are never added together across shade, and never across the hours a park is closed.
-- **Dropped spots.** A spot is dropped if any friend has no allowed route to it, or if its seat count is known and smaller than the group (unknown seats are kept). A spot with no `SunInterval` for the date counts as not sunny.
-- **Ranking.** The planner prefers options where both the `Spot` and its `SunInterval` are `"checked"`. Within that tier it takes the earliest `start`, then the most `spare`, then `spotId` ascending. If no checked option fits, it uses the low-confidence options in the same order and sets `lowConfidence: true`.
+- **Dropped spots.** A spot is dropped if any friend has no allowed route to it, if a walk either way is longer than that friend's comfortable walk (`maxWalkMin`), or if its seat count is known and smaller than the group (unknown seats are kept). A spot with no `SunInterval` for the date counts as not sunny.
+- **Ranking.** The planner prefers options where both the `Spot` and its `SunInterval` are `"checked"`. Within that tier it takes the earliest `start`, then the most `spare`, then `spotId` ascending. If no checked option fits, it uses the low-confidence options in the same order and sets `lowConfidence: true`. With fair walking on (`fairMarginMin`), it passes over options where someone walks far more than they need to; see "Comfortable walks and fair walking" below.
 - **Keeping the current spot.** If `request.currentSpotId` still fits, it is returned with `changed: false`, even if another spot ranks higher.
 - **`limit`.** This names what sets `end`: a friend's deadline (`"deadline"`, with the friend), the end of sun (`"shade"`) or park closing (`"closing"`). On a tie, deadline comes first, then shade, then closing.
 - **Shortfall.** If nothing fits, `status` is `"shortfall"`. The plan returns the option with the largest `available` above zero: its `spotId`, its length as `bestBreakMin`, its `limit`, and its window as `meetMin`/`leaveByMin`. If nothing has any time at all, `spotId` is `null`, `bestBreakMin` is `0`, and the explanation says why: a step-free need, no shared route, seats, missing sun data, or no shared sun. The planner never shortens the break, relaxes a deadline or relaxes a step-free need; the app asks the group.
 - **Explanation.** One to three short sentences built from the numbers, with times like `8:27 am`. Examples:
   - `Meet at the courtyard at 8:20 am. You can stay until 8:33 am. That is when shade reaches the bench.`
   - `No bench gives all three of you 16 sunny minutes. The best is 15 minutes at the garden, limited by Asha's 8-minute walk home, which means leaving at 8:40 am.`
-- **Errors.** `plan()` throws a clear error for: no friends, `breakMin <= 0`, a `startNodeId` not in the graph, a deadline earlier than departure, a negative delay, two friends with the same name, or two sun records for one spot on one date.
+- **Errors.** `plan()` throws a clear error for: no friends, `breakMin <= 0`, a `startNodeId` or checkpoint not in the graph, a deadline earlier than departure, a negative delay, a comfortable walk of 0 minutes or less, two friends with the same name, or two sun records for one spot on one date.
 
 ## Delays (`planner/delay.ts`)
 
@@ -234,17 +248,11 @@ On Person 1's real data for 19 December, homes A, B and C never switch bench or 
 
 ## Tests
 
-`npm test` runs offline. The 13 tests required by the team brief are named `test 1` to `test 13`. They are in [planner/plan.test.ts](planner/plan.test.ts) (1, 3 to 10 and 12), [planner/delay.test.ts](planner/delay.test.ts) (2) and [planner/route.test.ts](planner/route.test.ts) (11 and 13). The other tests cover edge cases. Tests 1 to 12 use the worked example in [contract/mock/example.json](contract/mock/example.json), a star graph where pace is 60 m/min. Test 13 runs on the real HSR Layout graph.
+`npm test` runs 59 planner tests, offline. The 13 tests required by the team brief are named `test 1` to `test 13`. They are in [planner/plan.test.ts](planner/plan.test.ts) (1, 3 to 10 and 12), [planner/delay.test.ts](planner/delay.test.ts) (2) and [planner/route.test.ts](planner/route.test.ts) (11 and 13). Tests 1 to 12 use the worked example in [contract/mock/example.json](contract/mock/example.json), a star graph where pace is 60 m/min. Test 13 runs on the real HSR Layout graph. [planner/slack.test.ts](planner/slack.test.ts) checks "how late can each friend be" and mid-walk checkpoints against `plan()` for every delay, minute by minute. [planner/fair.test.ts](planner/fair.test.ts) covers comfortable walks and fair walking. The rest cover edge cases.
 
-## What is still unverified
+Elsewhere: 35 app tests (`app/tools/test.mjs`), the backend's logic offline (`npm run test:backend`, including two phones acting at once), 13 installable-app checks (`npm run test:install` in `app/`), and 43 end-to-end checks against a deployed backend (`app/tools/cloud-test.mjs`, see [amplify/README.md](amplify/README.md)).
 
-- **No path has been walked yet.** Until `data/stepfree_overrides.csv` is filled in, most edges are `unchecked`, and a step-free walker gets no routes at all. That is the intended safe behaviour, not a bug. Start with `data/segments_to_check.csv`.
-- **Twin Park opening hours are assumed** to match Swabhiman Park's (`Mo-Su 05:00-10:00,16:00-20:00`).
-- **Benches are unchecked.** Their positions and seat counts come from OpenStreetMap and have not been checked on site.
-- **Tree shade is not modelled.** `nearTrees` stays `null` until someone looks.
-- **One gate may be locked.** OSM tags it `access=no`: node 11300039894, on the Twin park 2 boundary. The planner treats it as open; check it on site.
-- **Sun times cover 17 to 20 December 2026 only.** For other dates the app falls back to the simulation's own estimate. To add dates, re-run Person 1's `engine:intervals` script.
-- **Shade reports stay in one browser.** Groups, delays and plans are shared through the backend; shade reports are not sent yet.
+---
 
 ## Credits and licences
 
@@ -268,7 +276,3 @@ On Person 1's real data for 19 December, homes A, B and C never switch bench or 
   - the [AWS CDK](https://github.com/aws/aws-cdk) (`aws-cdk-lib`, `constructs`, Apache-2.0)
 - The 3D model's own data credits are in [simulation/README.md](simulation/README.md).
 
-## AI tools used
-
-- **Claude Code** (Anthropic), running the Claude Opus 5.5 model. Person 2 used it to write the data build script, the routing, the planner, the delay handling, the scenario finder, their tests and this README, following the team's written brief. The human owner reviewed the work and made every commit.
-- **Claude Code** (Anthropic), running the Claude Opus 5.5 model. Person 3 used it to build the web app (`/app`), the 3D model (`/simulation`) and the AWS backend (`/amplify`): sign-in, shared groups, the planner in Lambda, nightly sun times, address search, emails, the dashboard, their tests and their READMEs, following a written brief. Person 3 reviewed the work, approved each step and ran the AWS sign-ins and email checks.

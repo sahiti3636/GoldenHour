@@ -82,7 +82,7 @@ Solar time uses IST. The simulator evaluates clear-sky ground visibility at each
 
 The exported **sunIntervals** array uses the team's SunInterval shape with spotId, date, intervals and low confidence. Each interval includes startMin and excludes endMin. The **spots** array is survey metadata. Unknown seats and nearTrees are null. Confirm those values before converting to the team's stricter Spot type. The export does not write to a live database.
 
-The optional sibling-engine comparison passes the HSR latitude and longitude explicitly. The sibling engine at 28df66c defaults to a different campus. Its sun angles and wall shadow vectors are compared here, while this module computes its own bench intervals. Both use SunCalc, so agreement checks compatibility only.
+The optional sibling-engine comparison passes the HSR latitude and longitude explicitly. Person 1's engine (`../engine`) is also set up for this HSR Layout site. Its sun angles and wall shadow vectors are compared here, while this module computes its own bench intervals. Both use SunCalc, so agreement checks compatibility only. The app uses the engine's bench sun times (`../data/sunIntervals.json`) wherever they cover the date, and this module's only as a fallback. On 19 December the two agree to the minute for 40 of the 67 Swabhiman Park benches and within 5 minutes for 66.
 
 ```sh
 npm test

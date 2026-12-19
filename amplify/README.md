@@ -30,9 +30,9 @@ The app works without it. A build with no `amplify_outputs.json` has no sign-in 
 | Part | Where | What it does |
 |---|---|---|
 | Sign-in | [auth/resource.ts](auth/resource.ts), [backend.ts](backend.ts) | Email and an emailed code, or email and password (at least 8 characters). Codes come from SES. |
-| Data | [data/resource.ts](data/resource.ts) | The five tables and the GraphQL operations. Every record carries `memberIds`; only members can read it. A fifth, small table (`InviteQuota`, in [backend.ts](backend.ts)) counts each person's invites per day; only notify uses it, and rows delete themselves after two days. |
+| Data | [data/resource.ts](data/resource.ts) | The five tables and the GraphQL operations. Every record carries `memberIds`; only members can read it. A sixth, small table (`InviteQuota`, in [backend.ts](backend.ts)) counts each person's invites per day; only notify uses it, and rows delete themselves after two days. |
 | join-group | [functions/join-group/](functions/join-group/) | Joins with the invite code (constant-time check, at most 12 members) and "this is me". |
-| plan | [functions/plan/](functions/plan/) | `replan`, `runningLate` and `benchTaken`. Calls the team planner unchanged through `app/src/model.ts`, saves the PlanRecord, and every member receives it. `benchTaken` moves the group to the free bench with the least extra walking and leaves the taken bench out for the rest of that day (`Group.takenSpotIds`). `checkSun` stores a sun check with the server's time and the prediction for that minute (`SunCheck`, readable by the group's members); shade answers count in the group's plans that day. |
+| plan | [functions/plan/](functions/plan/) | `replan`, `runningLate` and `benchTaken`. Calls the team planner unchanged through `app/src/model.ts`, with each friend's comfortable walk and fair walking, saves the PlanRecord safely when several phones act at once ([commit.ts](functions/plan/commit.ts), below), and every member receives it. `benchTaken` moves the group to the free bench with the least extra walking and leaves the taken bench out for the rest of that day (`Group.takenSpotIds`). `checkSun` stores a sun check with the server's time and the prediction for that minute (`SunCheck`, readable by the group's members); shade answers count in the group's plans that day. |
 | Data files | [storage/resource.ts](storage/resource.ts) | S3 bucket. `data/` is uploaded from the repo on each deploy; `nightly/` is written by sun-nightly. |
 | sun-nightly | [functions/sun-nightly/](functions/sun-nightly/) | Runs Person 1's shadow engine for the next 7 days, every night at 00:30 IST. |
 | place-search | [functions/place-search/](functions/place-search/) | Address search within 1.5 km of the parks. The app joins the chosen point to the walking graph if it is within 300 m of a mapped street. |
@@ -69,6 +69,7 @@ From the repository root:
 npm test && npm run typecheck                      # planner: 59 tests
 npm run typecheck:backend && npm run test:backend  # this folder: plan, several phones at once, nightly and email logic, offline
 cd app && npm test && npm run build                # app: 35 tests; build without a backend has no sign-in
+npm run test:install                               # in app/, after the build: installable, works offline
 cd engine && npm run engine:test                   # only if the engine changed
 ```
 
@@ -153,3 +154,10 @@ Open CloudWatch → Dashboards → **GoldenHour-main** (or `-dev`) in ap-south-1
 | 5 | Address search (Amazon Location), joined to the walking graph | 80e7eaa |
 | 6 | SES: emailed sign-in codes, invites, "meeting moved", "time to leave" | 734384c |
 | 7 | CloudWatch dashboard | e158926 |
+| 8 | Backend docs: how it works, deploying, checks, security, cost, dashboard | 54a3971 |
+| | Review fixes: rows from outside a group ignored, no names in logs, safer emails | b1a2fac |
+| | Bench taken: one tap moves everyone to the free bench with the least extra walking | 5ed9a93 |
+| | Sun checks: predictions compared with what people see at the bench | 57cd8da |
+| | Comfortable walks and fair walking; who has seen the bench; safe updates when several phones act at once | 4b43d24 |
+| | Installable app (home-screen icon, works offline) | f3cb76a |
+| | No names in refusal messages | e52117a |

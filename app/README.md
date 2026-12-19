@@ -1,6 +1,6 @@
 # GoldenHour app
 
-Plans an outdoor break around direct sunlight. It runs on the 3D model and solar engine in `../simulation`, which it imports without changing.
+Plans an outdoor break around direct sunlight. Group plans come from the team planner in `../planner`, with bench sun times from Person 1's engine (`../data/sunIntervals.json`). The 3D park, street view and rounds you take alone run on the model and solar code in `../simulation`, which the app imports without changing. Live: https://main.d3eszmxcprmrkb.amplifyapp.com
 
 ## Run
 
@@ -11,12 +11,14 @@ npm ci
 npm start
 ```
 
-Open http://127.0.0.1:5180. `npm run build` writes `dist/index.html`, a single file that also works offline. To include the immersive walk, run `npm ci && npm run walk` in `../simulation` before building.
+Open http://127.0.0.1:5180. `npm run build` writes `dist/index.html`, a single file that also works offline, plus the installable app's `manifest.json`, `sw.js` and icons. To include the immersive walk, run `npm ci && npm run walk` in `../simulation` before building.
 
 ```sh
-npm test               # planning engine
+npm test               # planning engine: 35 tests
 npm run test:browser   # group and solo flows, after a build
+npm run test:install   # installable, works offline, install button, after a build
 npm run stills         # re-render assets/ from the 3D scene
+npm run icons          # redraw the home-screen icons from the logo
 ```
 
 The browser test and stills need Chromium: `npx playwright install chromium`.
@@ -47,7 +49,8 @@ With a backend the app adds, for signed-in people:
 
 - **Sign in** with an emailed code, or with a password.
 - **Share this group**: an invite link to copy or email. Friends sign in and tap their name. Each person changes only their own details, and every change reaches the others within about a second.
-- **One plan for everyone**: Find our sunny spot, Running late and Bench taken ask the plan Lambda, and every phone shows the same answer.
+- **One plan for everyone**: Find our sunny spot, Running late and Bench taken ask the plan Lambda, and every phone shows the same answer. Each request is applied once even after a dropped signal, two people late at the same moment both count, and a request based on an outdated plan is refused and the latest plan shown.
+- **Who has seen the bench**: when the bench changes, each person taps **Got it**, and everyone sees who has (Seen, Not yet, Not on the app).
 - **Shared sun checks**: everyone in the group sees each other's checks (below).
 - **Address search** for a starting point near the parks.
 - **Emails**: "meeting moved", and "time to leave" at each person's own leave time. Each person can turn these off under Email me in their own details.
@@ -59,12 +62,14 @@ A build without a backend has no sign-in button and works as before. How the bac
 Group plans come from the team planner, `plan()` and `applyDelay()` in `../planner`, through [src/shared.ts](src/shared.ts). It uses the shared walking graph and benches in `../data` and Person 1's bench sun times in `../data/sunIntervals.json`.
 
 1. Each friend walks the shortest route on the shared walking graph at their pace. A friend who needs step-free access may only use paths that someone has walked and checked as step-free (`../data/stepfree_overrides.csv`). None has been checked yet, so for now that friend gets no route, and the plan says so.
-2. The group meets when the last friend arrives. Run Club adds the run before the break.
-3. A spot fits when the full break is in direct sun, within the park's opening hours, and everyone can be home by their deadline.
-4. The planner keeps the current spot while it still fits. Otherwise it picks the earliest start, then the most minutes to spare.
-5. When a friend runs late, `applyDelay()` replans and explains why the spot changed or stayed.
+2. Each friend can set a **comfortable walk** (5, 10, 15 or 20 minutes each way, or no limit), and is never sent further.
+3. The group meets when the last friend arrives. Run Club adds the run before the break.
+4. A spot fits when the full break is in direct sun, within the park's opening hours, and everyone can be home by their deadline.
+5. The planner keeps the current spot while it still fits. Otherwise it picks the earliest start, then the most minutes to spare. With **fair walking** (on for every group plan, 10 minutes), it passes over a spot where someone would walk far more than they need to, and says why.
+6. **How late can each person be?** The plan screen shows how many minutes each person can be late with the full break still at this spot, which spot comes next, and the last minute any spot still works.
+7. When a friend runs late, `applyDelay()` replans and explains why the spot changed or stayed. Anyone already on the way at the minute the late friend was due to leave carries on **from where they are** (worked out from the planned walk, not GPS), and still walks home to their own door. Shared groups do not do this yet: the plan Lambda routes everyone from their start.
 
-Bench sun times come from Person 1's engine for the dates it covers, 17 to 20 December 2026. For any other date they fall back to the simulation's own calculation.
+Bench sun times come from Person 1's engine for the dates in `../data/sunIntervals.json`, 17 December 2026 to 31 January 2027. For any other date they fall back to the simulation's own calculation. The planner's rules are described in the [root README](../README.md).
 
 ## Going alone
 
@@ -101,8 +106,11 @@ The palette button switches between Light, Dark and Festive, with Fog as a separ
 ## Code
 
 - `src/shared.ts`: the team's shared graph, benches, sun times and planner
-- `src/model.ts`: plans, rounds and timing
+- `src/model.ts`: plans, rounds and timing; how late each person can be; mid-walk checkpoints
 - `src/main.ts`: screens
+- `src/cloud.ts`: sign-in, shared groups and plans through the AWS backend
+- `src/install.ts` and `src/sw.js`: the installable app and its offline copy
+- `src/icons.ts`: the logo and icons
 - `src/park.ts`: the 3D park, its light, sky and shadows
 - `src/festive.ts`: the festive tree, lights and snow
 - `src/map3d.ts`: camera, routes, pins and people
@@ -114,6 +122,7 @@ The palette button switches between Light, Dark and Festive, with Fog as a separ
 - Sun times are clear-sky estimates from buildings only. Sun checks compare them with what people see, but none have been made on site yet. Low confidence marks spots where ESA land cover shows trees around the bench.
 - The hostels and other starting points are sample locations in `src/model.ts`. Bench positions and seats come from OpenStreetMap. Spot names are descriptive.
 - Without a backend, plans, delays and sun checks stay in one browser. Shade reports made to try a plan ahead of time always do.
+- Mid-walk replanning works on one phone only. In a shared group the plan Lambda routes everyone from their start.
 - Tree shadows in the 3D view are for looks. They do not change sun times.
 - Step-free is not an accessibility survey. Rounds you take alone still use the simulation's map and only avoid ways mapped as steps.
 
