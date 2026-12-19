@@ -141,7 +141,8 @@ export const handler = async (event: Event) => {
             const expect = event.arguments.expectDelay;
             // Someone else changed this person's lateness since this phone last saw it: do not add it twice.
             if (expect != null && (row.delayMin ?? 0) !== expect)
-              throw new Refused(`${row.name}'s lateness was just changed on another phone. Check the new plan, then try again if you still need to.`);
+              // No name in the message: AWS writes a function's errors to CloudWatch, and logs never hold names.
+              throw new Refused('That lateness was just changed on another phone. Check the new plan, then try again if you still need to.');
           }
           if (op === 'benchTaken') {
             if (!group.currentSpotId) throw new Refused('There is no agreed bench yet. Find a spot first.');

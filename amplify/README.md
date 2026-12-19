@@ -109,7 +109,7 @@ Each friend's comfortable walk (`maxWalk`, minutes each way) is also stored on t
 - Anyone signed in can save a Member row that names any group, but it is ignored: the Lambdas count only rows whose `owner` is one of the group's members. Such a row never reaches a plan, an email, a reminder or the "Which one are you?" list, and new members are not given access to it.
 - The subscription `onPlanChanged` checks membership against the Group when someone subscribes.
 - Each Lambda has its own least-privilege role: only the tables, actions, S3 keys, SES sender and schedule group it uses.
-- Logs hold no names or email addresses. Errors are logged by type only, because some planner messages contain a friend's name. Addresses are read from Cognito only when an email is sent.
+- Logs hold no names or email addresses. Errors are logged by type only, because some planner messages contain a friend's name. Refusal messages hold no names either: AWS writes every error a function ends with, message included, to CloudWatch. Addresses are read from Cognito only when an email is sent.
 - Invites go only to real-looking addresses (never `example.com` and the like), and the link always points to this app's own site, built from the group's own code. Each group can send 20 a day, and each person 20 a day across all their groups, so making many groups does not raise the limit.
 - While SES is in its sandbox (the default for a new account), it sends only to verified addresses.
 
