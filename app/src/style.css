@@ -492,3 +492,8 @@ fieldset input:focus-visible + span { outline: 2.5px solid #b87412; outline-offs
 .seen-list span { display: flex; align-items: center; gap: 5px; color: var(--muted); white-space: nowrap; }
 .seen-list .seen span { color: var(--ink); font-weight: 600; }
 .seen-list .icon { width: 16px; height: 16px; }
+/* Install the app (home screen) */
+.hero .install { position: absolute; top: calc(var(--top) + 10px); left: 12px; display: flex; align-items: center; gap: 6px; max-width: 46%; min-height: 34px; padding: 0 12px; border-radius: 17px; background: #2a1c2570; backdrop-filter: blur(10px); color: #fff; font-size: 13px; font-weight: 600; }
+.hero .install .icon { width: 16px; height: 16px; flex: none; }
+.steps { margin: 4px 0 12px; padding-left: 22px; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.steps .icon { width: 17px; height: 17px; vertical-align: -3px; margin-right: 3px; }

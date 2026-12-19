@@ -21,6 +21,24 @@ npm run stills         # re-render assets/ from the 3D scene
 
 The browser test and stills need Chromium: `npx playwright install chromium`.
 
+## Installing it on a phone
+
+GoldenHour is an installable web app (a Progressive Web App). Open the site on a phone, then:
+
+- **Android (Chrome):** tap **Install app** at the top of the first screen, or use Chrome's own install prompt.
+- **iPhone (Safari):** tap **Install app** to see the steps: **Share**, then **Add to Home Screen**, then **Add**. Apple allows no install button, so this is the only way on iPhone.
+
+Once installed, it opens full screen from its own icon. It also opens with no signal: the planner runs on the phone, so plans, sun times and the 3D park still work. Sign-in, shared groups, sun checks and address search need a connection, and are never served from a saved copy.
+
+How it works (all in this folder, nothing extra on AWS):
+
+- `build.mjs` writes `dist/manifest.json` (name, colours, full screen, icons), copies the icons from `assets/icons/`, and writes `dist/sw.js` with this build's id.
+- [src/sw.js](src/sw.js), the service worker, fetches the page fresh when there is a signal and uses the saved copy when there is none, or after 4 seconds on a weak signal. A new build gets a new id, so phones replace their saved copy by themselves. Browsers always check the service worker against the server, so no special hosting headers are needed.
+- [src/install.ts](src/install.ts) starts the service worker and shows **Install app** only when installing is possible and the app is not already installed.
+- `npm run icons` redraws the icons from the logo. `npm run test:install`, after a build, serves the app locally and checks it in Chromium. It checks that the app is installable, works offline, offers the install button, and shows the iPhone steps.
+
+The app must be served over HTTPS to install, which Amplify Hosting does. A copy opened straight from `dist/index.html` still works, but it cannot be installed.
+
 ## AWS backend
 
 The backend is defined in [../amplify/](../amplify/) with AWS Amplify Gen 2 and deployed by Amplify Hosting on every push. `amplify.yml` in the repository root runs `npx ampx pipeline-deploy`, then builds this app, which embeds the generated `amplify_outputs.json`.

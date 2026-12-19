@@ -1,11 +1,11 @@
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CloudFog, ExternalLink, Moon, Palette, TreePine, Bookmark, CalendarClock, CalendarDays, Check, ChevronLeft, ChevronRight, Clock,
+  ArrowDown, ArrowLeft, Download, ArrowRight, ArrowUp, CloudFog, ExternalLink, Moon, Palette, TreePine, Bookmark, CalendarClock, CalendarDays, Check, ChevronLeft, ChevronRight, Clock,
   Flag, Hourglass, Info, Layers, Map as MapIcon, Pause, Play, MapPin, Minus, Navigation, Plus, Share, ShieldCheck, Sun, UserRound, UsersRound, X,
 } from 'lucide';
 
 type Node = [string, Record<string, string | number | undefined>][];
 const set: Record<string, Node> = {
-  up: ArrowUp, down: ArrowDown, fog: CloudFog, out: ExternalLink, moon: Moon, look: Palette, pine: TreePine,
+  up: ArrowUp, down: ArrowDown, download: Download, fog: CloudFog, out: ExternalLink, moon: Moon, look: Palette, pine: TreePine,
   back: ArrowLeft, next: ArrowRight, bookmark: Bookmark, later: CalendarClock, calendar: CalendarDays, check: Check,
   left: ChevronLeft, right: ChevronRight, clock: Clock, flag: Flag, hourglass: Hourglass, info: Info, layers: Layers,
   pin: MapPin, minus: Minus, locate: Navigation, plus: Plus, share: Share, shield: ShieldCheck, sun: Sun,

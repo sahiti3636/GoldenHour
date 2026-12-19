@@ -3,6 +3,7 @@ import { build } from 'esbuild';
 import { createServer } from 'node:http';
 import { copyFileSync, existsSync, mkdirSync, readFileSync as read, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const here = import.meta.dirname;
 const at = (...p) => resolve(here, ...p);
@@ -75,7 +76,42 @@ export async function bundle() {
   mkdirSync(at('dist'), { recursive: true });
   writeFileSync(at('dist/index.html'), html);
   if (hasWalk) copyFileSync(walk, at('dist/GoldenHour-Walk.html'));
+  installable([html, hasWalk ? read(walk) : '', read(at('src/sw.js'))]);
   return html;
+}
+
+/**
+ * The installable app (a Progressive Web App): the manifest, the home-screen icons and the service
+ * worker that lets it open with no signal. `parts` (the page, the walk, the worker) identify this build,
+ * so phones replace their saved copy whenever any of them changes.
+ */
+function installable(parts) {
+  const hash = createHash('sha256');
+  for (const part of parts) hash.update(part);
+  const build = hash.digest('hex').slice(0, 12);
+  const manifest = {
+    name: 'GoldenHour',
+    short_name: 'GoldenHour',
+    description: 'Plan an outdoor break around real sunlight.',
+    id: './',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#35242f',
+    theme_color: '#4a3540',
+    lang: 'en-IN',
+    categories: ['health', 'lifestyle', 'navigation'],
+    icons: [
+      { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  };
+  writeFileSync(at('dist/manifest.json'), JSON.stringify(manifest, null, 2));
+  mkdirSync(at('dist/icons'), { recursive: true });
+  for (const f of readdirSync(at('assets/icons'))) copyFileSync(at('assets/icons', f), at('dist/icons', f));
+  writeFileSync(at('dist/sw.js'), read(at('src/sw.js'), 'utf8').replace('__BUILD__', build));
 }
 
 if (process.argv[1] === import.meta.filename) {
@@ -85,9 +121,12 @@ if (process.argv[1] === import.meta.filename) {
     const port = Number(process.env.PORT || 5180);
     createServer((req, res) => {
       const { pathname } = new URL(req.url, 'http://localhost');
-      const file = { '/': 'index.html', '/index.html': 'index.html', '/GoldenHour-Walk.html': 'GoldenHour-Walk.html' }[pathname];
+      // The page, the walk, and the installable app's files (manifest, service worker, icons).
+      const file = { '/': 'index.html', '/index.html': 'index.html', '/GoldenHour-Walk.html': 'GoldenHour-Walk.html', '/manifest.json': 'manifest.json', '/sw.js': 'sw.js' }[pathname] ??
+        (/^\/icons\/[a-z0-9-]+\.png$/.test(pathname) ? pathname.slice(1) : null);
       if (!file || !existsSync(at('dist', file))) return res.writeHead(404).end();
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      const type = { html: 'text/html; charset=utf-8', json: 'application/json', js: 'text/javascript', png: 'image/png' }[file.split('.').pop()];
+      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
       res.end(read(at('dist', file)));
     }).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));
   }

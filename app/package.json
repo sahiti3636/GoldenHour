@@ -9,6 +9,8 @@
     "build": "tsc && node build.mjs",
     "test": "node tools/test.mjs",
     "test:browser": "node tools/browser-test.mjs",
+    "test:install": "node tools/install-test.mjs",
+    "icons": "node tools/icons.mjs",
     "stills": "node tools/stills.mjs"
   },
   "dependencies": {

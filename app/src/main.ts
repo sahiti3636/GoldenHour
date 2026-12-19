@@ -1,5 +1,6 @@
 import * as M from './model.ts';
 import * as C from './cloud.ts';
+import * as I from './install.ts';
 import { icon, logo } from './icons.ts';
 import { drawMap } from './minimap.ts';
 import type { Actor, createMap, Layers, Look, PinState } from './map3d.ts';
@@ -320,6 +321,7 @@ function setupScreen() {
   return `
   <div class="setup">
     <div class="hero" style="background-image:url(${IMAGES.dusk})">
+      ${I.installOffer() && !installLater ? `<button class="install" data-act="install">${icon('download')}<span>Install app</span></button>` : ''}
       ${C.online ? `<button class="account" data-act="account">${icon('person')}<span>${signedIn ? esc(signedIn) : 'Sign in'}</span></button>` : ''}
       ${logo}<p>${state.alone ? 'Find the sun. Step outside.' : 'Find the sun. Meet outdoors.'}</p>
       <div class="who" role="group" aria-label="Who is going">
@@ -1482,6 +1484,21 @@ async function submitAccount(form: HTMLFormElement) {
   }
 }
 
+/* Installing the app on a phone (./install.ts). "Not now" hides the button until the app is opened again. */
+let installLater = false;
+function appleSheet() {
+  sheet(
+    'Add GoldenHour to your Home Screen',
+    `<ol class="steps">
+      <li>Tap ${icon('share')}<b>Share</b> at the bottom of Safari.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. GoldenHour then opens full screen from its own icon, even with no signal.</li>
+    </ol>
+    <p class="muted">This works in Safari. In another browser, open this page in Safari first.</p>
+    <div class="actions"><button class="line" data-act="install-later">Not now</button><button class="main" data-act="close">OK</button></div>`,
+  );
+}
+
 let late: M.Delay = { id: '', min: 6 };
 function lateSheet() {
   sheet(
@@ -2043,6 +2060,18 @@ const actions: Record<string, (v: string) => void> = {
     toast('Thanks. ' + s.name + ' is marked as shaded');
   },
   taken: takenSheet,
+  install() {
+    if (I.installOffer() === 'apple') return appleSheet();
+    I.promptInstall().then((yes) => {
+      if (yes) toast('GoldenHour is on your home screen');
+      if (screen === 'setup') render(true);
+    });
+  },
+  'install-later'() {
+    installLater = true;
+    closeSheet();
+    if (screen === 'setup') render(true);
+  },
   ack() {
     const ids = [...myRows].filter((id) => claimedIds.has(id) && (seenBy[id] ?? 0) < spotVersion);
     const version = spotVersion;
@@ -2297,4 +2326,9 @@ C.account().then((email) => {
       accountSheet('in', 'Sign in or create an account to join the group.');
     }
   } else if (email) startWatch();
+});
+
+// The installable app: offline support, and the install button once the browser offers it.
+I.setUpInstall(() => {
+  if (screen === 'setup') render(true);
 });
