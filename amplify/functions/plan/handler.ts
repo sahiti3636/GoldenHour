@@ -5,13 +5,18 @@
  * group's PlanRecord and returns it. AppSync then sends it to every member subscribed to
  * onPlanChanged(groupId). Only members of the group may call these.
  *
- * Logs never include names or emails.
+ * Only Member rows owned by one of the group's members count (see inGroup): anyone signed in can
+ * create a row naming any group, and such a row must never reach the plan or the emails.
+ *
+ * Logs never include names or emails, so errors are logged by type only: some planner messages
+ * contain a friend's name.
  */
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import type { AppSyncIdentityCognito, AppSyncResolverEvent } from 'aws-lambda';
 import type { GroupRow, MemberRow } from './core.ts';
 import { loadData } from './data.ts';
+import { inGroup } from '../notify/core.ts';
 
 // Once per container: read the data files from S3, then load the planner, which reads them as it starts.
 // (esbuild keeps ./core.ts unevaluated until this import runs.)
@@ -61,7 +66,7 @@ export const handler = async (event: Event) => {
       | undefined;
     // The same answer for a missing group and one you are not in.
     if (!group || !(group.memberIds ?? []).includes(me)) throw new Refused('You are not in this group.');
-    const rows = await members(groupId);
+    const rows = inGroup(await members(groupId), group.memberIds);
 
     const { replan, runningLate, leaveTimes, source } = await ready;
     let shared;
@@ -116,7 +121,7 @@ export const handler = async (event: Event) => {
     return record;
   } catch (e) {
     if (e instanceof Refused) throw e;
-    console.error(JSON.stringify({ event: 'error', op, error: (e as Error).name, message: (e as Error).message.slice(0, 120) }));
+    console.error(JSON.stringify({ event: 'error', op, error: (e as Error).name }));
     throw new Error('Could not make a plan just now. Please try again.');
   }
 };

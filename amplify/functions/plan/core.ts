@@ -26,6 +26,8 @@ export type MemberRow = {
   pace?: M.Pace | null;
   stepFree: boolean;
   delayMin?: number | null;
+  /** Who owns the row: "sub::username". */
+  owner?: string | null;
   createdAt?: string;
 };
 

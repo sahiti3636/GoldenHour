@@ -20,12 +20,25 @@ export function nowIST(at = new Date()) {
   return { date: t.toISOString().slice(0, 10), minute: t.getUTCHours() * 60 + t.getUTCMinutes() };
 }
 
-/** EventBridge Scheduler's at() time for a minute of a day in India (used with timezone Asia/Kolkata). */
+/**
+ * EventBridge Scheduler's at() time for a minute of a day in India (used with timezone Asia/Kolkata).
+ * Minutes past midnight (1440 or more) or before it (below 0) move to the next or previous day.
+ */
 export function atIST(date: string, minute: number) {
-  const h = String(Math.floor(minute / 60)).padStart(2, '0');
-  const m = String(minute % 60).padStart(2, '0');
-  return `at(${date}T${h}:${m}:00)`;
+  const t = new Date(Date.parse(`${date}T00:00:00Z`) + Math.round(minute) * 60_000);
+  return `at(${t.toISOString().slice(0, 19)})`;
 }
+
+/** Minutes since 1970 for a minute of a day in India, so times on different days compare correctly. */
+const absMinute = (date: string, minute: number) => Date.parse(`${date}T00:00:00Z`) / 60_000 + minute;
+
+/**
+ * The rows that really belong to a group: those owned by one of its members. Anyone signed in can
+ * create a Member row with any groupId, so a row whose owner is not in the group's `memberIds` is
+ * someone outside the group and is ignored. (Amplify fills in `owner` itself; it cannot be forged.)
+ */
+export const inGroup = <T extends { owner?: string | null }>(rows: T[], memberIds: string[] | undefined) =>
+  rows.filter((r) => !!r.owner && (memberIds ?? []).includes(r.owner));
 
 /** One schedule per member of a group, so a new plan replaces the old reminder. Max 64 characters. */
 export const scheduleName = (groupId: string, memberId: string) =>
@@ -66,7 +79,8 @@ export const wantsEmail = (m: MemberImage) => !!m.claimed && !!m.owner && m.emai
 export function decide(old: PlanImage | undefined, now: PlanImage, members: MemberImage[], date: string, at = nowIST()) {
   const before = old?.plan?.plan;
   const after = now.plan?.plan;
-  const ahead = date > at.date || (date === at.date && (after?.meetMin ?? 0) > at.minute);
+  const clockNow = absMinute(at.date, at.minute);
+  const ahead = absMinute(date, after?.meetMin ?? 0) > clockNow;
   const moved =
     ahead && after?.status === 'ok' && !!before?.spotId && !!after.spotId && before.spotId !== after.spotId
       ? members.filter((m) => wantsEmail(m) && m.owner !== now.changedBy)
@@ -75,7 +89,7 @@ export function decide(old: PlanImage | undefined, now: PlanImage, members: Memb
   const cancel: string[] = [];
   for (const m of members) {
     const leave = after?.status === 'ok' ? now.leaves?.[m.id] : undefined;
-    const future = leave !== undefined && (date > at.date || (date === at.date && leave > at.minute + 1));
+    const future = leave !== undefined && absMinute(date, leave) > clockNow + 1;
     if (wantsEmail(m) && future) reminders.push({ memberId: m.id, minute: leave });
     else cancel.push(m.id);
   }

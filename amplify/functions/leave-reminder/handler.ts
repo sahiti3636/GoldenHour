@@ -6,7 +6,7 @@
  */
 import { GetCommand } from '@aws-sdk/lib-dynamodb';
 import { db, emailOf, env, send } from '../notify/aws.ts';
-import { leaveEmail, wantsEmail, type MemberImage, type PlanImage } from '../notify/core.ts';
+import { inGroup, leaveEmail, wantsEmail, type MemberImage, type PlanImage } from '../notify/core.ts';
 
 type Input = { groupId: string; memberId: string; date: string; minute: number };
 
@@ -14,12 +14,13 @@ export const handler = async (input: Input) => {
   const get = async <T>(table: string, id: string) => (await db.send(new GetCommand({ TableName: table, Key: { id } }))).Item as T | undefined;
   const [plan, group, member] = await Promise.all([
     get<PlanImage>(env.plan, input.groupId),
-    get<{ name: string; date: string }>(env.group, input.groupId),
+    get<{ name: string; date: string; memberIds?: string[] }>(env.group, input.groupId),
     get<MemberImage & { groupId: string }>(env.member, input.memberId),
   ]);
   const p = plan?.plan?.plan;
   const current =
-    !!group && !!member && member.groupId === input.groupId && group.date === input.date &&
+    !!group && !!member && member.groupId === input.groupId && inGroup([member], group.memberIds).length === 1 &&
+    group.date === input.date &&
     p?.status === 'ok' && p.meetMin != null && plan?.leaves?.[input.memberId] === input.minute;
   if (!current || !wantsEmail(member!) || !env.sender) {
     console.log(JSON.stringify({ event: 'reminder', sent: false, reason: current ? 'off' : 'stale' }));

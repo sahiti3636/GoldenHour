@@ -9,7 +9,8 @@ import { sunNightly } from './functions/sun-nightly/resource';
 import { placeSearch } from './functions/place-search/resource';
 import { notify } from './functions/notify/resource';
 import { leaveReminder } from './functions/leave-reminder/resource';
-import { Stack } from 'aws-cdk-lib';
+import { RemovalPolicy, Stack } from 'aws-cdk-lib';
+import { AttributeType, BillingMode, Table } from 'aws-cdk-lib/aws-dynamodb';
 import { CfnSchedule, CfnScheduleGroup } from 'aws-cdk-lib/aws-scheduler';
 import { FilterCriteria, FilterRule, StartingPosition } from 'aws-cdk-lib/aws-lambda';
 import { DynamoEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
@@ -182,12 +183,23 @@ note.resources.lambda.addToRolePolicy(
 note.resources.lambda.addToRolePolicy(
   new PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${tables['Member'].tableArn}/index/byGroup`] }),
 );
+// Each person's invites today, across all their groups: one small row per person per day, which
+// DynamoDB deletes by itself two days later. Pay per request, so it costs nothing when unused.
+const inviteQuota = new Table(backend.data.stack, 'InviteQuota', {
+  partitionKey: { name: 'id', type: AttributeType.STRING },
+  billingMode: BillingMode.PAY_PER_REQUEST,
+  timeToLiveAttribute: 'expires',
+  removalPolicy: RemovalPolicy.DESTROY,
+});
+note.addEnvironment('QUOTA_TABLE', inviteQuota.tableName);
+note.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [inviteQuota.tableArn] }));
 note.resources.lambda.addEventSource(
   new DynamoEventSource(tables['PlanRecord'], {
     startingPosition: StartingPosition.LATEST,
     batchSize: 10,
     retryAttempts: 2,
-    bisectBatchOnError: true,
+    // The Lambda says which plan failed, so only that one and those after it are tried again.
+    reportBatchItemFailures: true,
     filters: [FilterCriteria.filter({ eventName: FilterRule.or('INSERT', 'MODIFY') })],
   }),
 );

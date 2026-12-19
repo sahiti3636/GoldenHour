@@ -19,6 +19,7 @@ export const env = {
   group: process.env.GROUP_TABLE!,
   member: process.env.MEMBER_TABLE!,
   plan: process.env.PLAN_TABLE!,
+  quota: process.env.QUOTA_TABLE!,
 };
 
 export async function send(to: string, e: Email) {
@@ -48,6 +49,7 @@ export async function emailOf(owner: string): Promise<string | null> {
   }
 }
 
+/** Every Member row that names this group. Filter with inGroup() before trusting them. */
 export async function members(groupId: string): Promise<MemberImage[]> {
   const items: MemberImage[] = [];
   let start: Record<string, unknown> | undefined;

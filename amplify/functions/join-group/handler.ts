@@ -5,12 +5,16 @@
  * on every Member, PlanRecord and ShadeReport of that group, so the caller can read them.
  * claimMember lets a member take over one friend's row ("This is me"), so only they can change it.
  *
+ * Member and ShadeReport rows count only when one of the group's members owns them: anyone signed in
+ * can create a row naming any group, and such a row is never shown, claimed or opened to new members.
+ *
  * Logs never include names, emails or invite codes.
  */
 import { timingSafeEqual } from 'node:crypto';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, GetCommand, QueryCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import type { AppSyncIdentityCognito, AppSyncResolverEvent } from 'aws-lambda';
+import { inGroup } from '../notify/core.ts';
 
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const T = {
@@ -71,7 +75,7 @@ async function addMember(table: string, id: string, me: string) {
 }
 
 async function result(group: Item) {
-  const members = await byGroup(T.member, group.id);
+  const members = inGroup(await byGroup(T.member, group.id), group.memberIds);
   return {
     groupId: group.id,
     name: group.name,
@@ -102,8 +106,10 @@ export const handler = async (event: Event) => {
       if (!members.includes(me)) {
         if (members.length >= MAX_MEMBERS) throw new Refused('This group is full.');
         await addMember(T.group, groupId, me);
-        for (const table of [T.member, T.plan, T.shade]) {
-          for (const item of await byGroup(table, groupId)) await addMember(table, item.id, me);
+        // Plans are written only by the plan Lambda; member rows and shade reports must be a member's own.
+        for (const item of await byGroup(T.plan, groupId)) await addMember(T.plan, item.id, me);
+        for (const table of [T.member, T.shade]) {
+          for (const item of inGroup(await byGroup(table, groupId), members)) await addMember(table, item.id, me);
         }
         console.log(JSON.stringify({ event: 'joined', groupSize: members.length + 1 }));
       }
@@ -112,7 +118,7 @@ export const handler = async (event: Event) => {
 
     if (op === 'claimMember') {
       if (!group || !members.includes(me)) throw new Refused('Join the group first.');
-      const all = await byGroup(T.member, groupId);
+      const all = inGroup(await byGroup(T.member, groupId), members);
       const row = all.find((m) => m.id === event.arguments.memberId);
       if (!row) throw new Refused('That person is not in this group.');
       if (all.some((m) => m.claimed && m.owner === me && m.id !== row.id)) {

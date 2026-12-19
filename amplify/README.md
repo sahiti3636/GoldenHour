@@ -30,13 +30,13 @@ The app works without it. A build with no `amplify_outputs.json` has no sign-in 
 | Part | Where | What it does |
 |---|---|---|
 | Sign-in | [auth/resource.ts](auth/resource.ts), [backend.ts](backend.ts) | Email and an emailed code, or email and password (at least 8 characters). Codes come from SES. |
-| Data | [data/resource.ts](data/resource.ts) | The four tables and the GraphQL operations. Every record carries `memberIds`; only members can read it. |
+| Data | [data/resource.ts](data/resource.ts) | The four tables and the GraphQL operations. Every record carries `memberIds`; only members can read it. A fifth, small table (`InviteQuota`, in [backend.ts](backend.ts)) counts each person's invites per day; only notify uses it, and rows delete themselves after two days. |
 | join-group | [functions/join-group/](functions/join-group/) | Joins with the invite code (constant-time check, at most 12 members) and "this is me". |
 | plan | [functions/plan/](functions/plan/) | `replan` and `runningLate`. Calls the team planner unchanged through `app/src/model.ts`, saves the PlanRecord, and every member receives it. |
 | Data files | [storage/resource.ts](storage/resource.ts) | S3 bucket. `data/` is uploaded from the repo on each deploy; `nightly/` is written by sun-nightly. |
 | sun-nightly | [functions/sun-nightly/](functions/sun-nightly/) | Runs Person 1's shadow engine for the next 7 days, every night at 00:30 IST. |
 | place-search | [functions/place-search/](functions/place-search/) | Address search within 1.5 km of the parks. The app joins the chosen point to the walking graph if it is within 300 m of a mapped street. |
-| notify | [functions/notify/](functions/notify/) | Invites by email (20 per group per day), "meeting moved" emails, and setting each member's "time to leave" reminder. |
+| notify | [functions/notify/](functions/notify/) | Invites by email (20 per group and 20 per person each day), "meeting moved" emails, and setting each member's "time to leave" reminder. |
 | leave-reminder | [functions/leave-reminder/](functions/leave-reminder/) | Sends one reminder, only if the latest plan still says to leave at that minute. |
 | Dashboard | [monitoring.ts](monitoring.ts) | One CloudWatch dashboard per deployment. |
 
@@ -79,7 +79,7 @@ GH_A_EMAIL=… GH_A_PASS=… GH_B_EMAIL=… GH_B_PASS=… GH_C_EMAIL=… GH_C_PA
   node app/tools/cloud-test.mjs amplify_outputs.json
 ```
 
-It checks 25 things: a stranger cannot read, join or plan for a group; a member sees another's change within a second; the planner's answers; invite refusals; and address search. Add `GH_INVITE_TO=<a verified inbox you own>` to send one real invite.
+It checks 28 things: a stranger cannot read, join or plan for a group, and a row a stranger saves naming the group is ignored; a member sees another's change within a second; the planner's answers; invite refusals; and address search. Add `GH_INVITE_TO=<a verified inbox you own>` to send one real invite.
 
 Lock files are made with npm 10. The app's lock passes `npm@10 ci --dry-run`. The root uses `npm install` in `amplify.yml`, because `@aws-amplify/backend` pins clashing OpenTelemetry versions that `npm ci` refuses.
 
@@ -88,10 +88,12 @@ Lock files are made with npm 10. The app's lock passes `npm@10 ci --dry-run`. Th
 - No guest access and no public models. Every operation needs a signed-in user.
 - A group's records are readable only by its members (`memberIds`). Nobody can add themselves to `memberIds`: joining goes through join-group, which checks the invite code.
 - Each person can change only their own row. AppSync returns a row's `owner` as the user id; it is stored as `id::username`.
+- Anyone signed in can save a Member row that names any group, but it is ignored: the Lambdas count only rows whose `owner` is one of the group's members. Such a row never reaches a plan, an email, a reminder or the "Which one are you?" list, and new members are not given access to it.
 - The subscription `onPlanChanged` checks membership against the Group when someone subscribes.
 - Each Lambda has its own least-privilege role: only the tables, actions, S3 keys, SES sender and schedule group it uses.
-- Logs hold no names or email addresses. Addresses are read from Cognito only when an email is sent.
-- Invites go only to real-looking addresses (never `example.com` and the like), and the link always points to this app's own site, built from the group's own code.
+- Logs hold no names or email addresses. Errors are logged by type only, because some planner messages contain a friend's name. Addresses are read from Cognito only when an email is sent.
+- Invites go only to real-looking addresses (never `example.com` and the like), and the link always points to this app's own site, built from the group's own code. Each group can send 20 a day, and each person 20 a day across all their groups, so making many groups does not raise the limit.
+- While SES is in its sandbox (the default for a new account), it sends only to verified addresses.
 
 ## Cost
 
@@ -103,7 +105,7 @@ All serverless and pay per use: no servers, databases, NAT gateway or provisione
 - Amazon Location: a small charge per address search; see the Amazon Location pricing page.
 - CloudWatch: 3 dashboards free per account (sandbox, `dev`, `main`); each one more is $3 a month.
 
-No Lambda starts itself: notify reads the PlanRecord stream but never writes PlanRecord.
+No Lambda starts itself: notify reads the PlanRecord stream but never writes PlanRecord. If one plan's work fails, only that plan (and those after it) is tried again, at most twice, and its reminders are set before its emails go out, so nobody gets the same "meeting moved" email twice.
 
 ## Watching it
 

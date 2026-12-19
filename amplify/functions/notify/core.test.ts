@@ -1,6 +1,6 @@
 /** Offline checks of the email wording and decisions. Run: npm run test:backend. */
 import assert from 'node:assert/strict';
-import { atIST, clock, decide, inviteEmail, isEmail, leaveEmail, movedEmail, nowIST, originAllowed, scheduleName, type MemberImage, type PlanImage } from './core.ts';
+import { atIST, clock, decide, inGroup, inviteEmail, isEmail, leaveEmail, movedEmail, nowIST, originAllowed, scheduleName, type MemberImage, type PlanImage } from './core.ts';
 
 assert.equal(clock(497), '8:17 am');
 assert.equal(clock(720), '12:00 pm');
@@ -9,6 +9,14 @@ assert.equal(clock(1110), '6:30 pm');
 assert.deepEqual(nowIST(new Date('2026-12-17T02:30:00Z')), { date: '2026-12-17', minute: 480 });
 assert.deepEqual(nowIST(new Date('2026-12-16T19:00:00Z')), { date: '2026-12-17', minute: 30 });
 assert.equal(atIST('2026-12-17', 485), 'at(2026-12-17T08:05:00)');
+// Past midnight, or before it: the next or the previous day, never "24:10".
+assert.equal(atIST('2026-12-17', 1450), 'at(2026-12-18T00:10:00)');
+assert.equal(atIST('2026-12-17', -30), 'at(2026-12-16T23:30:00)');
+
+// Only rows owned by a member of the group count; a stranger's row naming the group does not.
+const rows = [{ id: '1', owner: 'sa::ua' }, { id: '2', owner: 'sx::stranger' }, { id: '3', owner: null }, { id: '4' }];
+assert.deepEqual(inGroup(rows, ['sa::ua', 'sk::uk']).map((r) => r.id), ['1']);
+assert.deepEqual(inGroup(rows, undefined), []);
 assert.ok(scheduleName('g', 'm').length <= 64 && scheduleName('g', 'm') !== scheduleName('g', 'n'));
 
 assert.ok(isEmail('asha@example.com') && !isEmail('asha') && !isEmail('a b@x.com') && !isEmail('<a@x.com>'));
@@ -49,6 +57,13 @@ d = decide(undefined, rec('osm:1', 496), people, '2026-12-17', { date: '2026-12-
 assert.deepEqual(d.reminders.map((x) => x.memberId), ['k']);
 // A shortfall: no reminders.
 assert.equal(decide(undefined, rec(null, 496, 'x', 'shortfall'), people, '2026-12-17', morning).reminders.length, 0);
+// A leave time past midnight: a reminder on the next day, not an invalid time.
+assert.deepEqual(
+  decide(undefined, { ...rec('osm:1', 1460), leaves: { a: 1445 } }, people, '2026-12-17', { date: '2026-12-17', minute: 1400 }).reminders,
+  [{ memberId: 'a', minute: 1445 }],
+);
+// A leave time before midnight of the meeting day, already passed: no reminder.
+assert.equal(decide(undefined, { ...rec('osm:1', 10), leaves: { a: -20 } }, people, '2026-12-18', { date: '2026-12-17', minute: 1430 }).reminders.length, 0);
 // A later day: reminders even though today's clock is past the time.
 assert.equal(decide(undefined, rec('osm:1', 496), people, '2026-12-18', { date: '2026-12-17', minute: 900 }).reminders.length, 2);
 

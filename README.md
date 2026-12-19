@@ -223,7 +223,20 @@ On Person 1's real data for 19 December, homes A, B and C never switch bench or 
   - [tsx](https://github.com/privatenumber/tsx) (MIT)
   - [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped) (MIT)
 - The engine's libraries are credited in [engine/README.md](engine/README.md).
+- The web app (`/app`) uses:
+  - [three.js](https://threejs.org/) (MIT)
+  - [SunCalc](https://github.com/mourner/suncalc) (BSD-2-Clause)
+  - [Lucide](https://lucide.dev/) icons (ISC)
+  - the [Newsreader](https://fonts.google.com/specimen/Newsreader) and [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) fonts, through Fontsource (SIL Open Font License 1.1)
+  - [Amplify JavaScript](https://github.com/aws-amplify/amplify-js) (`aws-amplify`, Apache-2.0)
+  - for tests and builds only: [esbuild](https://esbuild.github.io/) (MIT) and [Playwright](https://playwright.dev/) (Apache-2.0)
+- The AWS backend (`/amplify`) uses:
+  - [AWS Amplify Gen 2](https://github.com/aws-amplify/amplify-backend) (`@aws-amplify/backend`, `@aws-amplify/backend-cli`, Apache-2.0)
+  - the [AWS SDK for JavaScript v3](https://github.com/aws/aws-sdk-js-v3) (Apache-2.0)
+  - the [AWS CDK](https://github.com/aws/aws-cdk) (`aws-cdk-lib`, `constructs`, Apache-2.0)
+- The 3D model's own data credits are in [simulation/README.md](simulation/README.md).
 
 ## AI tools used
 
 - **Claude Code** (Anthropic), running the Claude Opus 5.5 model. Person 2 used it to write the data build script, the routing, the planner, the delay handling, the scenario finder, their tests and this README, following the team's written brief. The human owner reviewed the work and made every commit.
+- **Claude Code** (Anthropic), running the Claude Opus 5.5 model. Person 3 used it to build the web app (`/app`), the 3D model (`/simulation`) and the AWS backend (`/amplify`): sign-in, shared groups, the planner in Lambda, nightly sun times, address search, emails, the dashboard, their tests and their READMEs, following a written brief. Person 3 reviewed the work, approved each step and ran the AWS sign-ins and email checks.

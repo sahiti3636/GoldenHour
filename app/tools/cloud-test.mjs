@@ -4,7 +4,8 @@
 //   node tools/cloud-test.mjs ../amplify_outputs.json
 //
 // Three confirmed test users: A shares a group, B joins it with the invite code, C is a stranger.
-// Checks that B joins and sees A's change live, and that C (and B, for A's row) are refused.
+// Checks that B joins and sees A's change live, and that C (and B, for A's row) are refused, and that a
+// row C saves naming the group is ignored (not offered when joining, not in the plan).
 // Then the plan Lambda, with the app's default demo group on 17 December 2026: B asks for a plan
 // (the courtyard), then reports Kabir 6 minutes late; A's phone must move to the central walk within
 // about a second, and the stranger must receive nothing.
@@ -44,12 +45,15 @@ if (!role) {
   check('Stranger cannot list its members', strangerBefore.members === 0);
   check('Stranger cannot join with a wrong code', strangerBefore.wrongCode === 'refused');
   check('Stranger cannot add themselves to the group', strangerBefore.selfAdd === 'refused');
+  // Anyone signed in can save a row that names the group; it must be ignored everywhere.
+  check('Stranger saves a row naming the group (allowed, but ignored below)', strangerBefore.planted === 'allowed');
 
   // B joins and listens; A changes its own row; B must see it.
   const watcher = run('join-and-watch', share.groupId, share.code);
   const ready = await new Promise((ok) => run.last.once('msg', ok));
   check('B joins with the invite link and picks a name', ready.joined && ready.claimed, `${ready.names} names offered`);
   check('B can read the group after joining', ready.canRead);
+  check('Stranger\'s row is not offered when joining', ready.names === 3, `${ready.names} names`);
   const { sentAt } = JSON.parse(await run('change', share.groupId, share.aRow));
   const seen = JSON.parse(await watcher);
   check('B sees A\'s change live', seen.ok, seen.ok ? `${seen.at - sentAt} ms after A sent it` : 'no update within 15 s');
@@ -67,6 +71,7 @@ if (!role) {
   const b = JSON.parse(await run('plan-b', share.groupId));
   check('Plan: the courtyard first', b.first === 'courtyard', b.firstWhy);
   check('Plan: Kabir 6 min late moves to the central walk', b.late === 'central', b.lateWhy);
+  check('Plan: the stranger\'s row is not in the plan', b.friends.length === 3 && !b.friends.includes('Intruder'), `${b.friends.length} friends`);
   const a = JSON.parse(await aWatch);
   check('A\'s phone receives the late plan', a.spot === 'central', a.at ? `${a.at - b.sentAt} ms after B tapped` : 'nothing within 15 s');
   check('A\'s phone receives it within about a second', a.at > 0 && a.at - b.sentAt < 2000);
@@ -127,7 +132,12 @@ if (role === 'stranger') {
   const m = await client.models.Member.list({ filter: { groupId: { eq: groupId } } });
   const wrong = await client.mutations.joinGroup({ groupId, inviteCode: 'wrong-code-000000000' });
   const self = await client.models.Group.update({ id: groupId, memberIds: [`${me.userId}::${me.username}`] });
-  say({ group: g.data ?? null, groupError: g.errors?.[0]?.errorType, members: m.data?.length ?? 0, wrongCode: refused(wrong), selfAdd: refused(self) });
+  // First visit only: a row of the stranger's own that names the group.
+  const planted =
+    rest[1] === 'x'
+      ? null
+      : await client.models.Member.create({ groupId, friendId: 'intruder', name: 'Intruder', place: 'Maple Hostel', from: 480, until: 540, pace: 'Normal', stepFree: false, claimed: true, memberIds: [`${me.userId}::${me.username}`] });
+  say({ planted: planted && refused(planted), group: g.data ?? null, groupError: g.errors?.[0]?.errorType, members: m.data?.length ?? 0, wrongCode: refused(wrong), selfAdd: refused(self) });
 }
 
 if (role === 'join-and-watch') {
@@ -184,7 +194,7 @@ if (role === 'plan-b') {
   await new Promise((ok) => setTimeout(ok, 1000));
   const sentAt = Date.now();
   const late = spotOf(await client.mutations.runningLate({ groupId, memberId: kabir.id, minutes: 6 }));
-  say({ first: first?.spot, firstWhy: first?.plan.explanation, late: late?.spot, lateWhy: late?.plan.explanation, sentAt });
+  say({ first: first?.spot, firstWhy: first?.plan.explanation, late: late?.spot, lateWhy: late?.plan.explanation, friends: (late?.plan.friends ?? []).map((f) => f.name), sentAt });
 }
 
 if (role === 'plan-watch' || role === 'stranger-watch') {
@@ -218,12 +228,12 @@ if (role === 'invite' || role === 'stranger-invite') {
     const r = await client.mutations.inviteByEmail({ groupId, email, origin });
     return r.errors?.length ? r.errors[0].message : r.data ? 'sent' : 'nothing';
   };
-  if (role === 'stranger-invite') say({ res: await msg('friend@gmail.com') });
+  if (role === 'stranger-invite') say({ res: await msg('friend@example.com') });
   else
     say({
       reserved: await msg('someone@example.com'),
       bad: await msg('not an email'),
-      origin: await msg('friend@gmail.com', 'https://evil.example.net'),
+      origin: await msg('friend@example.com', 'https://evil.example.net'),
       real: process.env.GH_INVITE_TO ? await msg(process.env.GH_INVITE_TO) : 'skipped',
     });
 }
