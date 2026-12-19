@@ -7,7 +7,8 @@ import { benches, buildings, land, roads, segDist, width } from '../../simulatio
 import { route } from '../../simulation/promenade/path.ts';
 import { daylight, intervalsForSpot, local, shadowTest, sunAt, type Point } from '../../simulation/solar.ts';
 import type { Plan as PlannerPlan, PlanRequest } from '../../contract/types.ts';
-import { compareOptions, evaluateOptions, type Option } from '../../planner/plan.ts';
+import { compareOptions, evaluateOptions, friendReaches, setOffMin, type Option } from '../../planner/plan.ts';
+import { delayRoom } from '../../planner/slack.ts';
 import {
   applyDelay,
   engineSun,
@@ -374,12 +375,26 @@ export const windowAt = (list: Interval[], minute: number) =>
 
 export type Arrival = {
   friend: Friend;
+  /** The walk to the spot: from home, or from the checkpoint when the friend replanned mid-walk. */
   walk: Walk;
   minutes: number;
+  /** When they leave home. */
   leave: number;
   arrive: number;
   home: number;
+  /** The walk home from the spot, and how long it takes. */
+  back: Walk;
+  backMinutes: number;
+  /** After a mid-walk replan: the part already walked from home, and when they reached its end. */
+  walked: { path: Point[]; at: number } | null;
+  /** The whole way to the spot from home, for drawing. */
+  route: Point[];
 };
+/**
+ * Where a friend already on the way is when a plan changes (replanning mid-walk): a node of the
+ * shared graph, the minute they reach it, the path they walked from home, and when they left home.
+ */
+export type Checkpoint = { nodeId: string; atMin: number; walked: Point[]; left: number };
 /**
  * What ends the break, or stops it.
  * shade, deadline, closing: as the planner names them. sun: no direct sun once everyone is there.
@@ -423,6 +438,8 @@ export type Request = {
   reports?: Report[];
   /** Shared ids ("osm:…") of benches found taken that day. They are left out of every choice. */
   taken?: string[];
+  /** Friends already on the way, by friend id (see checkpointsAt). */
+  checkpoints?: Record<string, Checkpoint> | null;
 };
 
 export const activityMinutes = ({ mode, runKm, friends }: Request) =>
@@ -464,6 +481,7 @@ export function plannerRequest(request: Request, currentSpotId: string | null = 
       let name = base;
       for (let k = 2; used.has(name); k++) name = `${base} (${k})`;
       used.add(name);
+      const cp = request.checkpoints?.[f.id];
       return {
         name,
         startNodeId: nodeOf(f.place),
@@ -472,6 +490,7 @@ export function plannerRequest(request: Request, currentSpotId: string | null = 
         deadlineMin: Math.max(f.until, f.from),
         paceMPerMin: paceMPerMin(f.pace),
         stepFree: f.stepFree,
+        ...(cp ? { checkpoint: { nodeId: cp.nodeId, atMin: cp.atMin } } : {}),
       };
     }),
   };
@@ -492,26 +511,46 @@ function toPlan(spot: Spot, request: Request, req: PlanRequest, o: Option | unde
   let noRoute = false;
   const arrivals = request.friends.map((friend, i): Arrival => {
     const f = req.friends[i];
-    const w = routes.walk(f.startNodeId, target, f.paceMPerMin, f.stepFree);
-    if (!w) noRoute = true;
-    const leave = f.departMin + f.delayMin - run;
+    const cp = request.checkpoints?.[friend.id];
+    const home = placeByName(friend.place).p;
+    // To the spot from home, or from the checkpoint; back home always from the spot.
+    const w = routes.walk(f.checkpoint?.nodeId ?? f.startNodeId, target, f.paceMPerMin, f.stepFree);
+    const b = cp ? routes.walk(f.startNodeId, target, f.paceMPerMin, f.stepFree) : w;
+    if (!w || !b) noRoute = true;
+    const own = f.delayMin - run; // this friend's own delay
+    const leave = cp ? cp.left : f.departMin + own;
+    const setOff = cp ? cp.atMin + own : leave;
     const minutes = w?.minutes ?? 0;
-    const walk = w ? { metres: w.metres, path: w.path } : { metres: 0, path: [placeByName(friend.place).p] };
-    return { friend, walk, minutes, leave, arrive: leave + minutes, home: 0 };
+    const walk = w ? { metres: w.metres, path: w.path } : { metres: 0, path: [cp ? cp.walked.at(-1)! : home] };
+    const back = b ? { metres: b.metres, path: b.path } : { metres: 0, path: [home] };
+    return {
+      friend,
+      walk,
+      minutes,
+      leave,
+      arrive: setOff + minutes,
+      home: 0,
+      back,
+      backMinutes: b?.minutes ?? 0,
+      walked: cp ? { path: cp.walked, at: cp.atMin } : null,
+      route: cp ? [...cp.walked, ...walk.path.slice(1)] : walk.path,
+    };
   });
   const last = arrivals.reduce((a, b) => (b.arrive > a.arrive ? b : a));
   const byName = o?.limit.kind === 'deadline' ? req.friends.findIndex((f) => f.name === o.limit.friend) : -1;
   const first =
-    byName >= 0 ? arrivals[byName] : arrivals.reduce((a, b) => (b.friend.until - b.minutes < a.friend.until - a.minutes ? b : a));
+    byName >= 0
+      ? arrivals[byName]
+      : arrivals.reduce((a, b) => (b.friend.until - b.backMinutes < a.friend.until - a.backMinutes ? b : a));
   const meet = last.arrive;
   const ready = meet + run;
-  const leaveBy = first.friend.until - first.minutes;
+  const leaveBy = first.friend.until - first.backMinutes;
   const seatsShort = spot.seats !== null && spot.seats < request.friends.length;
   const lit = o !== undefined && o.available > 0;
   const start = lit ? o.startMin : ready;
   const end = start + request.breakMin;
   const latestStay = lit ? o.endMin : Math.max(ready, leaveBy);
-  for (const a of arrivals) a.home = end + a.minutes;
+  for (const a of arrivals) a.home = end + a.backMinutes;
   const limit: Limit = lit
     ? o.limit.kind
     : noRoute
@@ -669,12 +708,13 @@ export function benchTaken(request: Request, from: Spot, opts: { reporter?: stri
   const req = plannerRequest(request, from.spotId);
   const sun = (s: Spot) => sunOf(s, request.date, request.reports);
   const fromNode = sharedSpot(from.spotId).nodeId;
-  const home = req.friends.map((f) => routes.reach(f.startNodeId, f.paceMPerMin, f.stepFree));
+  // The planner's own searches: `to` from each friend's home or mid-walk checkpoint, `home` for the walk back.
+  const { to, home } = friendReaches(req, graph);
   const bench = req.friends.map((f) => routes.reach(fromNode, f.paceMPerMin, f.stepFree));
-  const arriveOld = req.friends.map((f, i) => f.departMin + f.delayMin + (home[i].get(fromNode)?.minutes ?? Infinity));
+  const arriveOld = req.friends.map((f, i) => setOffMin(f) + (to[i].get(fromNode)?.minutes ?? Infinity));
   let now = opts.now ?? null;
   if (now === null) {
-    const there = evaluateOptions(req, home, [sun(from)], [sharedOf(from)]).filter((o) => o.feasible).sort(compareOptions)[0];
+    const there = evaluateOptions(req, to, [sun(from)], [sharedOf(from)], home).filter((o) => o.feasible).sort(compareOptions)[0];
     now = there?.startMin ?? Math.max(...arriveOld.filter(Number.isFinite));
   }
   const at = req.friends.map((_, i) => request.friends[i].id === opts.reporter || arriveOld[i] <= now!);
@@ -689,22 +729,28 @@ export function benchTaken(request: Request, from: Spot, opts: { reporter?: stri
     let reachable = true;
     req.friends.forEach((f, i) => {
       const h = home[i].get(node);
+      const t = to[i].get(node);
       const b = bench[i].get(node);
-      if (!h || (at[i] && !b)) return void (reachable = false);
-      const before = home[i].get(fromNode)?.metres ?? h.metres;
+      if (!h || !t || (at[i] && !b)) return void (reachable = false);
+      const backOld = home[i].get(fromNode)?.metres ?? h.metres;
       if (at[i]) {
-        // Arrives at now + the walk over; walks home from the new bench.
+        // At the taken bench: arrives at now + the walk over, walks home from the new bench. Timed from
+        // home with the delay that gives exactly that arrival (any earlier checkpoint is behind them).
         delays.push(Math.max(f.delayMin, now! + b!.minutes - h.minutes - f.departMin));
-        extra.push(b!.metres + h.metres - before);
+        extra.push(b!.metres + h.metres - backOld);
       } else {
-        // Still on the way: nobody arrives before now.
-        delays.push(Math.max(f.delayMin, now! - f.departMin - h.minutes));
-        extra.push(2 * (h.metres - before));
+        // Still on the way (from home or a checkpoint): nobody arrives before now.
+        delays.push(Math.max(f.delayMin, now! - (setOffMin(f) - f.delayMin) - t.minutes));
+        extra.push(t.metres + h.metres - (to[i].get(fromNode)?.metres ?? t.metres) - backOld);
       }
     });
     if (!reachable) continue;
-    const moved: PlanRequest = { ...req, friends: req.friends.map((f, i) => ({ ...f, delayMin: delays[i] })) };
-    const option = evaluateOptions(moved, home, [sun(spot)], [sharedOf(spot)])
+    const moved: PlanRequest = {
+      ...req,
+      friends: req.friends.map((f, i) => (at[i] ? { ...f, checkpoint: null, delayMin: delays[i] } : { ...f, delayMin: delays[i] })),
+    };
+    const ways = req.friends.map((_, i) => (at[i] ? home[i] : to[i]));
+    const option = evaluateOptions(moved, ways, [sun(spot)], [sharedOf(spot)], home)
       .filter((o) => o.feasible)
       .sort(compareOptions)[0];
     if (!option) continue;
@@ -838,6 +884,63 @@ export function checksCsv(checks: SunCheck[]) {
   return ['date,time,bench,bench_id,saw,predicted,result,nearest_predicted_change,minutes_after_change,source', ...rows].join('\n') + '\n';
 }
 
+/**
+ * Replanning mid-walk. When `lateId` says they are late, at the minute they were due to set off, the
+ * others may already be on their way to `spot`. This returns where each of them is then, as a
+ * checkpoint: the next node of the shared graph they reach on their planned route (or the bench, if
+ * they are already there), and the minute they reach it. The app does not track anyone's location:
+ * positions come from the planned walks, at each friend's own pace.
+ */
+export function checkpointsAt(request: Request, spot: Spot, lateId: string): { at: number; checkpoints: Record<string, Checkpoint> } {
+  const p = evaluate(spot, request);
+  const target = sharedSpot(spot.spotId).nodeId;
+  const late = p.arrivals.find((a) => a.friend.id === lateId);
+  const at = late ? late.arrive - late.minutes : Math.min(...p.arrivals.map((a) => a.leave));
+  const req = plannerRequest({ ...request, delay: null });
+  const out: Record<string, Checkpoint> = {};
+  p.arrivals.forEach((a, i) => {
+    const id = a.friend.id;
+    const had = request.checkpoints?.[id];
+    const setOff = a.arrive - a.minutes;
+    if (id === lateId || at <= setOff) {
+      if (had) out[id] = had; // not moving yet: still at home, or still where they were
+      return;
+    }
+    const f = req.friends[i];
+    const w = routes.walk(f.checkpoint?.nodeId ?? f.startNodeId, target, f.paceMPerMin, f.stepFree);
+    if (!w) return;
+    // Each node's minute is the planned arrival less the planner's own walk from that node, so that a
+    // friend who carries on to the same spot arrives at exactly the same minute as before.
+    const minuteAt = (j: number) => a.arrive - routes.walk(w.nodes[j], target, f.paceMPerMin, f.stepFree)!.minutes;
+    // The first node on the route they reach at or after `at`; the bench if they are already there.
+    let k = w.nodes.length - 1;
+    for (let j = 1; j < w.nodes.length; j++)
+      if (minuteAt(j) >= at) {
+        k = j;
+        break;
+      }
+    const atMin = a.arrive <= at ? at : minuteAt(k);
+    const walked = [...(had ? had.walked.slice(0, -1) : []), ...w.path.slice(0, k + 1)];
+    out[id] = { nodeId: w.nodes[k], atMin, walked, left: a.leave };
+  });
+  return { at, checkpoints: out };
+}
+
+/** How late each friend can be: the bench of the current plan, the bench after it, and the last minute any bench works. */
+export function howLate(request: Request, current: Spot) {
+  const req = plannerRequest(request, current.spotId);
+  const list = openSpots(request);
+  const sun = list.map((s) => sunOf(s, request.date, request.reports));
+  const r = delayRoom(req, sun, graph, list.map(sharedOf));
+  return r.friends.map((x, i) => ({
+    friend: request.friends[i],
+    keepMin: x.keepMin,
+    anyMin: x.anyMin,
+    next: spotByShared(x.nextSpotId),
+    explanation: x.explanation,
+  }));
+}
+
 /** Other times today when the same group gets the full break at this spot. */
 export function otherTimes(
   spot: Spot,
@@ -926,14 +1029,18 @@ function laps(p: Point, metres: number): Point[] {
 /** Home, to the spot, the run if there is one, the break, then home again. */
 export function trackFor(a: Arrival, plan: Plan, request: Request): Track {
   const track: Track = { t: [], p: [], m: [] };
-  lay(track, a.walk.path, a.leave, a.arrive);
+  if (a.walked) {
+    // Replanned mid-walk: home to the checkpoint, any wait there, then on to the new spot.
+    lay(track, a.walked.path, a.leave, a.walked.at);
+    lay(track, a.walk.path, a.arrive - a.minutes, a.arrive);
+  } else lay(track, a.walk.path, a.leave, a.arrive);
   const run = activityMinutes(request);
   if (run) {
     const path = laps(plan.spot.p, request.runKm * 1000);
     lay(track, [plan.spot.p, ...path, plan.spot.p], plan.meet, plan.meet + run);
   }
   step(track, plan.end, plan.spot.p, track.m.at(-1)!);
-  lay(track, [...a.walk.path].reverse(), plan.end, a.home);
+  lay(track, [...a.back.path].reverse(), plan.end, a.home);
   return track;
 }
 

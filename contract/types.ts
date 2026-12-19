@@ -48,6 +48,13 @@ export interface Friend {
   deadlineMin: number;     // must be home by this time
   paceMPerMin: number;     // default 55
   stepFree: boolean;       // needs a step-free route
+  /**
+   * Optional: where the friend is on the way, for replanning mid-walk. With a checkpoint
+   * the walk to the bench starts at `nodeId` at `atMin` (plus delayMin); departMin is not
+   * used for the arrival. The walk home is still from the bench to startNodeId.
+   * Record a checkpoint with delayMin 0: later delays add on top of it.
+   */
+  checkpoint?: { nodeId: string; atMin: number } | null;
 }
 
 export interface PlanRequest {

@@ -11,7 +11,7 @@
  * Pure, like plan(): the input request is not changed.
  */
 import type { Graph, Plan, PlanRequest, Spot, SunInterval } from "../contract/types.js";
-import { capitalise, formatTime, minutesWord, planDetailed, walkHomePhrase, type Option } from "./plan.js";
+import { capitalise, formatTime, minutesWord, planDetailed, setOffMin, walkHomePhrase, type Option } from "./plan.js";
 
 /** "The garden is sunny until 8:42 am, and Asha's 8-minute walk home sets 8:40 am." */
 function newSpotSentence(o: Option, names: string[]): string {
@@ -43,12 +43,13 @@ export function applyDelay(request: PlanRequest, friendName: string, minutes: nu
   const { plan, options } = planDetailed(updated, intervals, graph, spots);
   const friend = updated.friends[idx];
   const names = updated.friends.map((f) => f.name);
-  const leaves = formatTime(friend.departMin + friend.delayMin);
+  // "leaves home at 8:20 am", or for someone already on the way, "walks on at 8:20 am".
+  const leaves = `${friend.checkpoint ? "walks on" : "leaves home"} at ${formatTime(setOffMin(friend))}`;
 
   let explanation: string;
   if (request.currentSpotId === null) {
     // Nothing was agreed yet: say who is late, then the plan itself.
-    explanation = `${friend.name} now leaves home at ${leaves}. ${plan.explanation}`;
+    explanation = `${friend.name} now ${leaves}. ${plan.explanation}`;
   } else if (plan.status === "ok" && !plan.changed) {
     // Same bench, new times.
     const me = plan.friends[idx];
@@ -62,7 +63,7 @@ export function applyDelay(request: PlanRequest, friendName: string, minutes: nu
     const oldName = spotName(spots, request.currentSpotId);
     let why: string;
     if (!old) {
-      why = `${friend.name} now leaves home at ${leaves}, and ${oldName} can no longer be used.`;
+      why = `${friend.name} now ${leaves}, and ${oldName} can no longer be used.`;
     } else {
       const left = old.available > 0 ? `${old.available} sunny minute${old.available === 1 ? "" : "s"}` : "no sunny time";
       why = `${friend.name} now arrives at ${formatTime(old.friends[idx].arriveMin)}, leaving ${left} at ${oldName}.`;
