@@ -276,3 +276,6 @@ Elsewhere: 35 app tests (`app/tools/test.mjs`), the backend's logic offline (`np
   - the [AWS CDK](https://github.com/aws/aws-cdk) (`aws-cdk-lib`, `constructs`, Apache-2.0)
 - The 3D model's own data credits are in [simulation/README.md](simulation/README.md).
 
+## AI coding tool disclosure
+
+We used Claude Code (Anthropic's AI coding assistant) to help write and review code, tests and documentation. The idea, design and data choices are our own, and we reviewed, tested and committed every change ourselves.
